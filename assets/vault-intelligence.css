@@ -70,3 +70,15 @@ main{max-width:1740px}
 }
 @media(min-width:1250px) and (max-width:1450px){.vault-shell{grid-template-columns:minmax(0,1fr) 320px;gap:12px}.vault-primary .stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:1249px){.vault-shell{display:block}.vault-primary{min-width:0}}
+
+/* Adjustable advisor dock: content and advisor remain side by side without overlay. */
+@media(min-width:1250px){
+.vault-shell{--advisor-width:350px;grid-template-columns:minmax(0,1fr) var(--advisor-width)!important}
+.vault-shell .advisor-float{min-width:0}
+.vault-shell .advisor-resize{display:flex;align-items:center;justify-content:center;position:absolute;z-index:5;left:-14px;top:50%;transform:translateY(-50%);width:23px;height:100px;border:1px solid #bc9855;border-radius:12px;background:#0a3345;color:#ffda87;cursor:col-resize;touch-action:none;box-shadow:0 0 12px #0009}
+.vault-shell .advisor-resize span{display:block;width:5px;height:40px;border-radius:5px;background:repeating-linear-gradient(to bottom,#f0d17d 0 3px,transparent 3px 7px)}
+.vault-shell .advisor-resize:hover,.vault-shell .advisor-resize:focus-visible{border-color:#ffe7ad;box-shadow:0 0 15px #e9bc5966;outline-offset:3px}
+.vault-shell.is-resizing,.vault-shell.is-resizing *{user-select:none!important;cursor:col-resize!important}
+}
+@media(min-width:1250px) and (max-width:1450px){.vault-shell{grid-template-columns:minmax(0,1fr) var(--advisor-width)!important}}
+@media(max-width:1249px){.advisor-resize{display:none!important}}
