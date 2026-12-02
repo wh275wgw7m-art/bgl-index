@@ -4,7 +4,7 @@ const check=r=>{if(r.error)throw r.error;return r.data},positive=x=>Number.isFin
 let trades=[],journalReady=false,selected='overview',marketOffers=[];
 const state=()=>vaultState(),item=slug=>state().bySlug.get(slug),valuation=i=>i?Math.max(0,n(i.base)*(1+n(i.sensitivity)*(6/state().bpi-1))):0;
 function status(m){$('tradeStatus').textContent=m}
-function setView(view){if(!['overview','activity','plan','advisor'].includes(view))return;selected=view;for(const e of document.querySelectorAll('.vault-tab')){const on=e.dataset.view===view;e.classList.toggle('active',on);e.setAttribute('aria-selected',String(on))}for(const e of document.querySelectorAll('.vault-view'))e.hidden=e.id!=='view-'+view;history.replaceState(null,'','#'+view);window.scrollTo({top:0,behavior:'smooth'});updatePanels()}
+function setView(view){if(view==='advisor')view='overview';if(!['overview','activity','plan'].includes(view))return;selected=view;for(const e of document.querySelectorAll('.vault-tab')){const on=e.dataset.view===view;e.classList.toggle('active',on);e.setAttribute('aria-selected',String(on))}for(const e of document.querySelectorAll('.vault-view'))e.hidden=e.id!=='view-'+view;history.replaceState(null,'','#'+view);window.scrollTo({top:0,behavior:'smooth'});updatePanels()}
 for(const b of document.querySelectorAll('.vault-tab'))b.onclick=()=>setView(b.dataset.view);
 function addOption(select,i){const o=node('option',i.name);o.value=i.slug;select.append(o)}
 let populated=false;
@@ -37,6 +37,44 @@ return lines.join('\n\n')}
 let drawerOpen=false,lastFocus=null;
 const drawer=$('advisorDrawer'),launcher=$('advisorLauncher'),backdrop=$('advisorBackdrop');
 const dockQuery=window.matchMedia('(min-width:1250px)');
+
+/* Resizable desktop dock. Store width per browser, keep the content column readable. */
+const resizeHandle=$('advisorResize'),vaultShell=document.querySelector('.vault-shell');
+const defaultWidth=350,minWidth=300,maxWidth=520;
+let activePointer=null,resizeStart=null;
+const widthLimit=()=>Math.max(minWidth,Math.min(maxWidth,window.innerWidth-790));
+function setAdvisorWidth(value,persist=false){
+const next=Math.round(Math.min(widthLimit(),Math.max(minWidth,Number(value)||defaultWidth)));
+vaultShell.style.setProperty('--advisor-width',next+'px');
+resizeHandle.setAttribute('aria-valuenow',String(next));
+resizeHandle.setAttribute('aria-valuemax',String(widthLimit()));
+resizeHandle.title='Advisor width: '+next+'px. Drag to resize or double-click to reset.';
+if(persist){try{localStorage.setItem('neptune-advisor-width',String(next))}catch{}}
+}
+try{setAdvisorWidth(Number(localStorage.getItem('neptune-advisor-width'))||defaultWidth)}catch{setAdvisorWidth(defaultWidth)}
+resizeHandle.addEventListener('pointerdown',e=>{
+if(e.button!==0||!dockQuery.matches)return;
+activePointer=e.pointerId;resizeStart={x:e.clientX,width:parseInt(getComputedStyle(vaultShell).getPropertyValue('--advisor-width'))||defaultWidth};
+vaultShell.classList.add('is-resizing');resizeHandle.setPointerCapture(e.pointerId);e.preventDefault();
+});
+resizeHandle.addEventListener('pointermove',e=>{
+if(e.pointerId!==activePointer||!resizeStart)return;
+setAdvisorWidth(resizeStart.width+(resizeStart.x-e.clientX));
+});
+function stopResizing(e){if(activePointer===null||e.pointerId!==activePointer)return;
+activePointer=null;resizeStart=null;vaultShell.classList.remove('is-resizing');setAdvisorWidth(parseInt(getComputedStyle(vaultShell).getPropertyValue('--advisor-width')),true);
+}
+resizeHandle.addEventListener('pointerup',stopResizing);
+resizeHandle.addEventListener('pointercancel',stopResizing);
+resizeHandle.addEventListener('dblclick',()=>setAdvisorWidth(defaultWidth,true));
+resizeHandle.addEventListener('keydown',e=>{
+if(!dockQuery.matches)return;
+if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();const amount=e.shiftKey?40:10;const current=parseInt(getComputedStyle(vaultShell).getPropertyValue('--advisor-width'))||defaultWidth;setAdvisorWidth(current+(e.key==='ArrowLeft'?amount:-amount),true)}
+else if(e.key==='Home'){e.preventDefault();setAdvisorWidth(minWidth,true)}
+else if(e.key==='End'){e.preventDefault();setAdvisorWidth(widthLimit(),true)}
+});
+window.addEventListener('resize',()=>setAdvisorWidth(parseInt(getComputedStyle(vaultShell).getPropertyValue('--advisor-width'))||defaultWidth));
+
 function bubble(text,cls){for(const id of ['advisorMessages','advisorQuickMessages']){const root=$(id);root.append(node('div',text,cls));root.scrollTop=root.scrollHeight}}
 function setDrawer(open,{focus=true}={}){
 const logged=Boolean(state().user),docked=dockQuery.matches&&logged;
