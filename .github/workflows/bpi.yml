@@ -95,3 +95,8 @@ jobs:
           git commit -m 'Update BPI observation or attempt status'
           git pull --rebase origin main
           git push origin HEAD:main
+
+      - name: Evaluate price alerts after collection
+        env:
+          SUPABASE_ALERTS_KEY: ${{ secrets.SUPABASE_ALERTS_KEY }}
+        run: node scripts/evaluate-alerts.mjs
