@@ -1,0 +1,94 @@
+name: Hourly Eldorado BPI
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '7 * * * *'
+  push:
+    paths:
+      - '.github/workflows/bpi.yml'
+permissions:
+  contents: write
+concurrency:
+  group: bpi-collector
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Collect cheapest eligible offers
+        run: |
+          node <<'JS'
+          const {chromium}=require('playwright');
+          const fs=require('fs');
+          (async()=>{
+            const data=JSON.parse(fs.readFileSync('data.json','utf8'));
+            const date=new Date().toISOString();
+            const browser=await chromium.launch();
+            let sellers=[], error='';
+            try {
+              const page=await browser.newPage();
+              const res=await page.goto('https://www.eldorado.gg/buy-growtopia-diamond-locks/g/99-0-0?growtopia-lock-type=blue-gem-lock&offerSortingCriterion=Cheapest',{waitUntil:'domcontentloaded',timeout:30000});
+              if(!res?.ok()) throw Error('HTTP '+res?.status());
+              await page.getByText('Cheapest first',{exact:true}).first().click({timeout:20000});
+              await page.waitForTimeout(5000);
+              const seen=new Set();
+              for(let i=1;i<=10;i++){
+                const body=await page.locator('body').innerText();
+                if(/verify you are human|access denied|captcha|checking your browser/i.test(body)) throw Error('Access challenge');
+                const section=body.split(/Other sellers\s*\(\d+\)/i)[1]?.split(/Go to page:|Trusted by thousands/i)[0];
+                if(!section) throw Error('Listing section absent');
+                if(seen.has(section)) throw Error('Pagination did not advance');
+                seen.add(section);
+                const lines=section.split(/\n/).map(x=>x.trim()).filter(Boolean);
+                let count=0;
+                for(let j=0;j<lines.length;j++){
+                  if(!/^[\d,]+ reviews$/i.test(lines[j])) continue;
+                  const name=lines[j-2],rating=Number(lines[j-1]?.replace('%',''));
+                  if(!name||!/^\d+(?:\.\d+)?%$/.test(lines[j-1])) continue;
+                  const tail=lines.slice(j+1,j+13);
+                  const stock=Number(tail[tail.indexOf('In stock')+1]?.replaceAll(',',''));
+                  const min=Number(tail[tail.indexOf('Min. qty.')+1]?.replaceAll(',',''));
+                  const priceLine=tail.find(x=>/^\$[\d,.]+\s*\/ unit$/.test(x));
+                  if(!priceLine||!Number.isFinite(stock)||!Number.isFinite(min)) continue;
+                  count++;
+                  const price=Number(priceLine.match(/^\$([\d,.]+)/)[1].replaceAll(',',''));
+                  const reviews=Number(lines[j].replace(/[^\d]/g,''));
+                  if(reviews>=1000&&stock>=1&&min===1&&price>0) sellers.push({name,price,reviews,rating});
+                }
+                if(!count) throw Error('No parseable offers on page '+i);
+                const total=Number(body.match(/Other sellers\s*\((\d+)\)/i)?.[1]);
+                const pages=Math.ceil(total/8);
+                if(i>=pages) break;
+                if(i===10) throw Error('Pagination limit');
+                const next=page.getByText(String(i+1),{exact:true});
+                if(await next.count()!==1) throw Error('Ambiguous next page '+(i+1));
+                await next.click({timeout:10000});
+                await page.waitForTimeout(3000);
+              }
+              sellers=[...new Map(sellers.sort((a,b)=>b.price-a.price).map(s=>[s.name.toLowerCase(),s])).values()].sort((a,b)=>a.price-b.price).slice(0,5);
+              if(sellers.length<5) throw Error('Fewer than five eligible sellers');
+              const raw=sellers.reduce((s,x)=>s+x.price,0)/sellers.length;
+              data.observations.push({date,price:raw-1.2,kind:'bpi',verified:false,source:'Eldorado',fee:1.2,sellers});
+              data.status='Provisional Eldorado-only BPI — '+date+'; 5 sellers; G2G pending.';
+              console.log(JSON.stringify({date,raw,bpi:raw-1.2,sellers},null,2));
+            } catch(e){error=String(e);data.status='Last collector check failed — '+date+'; '+error;console.error(error);}
+            finally{await browser.close();}
+            fs.writeFileSync('data.json',JSON.stringify(data,null,2)+'\n');
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
+      - name: Commit observation or failure status
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data.json
+          git diff --cached --quiet && exit 0
+          git commit -m 'Update hourly BPI'
+          git pull --rebase origin main
+          git push origin HEAD:main
