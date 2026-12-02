@@ -1,0 +1,24 @@
+name: Import approved banner
+on:
+  push:
+    paths:
+      - '.github/workflows/banner-import.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p assets
+          curl --fail --location --retry 2 'https://at.adobe.com/Zkzx3l3piBWxlEFc' -o assets/neptune-banner.png
+          python -c "from pathlib import Path; assert Path('assets/neptune-banner.png').read_bytes().startswith(bytes.fromhex('89504e470d0a1a0a'))"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/neptune-banner.png
+          git diff --cached --quiet && exit 0
+          git commit -m 'Store approved Atlantis banner'
+          git pull --rebase
+          git push
