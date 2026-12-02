@@ -15,3 +15,42 @@
 @media(max-width:700px){.vault-tabs{top:0;padding:4px;gap:2px}.vault-tab{padding:8px 2px;font-size:12px;min-height:42px}.trade-form{grid-template-columns:repeat(2,minmax(0,1fr))}.trade-form button{grid-column:span 2}.compare-form,.compare-results{grid-template-columns:1fr 1fr}.advisor-form input{min-width:0}.advisor-form button{min-width:65px}.bot-bubble,.user-bubble{max-width:95%}.advisor-prompts button{flex:1}.planner-output strong{font-size:18px}}
 
 .action-strip{margin:14px 0;padding:15px 20px;border-color:#477f89}.action-strip .heading h2{font-size:19px}.action-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}.action-entry{display:flex;align-items:flex-start;gap:10px;background:#061e2d;border:1px solid #315264;border-radius:9px;padding:12px}.action-entry span{color:#f5d48c;font-weight:800}.action-entry p{margin:0;font-size:13px;color:#c8e5ea}@media(max-width:850px){.action-list{grid-template-columns:1fr}}
+
+/* Neptune Advisor — persistent floating quick chat */
+.advisor-float[hidden],.advisor-drawer[hidden],.advisor-backdrop[hidden]{display:none!important}
+.advisor-float{position:relative;z-index:100}
+.advisor-launcher{position:fixed;right:26px;bottom:24px;z-index:105;display:flex;align-items:center;gap:9px;justify-content:center;min-width:165px;height:53px;padding:0 19px;border:1px solid #f5d58b;border-radius:99px;background:linear-gradient(115deg,#133e4e,#061a29);box-shadow:0 6px 30px #000a,0 0 20px #e9bc5959;color:#ffe3a2;font-weight:750;font-size:14px}
+.advisor-launcher>span:first-child{font-size:24px;color:#ffe5a0;line-height:1}
+.advisor-launcher:hover,.advisor-launcher:focus-visible{background:linear-gradient(115deg,#1a5360,#0b3043);box-shadow:0 8px 32px #000a,0 0 23px #e9bc5977}
+.advisor-launcher.is-open{min-width:53px;width:53px;padding:0;border-radius:50%}
+.advisor-launcher.is-open>span:last-child{display:none}
+.advisor-drawer{position:fixed;z-index:106;top:20px;right:20px;bottom:90px;width:min(405px,calc(100vw - 40px));display:flex;flex-direction:column;overflow:hidden;border:1px solid #d5b15f;border-radius:17px;background:linear-gradient(175deg,#0a3241 0%,#051d2d 32%,#041624 100%);box-shadow:0 16px 55px #000c,0 0 20px #e9bc5936;color:#e8f6ff}
+.drawer-header{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:75px;padding:15px 17px;border-bottom:1px solid #395d6c;background:linear-gradient(120deg,#113c4a,#062436)}
+.drawer-title{display:flex;align-items:center;gap:11px;min-width:0}
+.drawer-title>span:last-child{display:grid;gap:3px;min-width:0}
+.drawer-title strong{color:#ffe1a0;font:700 19px Georgia,serif}
+.drawer-title small{font-size:11px;color:#a9d3dd;letter-spacing:.2px}
+.drawer-mark{display:flex;align-items:center;justify-content:center;width:38px;height:38px;flex:none;border:1px solid #dbb66b;border-radius:11px;background:#1c3b43;color:#f9d481;font-size:24px}
+#advisorClose{flex:0 0 34px;display:flex;align-items:center;justify-content:center;height:34px;min-height:34px;padding:0;border:1px solid #527688;border-radius:9px;background:#0b2a38;color:#d2e8ee;font:400 27px/1 system-ui}
+#advisorClose:hover{background:#264555;color:white}
+.drawer-prompt-list{display:flex;gap:6px;padding:11px 12px 9px;flex-wrap:wrap}
+.drawer-prompt-list button{flex:1;min-width:0;min-height:34px;padding:6px 8px;border:1px solid #4b7585;border-radius:8px;background:#0c3345;font-size:12px;font-weight:600;color:#dff9ff}
+.drawer-prompt-list button:hover{border-color:#ebc36f;color:#ffda83}
+.advisor-quick-messages{display:flex;flex:1;flex-direction:column;gap:11px;overflow-y:auto;min-height:80px;padding:13px 13px 19px;overscroll-behavior:contain;scrollbar-color:#477387 transparent;scrollbar-width:thin}
+.advisor-quick-messages .bot-bubble,.advisor-quick-messages .user-bubble{max-width:92%;padding:11px 13px;font-size:13px;line-height:1.55}
+.advisor-quick-form{display:flex;gap:7px;align-items:center;padding:12px;border-top:1px solid #395d6c;background:#061d2b}
+.advisor-quick-form input{flex:1;min-width:0;width:100%;height:43px;font-size:13px;background:#021b2a;border-color:#477b8a}
+.advisor-quick-form button{flex:0 0 44px;width:44px;height:43px;min-height:43px;padding:0;border:1px solid #edce81;border-radius:9px;background:linear-gradient(#ffe2a1,#d9a544);color:#082536;font-size:19px}
+.drawer-footer{text-align:center;padding:0 10px 10px;background:#061d2b;font-size:10px;color:#91b7c4;letter-spacing:.3px}
+.advisor-backdrop{display:none}
+@media(max-width:700px){
+.advisor-launcher{right:16px;bottom:16px;min-width:0;width:54px;height:54px;border-radius:50%;padding:0;box-shadow:0 6px 25px #000b,0 0 16px #e9bc5966}
+.advisor-launcher>span:last-child{display:none}
+.advisor-drawer{inset:0 0 0 auto;right:0;top:0;bottom:0;width:min(100vw,480px);height:100dvh;max-height:100dvh;border-radius:0;border-top:0;border-bottom:0;z-index:110}
+.advisor-backdrop:not([hidden]){display:block;position:fixed;inset:0;z-index:109;background:#00101bcc;backdrop-filter:blur(2px)}
+.advisor-launcher.is-open{opacity:0;pointer-events:none}
+body.advisor-drawer-open{overflow:hidden}
+.drawer-header{padding-top:max(14px,env(safe-area-inset-top));min-height:74px}
+.advisor-quick-form{padding-bottom:max(12px,env(safe-area-inset-bottom))}
+}
+@media(max-height:580px) and (min-width:701px){.advisor-drawer{top:8px;bottom:8px}}
