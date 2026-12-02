@@ -9,3 +9,6 @@
 body:has(main#home) #bn-guide-launcher{left:260px}body:has(main#home) #bn-guide-panel{left:260px}
 @media(max-width:1000px){body:has(main#home) #bn-guide-launcher,body:has(main#home) #bn-guide-panel{left:202px}}
 @media(max-width:700px){#bn-guide-launcher,body:has(main#home) #bn-guide-launcher{left:12px;bottom:14px;width:49px;padding:0;justify-content:center}#bn-guide-launcher .bn-guide-label{display:none}#bn-guide-panel,body:has(main#home) #bn-guide-panel{left:12px;bottom:72px;width:calc(100vw - 24px);max-height:calc(100dvh - 95px)}}
+
+/* Keep the full-screen Vault Advisor unobstructed on phones. */
+@media(max-width:700px){body.advisor-drawer-open #bn-guide{display:none!important}}
