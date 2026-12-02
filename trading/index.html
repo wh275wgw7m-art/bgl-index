@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trading Hub | BUYNEPTUNE</title>
+  <meta name="description" content="Browse Growtopia buy and sell offers on BUYNEPTUNE.">
+  <link rel="canonical" href="https://buyneptune.com/trading/">
+  <link rel="stylesheet" href="/assets/trading.css">
+  <script type="module" src="/assets/trading.js"></script>
+</head>
+<body>
+  <header>
+    <nav aria-label="Main navigation"><a class="brand" href="/">♆ BUYNEPTUNE</a><a href="/#items">Items &amp; prices</a></nav>
+    <button id="auth" hidden>Sign in with Discord</button>
+  </header>
+  <main>
+    <div class="hero">
+      <div><h1>Trading Hub</h1><p>Find Growtopia buy and sell offers. Contact traders in-game using their GrowID.</p></div>
+      <button id="post" class="primary" disabled>Post offer</button>
+    </div>
+    <p id="notice" role="status"></p>
+    <form id="editor" class="panel" hidden>
+      <h2 id="editor-title">Post an offer</h2>
+      <div class="fields">
+        <label>Item<select name="item_slug" id="offer-item" required></select></label>
+        <label>Offer type<select name="side"><option value="buy">Buying</option><option value="sell">Selling</option></select></label>
+        <label>Price per item (BGL)<input name="price_bgl" type="number" min="0.0001" max="1000000" step="0.0001" required></label>
+        <label>Quantity<input name="quantity" type="number" min="1" max="100000" step="1" value="1" required></label>
+        <label>Your public GrowID<input name="grow_id" pattern="[A-Za-z0-9]{1,24}" maxlength="24" required></label>
+        <label>Public note (optional)<input name="note" maxlength="240"></label>
+      </div>
+      <p>Offers expire 24 hours after posting.</p>
+      <button class="primary" type="submit">Save offer</button>
+      <button id="cancel" type="button">Cancel</button>
+    </form>
+    <section class="panel" aria-label="Offers">
+      <div class="fields">
+        <label>Item<select id="filter-item"><option value="">All tracked items</option></select></label>
+        <label>Offer type<select id="filter-side"><option value="">All offers</option><option value="buy">Buying</option><option value="sell">Selling</option></select></label>
+        <label>Sort<select id="sort"><option value="recent">Newest</option><option value="low">Lowest price</option><option value="high">Highest price</option></select></label>
+        <label id="mine-label" hidden><span>My offers only</span><input id="mine" type="checkbox"></label>
+      </div>
+      <p id="results" role="status">Loading offers…</p>
+      <div id="offers"></div>
+      <div class="pager"><button id="previous" hidden>Previous</button><button id="next" hidden>Next</button></div>
+    </section>
+  </main>
+  <dialog id="report">
+    <form id="report-form">
+      <h2>Report offer</h2>
+      <label>Reason<textarea required minlength="5" maxlength="300"></textarea></label>
+      <p id="report-status" role="status"></p>
+      <button class="primary" type="submit">Send report</button>
+      <button id="cancel-report" type="button">Cancel</button>
+    </form>
+  </dialog>
+</body>
+</html>
