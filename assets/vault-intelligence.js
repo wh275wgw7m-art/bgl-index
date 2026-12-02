@@ -46,6 +46,7 @@ const widthLimit=()=>Math.max(minWidth,Math.min(maxWidth,window.innerWidth-790))
 function setAdvisorWidth(value,persist=false){
 const next=Math.round(Math.min(widthLimit(),Math.max(minWidth,Number(value)||defaultWidth)));
 vaultShell.style.setProperty('--advisor-width',next+'px');
+document.documentElement.style.setProperty('--advisor-width',next+'px');
 resizeHandle.setAttribute('aria-valuenow',String(next));
 resizeHandle.setAttribute('aria-valuemax',String(widthLimit()));
 resizeHandle.title='Advisor width: '+next+'px. Drag to resize or double-click to reset.';
