@@ -33,14 +33,25 @@ else if(/today|action|next|what should|recommend|review/.test(q)){lines.push('He
 else if(/worth|portfolio|overview|holding|asset|how much/.test(q)){lines.push('Estimated total: '+bgl(x.t)+'. Liquid currency: '+bgl(x.li)+'. Items: '+bgl(x.it)+'. Worlds: '+bgl(x.s.balances?.worlds_bgl||0)+'.');if(x.max)lines.push('Largest recorded item: '+x.max.i.name+' worth approximately '+bgl(x.max.v)+'.');}
 else{lines.push('I can analyze your current Vault, review concentration, evaluate whether an item is affordable, summarize your goals or give you a short action list.');lines.push('Try: "Can I afford Neptune\'s Trident?", "Review my portfolio", or "What should I do today?"')}
 return lines.join('\n\n')}
-function bubble(text,cls){const e=node('div',text,cls);$('advisorMessages').append(e);$('advisorMessages').scrollTop=$('advisorMessages').scrollHeight}
-function ask(text){if(!state().user)return;bubble(text,'user-bubble');bubble(respond(text),'bot-bubble')}
-for(const b of document.querySelectorAll('[data-ask]'))b.onclick=()=>ask(b.dataset.ask);
+/* One shared advisor conversation, shown in the dedicated tab and floating panel. */
+let drawerOpen=false,lastFocus=null;
+const drawer=$('advisorDrawer'),launcher=$('advisorLauncher'),backdrop=$('advisorBackdrop');
+function bubble(text,cls){for(const id of ['advisorMessages','advisorQuickMessages']){const root=$(id);root.append(node('div',text,cls));root.scrollTop=root.scrollHeight}}
+function setDrawer(open,{focus=true}={}){drawerOpen=Boolean(open&&state().user);drawer.hidden=!drawerOpen;backdrop.hidden=!drawerOpen;launcher.setAttribute('aria-expanded',String(drawerOpen));launcher.classList.toggle('is-open',drawerOpen);document.body.classList.toggle('advisor-drawer-open',drawerOpen);
+if(drawerOpen){lastFocus=document.activeElement;if(focus)$('advisorQuickQuestion').focus()}else if(focus&&lastFocus?.isConnected){lastFocus.focus()}}
+function ask(text,{open=false}={}){if(!state().user)return;if(open&&!drawerOpen)setDrawer(true);bubble(text,'user-bubble');bubble(respond(text),'bot-bubble')}
+launcher.addEventListener('click',()=>setDrawer(!drawerOpen));
+$('advisorClose').addEventListener('click',()=>setDrawer(false));
+backdrop.addEventListener('click',()=>setDrawer(false));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&drawerOpen)setDrawer(false)});
+for(const b of document.querySelectorAll('[data-ask]'))b.onclick=()=>ask(b.dataset.ask,{open:!!b.closest('#advisorDrawer')});
 $('advisorForm').onsubmit=e=>{e.preventDefault();const q=$('advisorQuestion').value.trim();if(!q)return;ask(q);$('advisorQuestion').value=''};
+$('advisorQuickForm').onsubmit=e=>{e.preventDefault();const q=$('advisorQuickQuestion').value.trim();if(!q)return;ask(q);$('advisorQuickQuestion').value=''};
+function syncAdvisorVisibility(){const logged=Boolean(state().user);$('advisorFloat').hidden=!logged;if(!logged){setDrawer(false,{focus:false});for(const id of ['advisorMessages','advisorQuickMessages']){$(id).replaceChildren(node('div','Ask me about your portfolio or goals.','bot-bubble'))}}}
 function renderActions(){const root=$('actionList');if(!root)return;const a=suggestions();root.replaceChildren(...a.map((t,i)=>{const p=node('div','','action-entry');p.append(node('span',String(i+1).padStart(2,'0')),node('p',t));return p}))}
-$('review-actions').onclick=()=>{setView('advisor');ask("What should I do today?")};
-function updatePanels(){populate();if(state().user){drawPlanner();renderComparison();renderActions()}}
+$('review-actions').onclick=()=>ask("What should I do today?",{open:true});
+function updatePanels(){populate();syncAdvisorVisibility();if(state().user){drawPlanner();renderComparison();renderActions()}}
 let journalLoadedFor=null;window.addEventListener('neptune:vault-updated',()=>{updatePanels();const u=state().user;if(u&&journalLoadedFor!==u.id){journalLoadedFor=u.id;loadTrades().catch(e=>status(e.message))}});
 $('tradeDate').value=new Date().toISOString().slice(0,10);
-db.auth.onAuthStateChange((event)=>{if(event==='SIGNED_OUT'){trades=[];journalReady=false;journalLoadedFor=null;drawTrades()}if(event==='SIGNED_IN'){journalLoadedFor=null;setTimeout(()=>{const u=state().user;if(u){journalLoadedFor=u.id;loadTrades().catch(e=>status(e.message))}},400)}});
+db.auth.onAuthStateChange((event)=>{if(event==='SIGNED_OUT'){trades=[];journalReady=false;journalLoadedFor=null;drawTrades();setTimeout(syncAdvisorVisibility,0)}if(event==='SIGNED_IN'){journalLoadedFor=null;setTimeout(()=>{const u=state().user;if(u){journalLoadedFor=u.id;loadTrades().catch(e=>status(e.message))}},400)}});
 setTimeout(()=>{populate();updatePanels();if(state().user){journalLoadedFor=state().user.id;loadTrades().catch(e=>status(e.message))}const hash=location.hash.slice(1);if(['overview','activity','plan','advisor'].includes(hash))setView(hash);fetchOffers()},350);
