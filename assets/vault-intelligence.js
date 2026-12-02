@@ -94,15 +94,60 @@ else if(wasOpen&&focus&&lastFocus?.isConnected)lastFocus.focus();
 }
 if(dockQuery.addEventListener)dockQuery.addEventListener('change',()=>setDrawer(false,{focus:false}));
 else dockQuery.addListener(()=>setDrawer(false,{focus:false}));
-function ask(text,{open=false}={}){if(!state().user)return;if(open&&!drawerOpen)setDrawer(true);bubble(text,'user-bubble');bubble(respond(text),'bot-bubble')}
+/* Gemini is OPT-IN. Until enabled, questions are answered on-device by our existing rules. */
+let aiBusy=false;
+const chatHistory=[];
+const aiToggle=$('advisorUseAI'),aiStatus=$('advisorAIStatus');
+aiToggle.checked=false; // require explicit consent on each page visit
+aiToggle.addEventListener('change',()=>{aiStatus.textContent=aiToggle.checked?'Gemini AI enabled. Up to 5 questions per UTC day.':'Rule-based Advisor active — no portfolio data sent to Gemini.'});
+async function ask(text,{open=false}={}){
+if(!state().user||aiBusy)return;
+const question=String(text||'').trim().slice(0,500);if(!question)return;
+if(open&&!drawerOpen)setDrawer(true);
+bubble(question,'user-bubble');
+const history=chatHistory.slice(-6);
+chatHistory.push({role:'user',text:question});
+if(!aiToggle.checked){
+const response=respond(question);bubble(response,'bot-bubble');
+chatHistory.push({role:'assistant',text:response});return;
+}
+aiBusy=true;
+aiStatus.textContent='Asking Gemini securely…';
+for(const el of [$('advisorQuestion'),$('advisorQuickQuestion')])el.disabled=true;
+try{
+  const session=await db.auth.getSession();
+  const token=session?.data?.session?.access_token;
+  if(!token)throw Error('Sign in again to use Gemini AI.');
+  const result=await fetch('https://vdwgozdsywisxewkbsgz.supabase.co/functions/v1/neptune-ai',{
+    method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_KnYWXBsmhPyo7PtS_MMNnw_vhC_Zhiv','Authorization':'Bearer '+token},
+    body:JSON.stringify({message:question,consent:true,history})
+  });
+  const data=await result.json().catch(()=>({}));
+  if(!result.ok||typeof data.text!=='string'||!data.text)throw Error(data.error||'AI service currently unavailable.');
+  if(!state().user)return;
+  const response=data.text.slice(0,3500);
+  bubble('✦ Gemini AI Beta\n\n'+response,'bot-bubble');
+  chatHistory.push({role:'assistant',text:response});
+  aiStatus.textContent='Gemini AI Beta · '+(Number.isInteger(data.remaining)?data.remaining+' free message(s) left today':'Message delivered');
+}catch(e){
+  if(!state().user)return;
+  const fallback=respond(question);
+  bubble('Gemini unavailable: '+(e?.message||'Please try later')+'\n\nRule-based answer:\n'+fallback,'bot-bubble');
+  chatHistory.push({role:'assistant',text:fallback});
+  aiStatus.textContent='Rule-based fallback active — no new AI response.';
+}finally{
+  aiBusy=false;
+  for(const el of [$('advisorQuestion'),$('advisorQuickQuestion')])el.disabled=false;
+}
+}
 launcher.addEventListener('click',()=>setDrawer(!drawerOpen));
 $('advisorClose').addEventListener('click',()=>setDrawer(false));
 backdrop.addEventListener('click',()=>setDrawer(false));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&drawerOpen)setDrawer(false)});
 for(const b of document.querySelectorAll('[data-ask]'))b.onclick=()=>ask(b.dataset.ask,{open:!!b.closest('#advisorDrawer')});
-$('advisorForm').onsubmit=e=>{e.preventDefault();const q=$('advisorQuestion').value.trim();if(!q)return;ask(q);$('advisorQuestion').value=''};
-$('advisorQuickForm').onsubmit=e=>{e.preventDefault();const q=$('advisorQuickQuestion').value.trim();if(!q)return;ask(q);$('advisorQuickQuestion').value=''};
-function syncAdvisorVisibility(){const logged=Boolean(state().user);$('advisorFloat').hidden=!logged;setDrawer(logged&&drawerOpen,{focus:false});if(!logged){for(const id of ['advisorMessages','advisorQuickMessages']){$(id).replaceChildren(node('div','Ask me about your portfolio or goals.','bot-bubble'))}}}
+$('advisorForm').onsubmit=e=>{e.preventDefault();const q=$('advisorQuestion').value.trim();if(!q||aiBusy)return;void ask(q);$('advisorQuestion').value=''};
+$('advisorQuickForm').onsubmit=e=>{e.preventDefault();const q=$('advisorQuickQuestion').value.trim();if(!q||aiBusy)return;void ask(q);$('advisorQuickQuestion').value=''};
+function syncAdvisorVisibility(){const logged=Boolean(state().user);$('advisorFloat').hidden=!logged;setDrawer(logged&&drawerOpen,{focus:false});if(!logged){aiToggle.checked=false;chatHistory.length=0;aiStatus.textContent='Rule-based Advisor active — no portfolio data sent to Gemini.';for(const id of ['advisorMessages','advisorQuickMessages']){$(id).replaceChildren(node('div','Ask me about your portfolio or goals.','bot-bubble'))}}}
 function renderActions(){const root=$('actionList');if(!root)return;const a=suggestions();root.replaceChildren(...a.map((t,i)=>{const p=node('div','','action-entry');p.append(node('span',String(i+1).padStart(2,'0')),node('p',t));return p}))}
 $('review-actions').onclick=()=>ask("What should I do today?",{open:true});
 function updatePanels(){populate();syncAdvisorVisibility();if(state().user){drawPlanner();renderComparison();renderActions()}}
