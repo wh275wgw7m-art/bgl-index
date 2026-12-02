@@ -13,7 +13,7 @@ const MAX_MESSAGE = 500;
 const COMMON_HEADERS = {'Content-Type':'application/json','Cache-Control':'no-store'};
 
 function answer(origin: string, data: unknown, status = 200) {
-  return new Response(JSON.stringify(data), {status, headers:{
+  return new Response(status===204?null:JSON.stringify(data), {status, headers:{
     ...COMMON_HEADERS,
     'Access-Control-Allow-Origin':ALLOWED_ORIGINS.has(origin)?origin:'https://buyneptune.com',
     'Access-Control-Allow-Headers':'authorization, apikey, content-type, x-client-info',
