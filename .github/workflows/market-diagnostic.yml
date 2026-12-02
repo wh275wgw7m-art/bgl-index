@@ -1,0 +1,43 @@
+name: Marketplace browser diagnostic
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/market-diagnostic.yml'
+permissions:
+  contents: read
+jobs:
+  diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Test public listing rendering
+        run: |
+          node <<'JS'
+          const { chromium } = require('playwright');
+          (async () => {
+            const browser = await chromium.launch();
+            for (const [name,url] of Object.entries({
+              eldorado: 'https://www.eldorado.gg/buy-growtopia-diamond-locks/g/99-0-0?growtopia-lock-type=blue-gem-lock',
+              g2g: 'https://www.g2g.com/categories/growtopia-item/offer/group?fa=8c768452%3Afce4a5f7%7Cfbe410c8%3A1110885b'
+            })) {
+              const page = await browser.newPage();
+              try {
+                const response = await page.goto(url,{waitUntil:'domcontentloaded',timeout:30000});
+                console.log(name, 'HTTP', response?.status(), 'title', await page.title());
+                if (!response?.ok()) continue;
+                await page.waitForTimeout(5000);
+                const body = await page.locator('body').innerText();
+                console.log(name, 'rendered text length', body.length, 'price markers', (body.match(/\$\s*\d+(?:\.\d+)?/g)||[]).length);
+                console.log(name, 'challenge indicator', /verify you are human|access denied|captcha|checking your browser/i.test(body));
+              } catch(e) { console.log(name, String(e)); }
+              finally { await page.close(); }
+            }
+            await browser.close();
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
