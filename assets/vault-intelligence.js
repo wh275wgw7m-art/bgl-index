@@ -36,9 +36,23 @@ return lines.join('\n\n')}
 /* One shared advisor conversation, shown in the dedicated tab and floating panel. */
 let drawerOpen=false,lastFocus=null;
 const drawer=$('advisorDrawer'),launcher=$('advisorLauncher'),backdrop=$('advisorBackdrop');
+const dockQuery=window.matchMedia('(min-width:1250px)');
 function bubble(text,cls){for(const id of ['advisorMessages','advisorQuickMessages']){const root=$(id);root.append(node('div',text,cls));root.scrollTop=root.scrollHeight}}
-function setDrawer(open,{focus=true}={}){drawerOpen=Boolean(open&&state().user);drawer.hidden=!drawerOpen;backdrop.hidden=!drawerOpen;launcher.setAttribute('aria-expanded',String(drawerOpen));launcher.classList.toggle('is-open',drawerOpen);document.body.classList.toggle('advisor-drawer-open',drawerOpen);
-if(drawerOpen){lastFocus=document.activeElement;if(focus)$('advisorQuickQuestion').focus()}else if(focus&&lastFocus?.isConnected){lastFocus.focus()}}
+function setDrawer(open,{focus=true}={}){
+const logged=Boolean(state().user),docked=dockQuery.matches&&logged;
+const wasOpen=drawerOpen;drawerOpen=!docked&&Boolean(open&&logged);
+drawer.hidden=!(docked||drawerOpen);backdrop.hidden=!drawerOpen;
+launcher.setAttribute('aria-expanded',String(docked||drawerOpen));
+launcher.classList.toggle('is-open',drawerOpen);
+drawer.setAttribute('role',docked?'complementary':'dialog');
+drawer.setAttribute('aria-modal',drawerOpen?'true':'false');
+document.body.classList.toggle('advisor-drawer-open',drawerOpen&&window.innerWidth<=700);
+if(docked){if(focus&&open)$('advisorQuickQuestion').focus();return}
+if(drawerOpen){lastFocus=document.activeElement;if(focus)$('advisorQuickQuestion').focus()}
+else if(wasOpen&&focus&&lastFocus?.isConnected)lastFocus.focus();
+}
+if(dockQuery.addEventListener)dockQuery.addEventListener('change',()=>setDrawer(false,{focus:false}));
+else dockQuery.addListener(()=>setDrawer(false,{focus:false}));
 function ask(text,{open=false}={}){if(!state().user)return;if(open&&!drawerOpen)setDrawer(true);bubble(text,'user-bubble');bubble(respond(text),'bot-bubble')}
 launcher.addEventListener('click',()=>setDrawer(!drawerOpen));
 $('advisorClose').addEventListener('click',()=>setDrawer(false));
@@ -47,7 +61,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&drawerOpen)setDrawe
 for(const b of document.querySelectorAll('[data-ask]'))b.onclick=()=>ask(b.dataset.ask,{open:!!b.closest('#advisorDrawer')});
 $('advisorForm').onsubmit=e=>{e.preventDefault();const q=$('advisorQuestion').value.trim();if(!q)return;ask(q);$('advisorQuestion').value=''};
 $('advisorQuickForm').onsubmit=e=>{e.preventDefault();const q=$('advisorQuickQuestion').value.trim();if(!q)return;ask(q);$('advisorQuickQuestion').value=''};
-function syncAdvisorVisibility(){const logged=Boolean(state().user);$('advisorFloat').hidden=!logged;if(!logged){setDrawer(false,{focus:false});for(const id of ['advisorMessages','advisorQuickMessages']){$(id).replaceChildren(node('div','Ask me about your portfolio or goals.','bot-bubble'))}}}
+function syncAdvisorVisibility(){const logged=Boolean(state().user);$('advisorFloat').hidden=!logged;setDrawer(logged&&drawerOpen,{focus:false});if(!logged){for(const id of ['advisorMessages','advisorQuickMessages']){$(id).replaceChildren(node('div','Ask me about your portfolio or goals.','bot-bubble'))}}}
 function renderActions(){const root=$('actionList');if(!root)return;const a=suggestions();root.replaceChildren(...a.map((t,i)=>{const p=node('div','','action-entry');p.append(node('span',String(i+1).padStart(2,'0')),node('p',t));return p}))}
 $('review-actions').onclick=()=>ask("What should I do today?",{open:true});
 function updatePanels(){populate();syncAdvisorVisibility();if(state().user){drawPlanner();renderComparison();renderActions()}}
