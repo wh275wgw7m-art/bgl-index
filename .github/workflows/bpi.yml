@@ -1,4 +1,4 @@
-name: 45-minute Eldorado BPI
+name: 30-minute Eldorado BPI
 on:
   workflow_dispatch:
   push:
