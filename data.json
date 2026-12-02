@@ -39,41 +39,11 @@
     },
     {
       "date": "2026-12-02",
-      "price": 7.4858,
+      "price": 6,
       "kind": "bpi",
       "verified": false,
-      "sellers": [
-        {
-          "name": "Levagt_ID",
-          "price": 7.25,
-          "reviews": 2489,
-          "rating": 99.7
-        },
-        {
-          "name": "RickkShop",
-          "price": 7.9,
-          "reviews": 19389,
-          "rating": 99.4
-        },
-        {
-          "name": "PaoPaoShop",
-          "price": 7.9,
-          "reviews": 87543,
-          "rating": 100
-        },
-        {
-          "name": "CNLTeam",
-          "price": 8.689,
-          "reviews": 1533001,
-          "rating": 99.3
-        },
-        {
-          "name": "BglsKING",
-          "price": 8.69,
-          "reviews": 7601,
-          "rating": 99.6
-        }
-      ]
+      "source": "Manual historical correction",
+      "sellers": []
     },
     {
       "date": "2026-12-02T11:12:37.389Z",
