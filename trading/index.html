@@ -15,4 +15,4 @@ async function load(){rows=check(await db.from('listings').select('*,profiles(gr
 for(const id of ['search','filter','sort'])$(id).addEventListener('input',render);$('refresh').onclick=()=>load().catch(fail);setInterval(()=>load().catch(fail),30000);
 fetch('/items.json').then(r=>r.json()).then(d=>{catalog=(Array.isArray(d)?d:d.items||[]).map(x=>x.name).filter(Boolean);$('catalog').replaceChildren(...catalog.map(x=>{const o=document.createElement('option');o.value=x;return o}))}).catch(()=>{});
 try{const r=await db.auth.getSession();user=check(r)?.session?.user||null;await sync()}catch(e){fail(e)}
-</script></body></html>
+</script><script>document.addEventListener('DOMContentLoaded',()=>{const q=new URLSearchParams(location.search).get('item');if(q){const search=document.getElementById('search'),item=document.getElementById('item');search.value=q;item.value=q;search.dispatchEvent(new Event('input'));}});</script></body></html>
