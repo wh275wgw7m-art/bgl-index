@@ -1,0 +1,890 @@
+[
+  {
+    "name": "Neptune's Armor",
+    "slug": "neptune-s-armor",
+    "icon": "https://cdn.growtopiawiki.com/sprites/13566.png",
+    "category": "Chest",
+    "base": 220,
+    "sensitivity": 1
+  },
+  {
+    "name": "Neptune's Chariot",
+    "slug": "neptune-s-chariot",
+    "icon": "https://cdn.growtopiawiki.com/sprites/11012.png",
+    "category": "Feet",
+    "base": 220,
+    "sensitivity": 1
+  },
+  {
+    "name": "Neptune's Crown",
+    "slug": "neptune-s-crown",
+    "icon": "https://cdn.growtopiawiki.com/sprites/12188.png",
+    "category": "Hat",
+    "base": 280,
+    "sensitivity": 1
+  },
+  {
+    "name": "Neptune's Pendant",
+    "slug": "neptune-s-pendant",
+    "icon": "https://cdn.growtopiawiki.com/sprites/15520.png",
+    "category": "Neck",
+    "base": 70,
+    "sensitivity": 1
+  },
+  {
+    "name": "Neptune's Trident",
+    "slug": "neptune-s-trident",
+    "icon": "https://cdn.growtopiawiki.com/sprites/9758.png",
+    "category": "Hand",
+    "base": 600,
+    "sensitivity": 1
+  },
+  {
+    "name": "Neptune's Gauntlet",
+    "slug": "neptune-s-gauntlet",
+    "icon": "https://cdn.growtopiawiki.com/sprites/16228.png",
+    "category": "—",
+    "base": 50,
+    "sensitivity": 1
+  },
+  {
+    "name": "Phoenix Armor",
+    "slug": "phoenix-armor",
+    "icon": "https://cdn.growtopiawiki.com/sprites/11008.png",
+    "category": "Shirt",
+    "base": 40,
+    "sensitivity": 1
+  },
+  {
+    "name": "Phoenix Crown",
+    "slug": "phoenix-crown",
+    "icon": "https://cdn.growtopiawiki.com/sprites/4820.png",
+    "category": "Hat",
+    "base": 7,
+    "sensitivity": 1
+  },
+  {
+    "name": "Phoenix Feet",
+    "slug": "phoenix-feet",
+    "icon": "https://cdn.growtopiawiki.com/sprites/12186.png",
+    "category": "Feet",
+    "base": 3,
+    "sensitivity": 1
+  },
+  {
+    "name": "Phoenix Hair",
+    "slug": "phoenix-hair",
+    "icon": "https://cdn.growtopiawiki.com/sprites/8588.png",
+    "category": "Hair",
+    "base": 3,
+    "sensitivity": 1
+  },
+  {
+    "name": "Phoenix Mantle",
+    "slug": "phoenix-mantle",
+    "icon": "https://cdn.growtopiawiki.com/sprites/14600.png",
+    "category": "—",
+    "base": 2.5,
+    "sensitivity": 1
+  },
+  {
+    "name": "Phoenix Pacifier",
+    "slug": "phoenix-pacifier",
+    "icon": "https://cdn.growtopiawiki.com/sprites/2854.png",
+    "category": "Hand",
+    "base": 2.5,
+    "sensitivity": 1
+  },
+  {
+    "name": "Phoenix Paraglider",
+    "slug": "phoenix-paraglider",
+    "icon": "https://cdn.growtopiawiki.com/sprites/15524.png",
+    "category": "—",
+    "base": 1.5,
+    "sensitivity": 1
+  },
+  {
+    "name": "Phoenix Scarf",
+    "slug": "phoenix-scarf",
+    "icon": "https://cdn.growtopiawiki.com/sprites/9730.png",
+    "category": "Chest",
+    "base": 35,
+    "sensitivity": 1
+  },
+  {
+    "name": "Phoenix Sickles",
+    "slug": "phoenix-sickles",
+    "icon": "https://cdn.growtopiawiki.com/sprites/13572.png",
+    "category": "—",
+    "base": 3.5,
+    "sensitivity": 1
+  },
+  {
+    "name": "Phoenix Sword",
+    "slug": "phoenix-sword",
+    "icon": "https://cdn.growtopiawiki.com/sprites/6312.png",
+    "category": "Hand",
+    "base": 3.5,
+    "sensitivity": 1
+  },
+  {
+    "name": "Phoenix Wings",
+    "slug": "phoenix-wings",
+    "icon": "https://cdn.growtopiawiki.com/sprites/1674.png",
+    "category": "Back",
+    "base": 390,
+    "sensitivity": 1
+  },
+  {
+    "name": "Noble Phoenix",
+    "slug": "noble-phoenix",
+    "icon": "https://cdn.growtopiawiki.com/sprites/16230.png",
+    "category": "—",
+    "base": 13,
+    "sensitivity": 1
+  },
+  {
+    "name": "Golden Angel Wings",
+    "slug": "golden-angel-wings",
+    "icon": "https://cdn.growtopiawiki.com/sprites/1460.png",
+    "category": "Back",
+    "base": 12,
+    "sensitivity": 1
+  },
+  {
+    "name": "Teeny Golden Wings",
+    "slug": "teeny-golden-wings",
+    "icon": "https://cdn.growtopiawiki.com/sprites/2392.png",
+    "category": "Back",
+    "base": 10,
+    "sensitivity": 1
+  },
+  {
+    "name": "Golden Silk Scarf",
+    "slug": "golden-silk-scarf",
+    "icon": "https://cdn.growtopiawiki.com/sprites/10634.png",
+    "category": "Chest",
+    "base": 11,
+    "sensitivity": 1
+  },
+  {
+    "name": "Golden Heart Aura",
+    "slug": "golden-heart-aura",
+    "icon": "https://cdn.growtopiawiki.com/sprites/10644.png",
+    "category": "Back",
+    "base": 10.5,
+    "sensitivity": 1
+  },
+  {
+    "name": "Golden Heart Glasses",
+    "slug": "golden-heart-glasses",
+    "icon": "https://cdn.growtopiawiki.com/sprites/4420.png",
+    "category": "Face",
+    "base": 10.5,
+    "sensitivity": 1
+  },
+  {
+    "name": "Golden Heart Shirt",
+    "slug": "golden-heart-shirt",
+    "icon": "https://cdn.growtopiawiki.com/sprites/5646.png",
+    "category": "Shirt",
+    "base": 10,
+    "sensitivity": 1
+  },
+  {
+    "name": "Golden Heartthrob Helm",
+    "slug": "golden-heartthrob-helm",
+    "icon": "https://cdn.growtopiawiki.com/sprites/9326.png",
+    "category": "Hat",
+    "base": 10,
+    "sensitivity": 1
+  },
+  {
+    "name": "Golden Diaper",
+    "slug": "golden-diaper",
+    "icon": "https://cdn.growtopiawiki.com/sprites/1462.png",
+    "category": "Pants",
+    "base": 11,
+    "sensitivity": 1
+  },
+  {
+    "name": "Golden Air Robinsons",
+    "slug": "golden-air-robinsons",
+    "icon": "https://cdn.growtopiawiki.com/sprites/1822.png",
+    "category": "Feet",
+    "base": 11,
+    "sensitivity": 1
+  },
+  {
+    "name": "Golden Love Bug",
+    "slug": "golden-love-bug",
+    "icon": "https://cdn.growtopiawiki.com/sprites/2394.png",
+    "category": "Feet",
+    "base": 10,
+    "sensitivity": 1
+  },
+  {
+    "name": "Golden Pegasus",
+    "slug": "golden-pegasus",
+    "icon": "https://cdn.growtopiawiki.com/sprites/4414.png",
+    "category": "Feet",
+    "base": 10,
+    "sensitivity": 1
+  },
+  {
+    "name": "Golden Talaria",
+    "slug": "golden-talaria",
+    "icon": "https://cdn.growtopiawiki.com/sprites/5650.png",
+    "category": "Feet",
+    "base": 10,
+    "sensitivity": 1
+  },
+  {
+    "name": "Golden Heartbow",
+    "slug": "golden-heartbow",
+    "icon": "https://cdn.growtopiawiki.com/sprites/1464.png",
+    "category": "Hand",
+    "base": 10,
+    "sensitivity": 1
+  },
+  {
+    "name": "Golden Heartstaff",
+    "slug": "golden-heartstaff",
+    "icon": "https://cdn.growtopiawiki.com/sprites/7828.png",
+    "category": "Hand",
+    "base": 9.8,
+    "sensitivity": 1
+  },
+  {
+    "name": "Golden Heartsword",
+    "slug": "golden-heartsword",
+    "icon": "https://cdn.growtopiawiki.com/sprites/7832.png",
+    "category": "Hand",
+    "base": 9.8,
+    "sensitivity": 1
+  },
+  {
+    "name": "Golden Stained Glass Scepter",
+    "slug": "golden-stained-glass-scepter",
+    "icon": "https://cdn.growtopiawiki.com/sprites/13136.png",
+    "category": "Hand",
+    "base": 9.8,
+    "sensitivity": 1
+  },
+  {
+    "name": "Hovernator Drone - Golden",
+    "slug": "hovernator-drone-golden",
+    "icon": "https://cdn.growtopiawiki.com/sprites/7574.png",
+    "category": "Hand",
+    "base": 240,
+    "sensitivity": 1
+  },
+  {
+    "name": "Da Vinci Wings",
+    "slug": "da-vinci-wings",
+    "icon": "https://cdn.growtopiawiki.com/sprites/8286.png",
+    "category": "Back",
+    "base": 50,
+    "sensitivity": 1
+  },
+  {
+    "name": "Golden Heartbreak Wings",
+    "slug": "golden-heartbreak-wings",
+    "icon": "https://cdn.growtopiawiki.com/sprites/11666.png",
+    "category": "Back",
+    "base": 9.8,
+    "sensitivity": 1
+  },
+  {
+    "name": "Golden Sunset Cape",
+    "slug": "golden-sunset-cape",
+    "icon": "https://cdn.growtopiawiki.com/sprites/9322.png",
+    "category": "Back",
+    "base": 10,
+    "sensitivity": 1
+  },
+  {
+    "name": "Nightmare Devil Wings",
+    "slug": "nightmare-devil-wings",
+    "icon": "https://cdn.growtopiawiki.com/sprites/1970.png",
+    "category": "Back",
+    "base": 12,
+    "sensitivity": 1
+  },
+  {
+    "name": "Golden Diamond Necklace",
+    "slug": "golden-diamond-necklace",
+    "icon": "https://cdn.growtopiawiki.com/sprites/1466.png",
+    "category": "Chest",
+    "base": 10.5,
+    "sensitivity": 1
+  },
+  {
+    "name": "Ultraviolet Aura",
+    "slug": "ultraviolet-aura",
+    "icon": "https://cdn.growtopiawiki.com/sprites/11050.png",
+    "category": "Back",
+    "base": 2.5,
+    "sensitivity": 1
+  },
+  {
+    "name": "Ultraviolet Sword",
+    "slug": "ultraviolet-sword",
+    "icon": "https://cdn.growtopiawiki.com/sprites/13606.png",
+    "category": "—",
+    "base": 3,
+    "sensitivity": 1
+  },
+  {
+    "name": "Draconic Wings",
+    "slug": "draconic-wings",
+    "icon": "https://cdn.growtopiawiki.com/sprites/5754.png",
+    "category": "Back",
+    "base": 28,
+    "sensitivity": 1
+  },
+  {
+    "name": "Draconic Soul Aura",
+    "slug": "draconic-soul-aura",
+    "icon": "https://cdn.growtopiawiki.com/sprites/10576.png",
+    "category": "Chest",
+    "base": 5,
+    "sensitivity": 1
+  },
+  {
+    "name": "Dancemaster's Crown",
+    "slug": "dancemaster-s-crown",
+    "icon": "https://cdn.growtopiawiki.com/sprites/6300.png",
+    "category": "Hat",
+    "base": 2,
+    "sensitivity": 1
+  },
+  {
+    "name": "Hellfire Horns - Ruby",
+    "slug": "hellfire-horns-ruby",
+    "icon": "https://cdn.growtopiawiki.com/sprites/8012.png",
+    "category": "Hat",
+    "base": 480,
+    "sensitivity": 1
+  },
+  {
+    "name": "Astro Shades - Red",
+    "slug": "astro-shades-red",
+    "icon": "https://cdn.growtopiawiki.com/sprites/8816.png",
+    "category": "Face",
+    "base": 230,
+    "sensitivity": 1
+  },
+  {
+    "name": "Morty the Diamond Elephant",
+    "slug": "morty-the-diamond-elephant",
+    "icon": "https://cdn.growtopiawiki.com/sprites/7842.png",
+    "category": "Face",
+    "base": 105,
+    "sensitivity": 1
+  },
+  {
+    "name": "Rayman's Fist",
+    "slug": "rayman-s-fist",
+    "icon": "https://cdn.growtopiawiki.com/sprites/5480.png",
+    "category": "Hand",
+    "base": 100,
+    "sensitivity": 1
+  },
+  {
+    "name": "Nightking's Cape - Midnight Blue",
+    "slug": "nightking-s-cape-midnight-blue",
+    "icon": "https://cdn.growtopiawiki.com/sprites/8582.png",
+    "category": "Back",
+    "base": 600,
+    "sensitivity": 0.8
+  },
+  {
+    "name": "Weather Machine - Pagoda",
+    "slug": "weather-machine-pagoda",
+    "icon": "https://cdn.growtopiawiki.com/sprites/4242.png",
+    "category": "Weather Machine",
+    "base": 8,
+    "sensitivity": 1
+  },
+  {
+    "name": "Fishing Hat",
+    "slug": "fishing-hat",
+    "icon": "https://cdn.growtopiawiki.com/sprites/3042.png",
+    "category": "Hat",
+    "base": 36,
+    "sensitivity": 1
+  },
+  {
+    "name": "Hellfire Horns - Black",
+    "slug": "hellfire-horns-black",
+    "icon": "https://cdn.growtopiawiki.com/sprites/8006.png",
+    "category": "Hat",
+    "base": 11,
+    "sensitivity": 1
+  },
+  {
+    "name": "Hellfire Horns - Blue",
+    "slug": "hellfire-horns-blue",
+    "icon": "https://cdn.growtopiawiki.com/sprites/8008.png",
+    "category": "Hat",
+    "base": 22,
+    "sensitivity": 1
+  },
+  {
+    "name": "Hellfire Horns - Orange",
+    "slug": "hellfire-horns-orange",
+    "icon": "https://cdn.growtopiawiki.com/sprites/8010.png",
+    "category": "Hat",
+    "base": 9,
+    "sensitivity": 1
+  },
+  {
+    "name": "Horns of Growganoth",
+    "slug": "horns-of-growganoth",
+    "icon": "https://cdn.growtopiawiki.com/sprites/9036.png",
+    "category": "Hat",
+    "base": 3.4,
+    "sensitivity": 1
+  },
+  {
+    "name": "Ghastly Robe",
+    "slug": "ghastly-robe",
+    "icon": "https://cdn.growtopiawiki.com/sprites/5088.png",
+    "category": "Shirt",
+    "base": 3.6,
+    "sensitivity": 1
+  },
+  {
+    "name": "Dueling Star Fighter - Imperial Enforcer",
+    "slug": "dueling-star-fighter-imperial-enforcer",
+    "icon": "https://cdn.growtopiawiki.com/sprites/9138.png",
+    "category": "Feet",
+    "base": 0.25,
+    "sensitivity": 1
+  },
+  {
+    "name": "Dueling Star Fighter - Rebel Raider",
+    "slug": "dueling-star-fighter-rebel-raider",
+    "icon": "https://cdn.growtopiawiki.com/sprites/9136.png",
+    "category": "Feet",
+    "base": 0.25,
+    "sensitivity": 1
+  },
+  {
+    "name": "Genie's Lamp - Blue",
+    "slug": "genie-s-lamp-blue",
+    "icon": "https://cdn.growtopiawiki.com/sprites/8294.png",
+    "category": "Feet",
+    "base": 95,
+    "sensitivity": 1
+  },
+  {
+    "name": "Genie's Lamp - Green",
+    "slug": "genie-s-lamp-green",
+    "icon": "https://cdn.growtopiawiki.com/sprites/8288.png",
+    "category": "Feet",
+    "base": 2.1,
+    "sensitivity": 1
+  },
+  {
+    "name": "Genie's Lamp - Red",
+    "slug": "genie-s-lamp-red",
+    "icon": "https://cdn.growtopiawiki.com/sprites/8292.png",
+    "category": "Feet",
+    "base": 6.5,
+    "sensitivity": 1
+  },
+  {
+    "name": "Genie's Lamp - Yellow",
+    "slug": "genie-s-lamp-yellow",
+    "icon": "https://cdn.growtopiawiki.com/sprites/8290.png",
+    "category": "Feet",
+    "base": 2.1,
+    "sensitivity": 1
+  },
+  {
+    "name": "Riding World Lock - Green Light",
+    "slug": "riding-world-lock-green-light",
+    "icon": "https://cdn.growtopiawiki.com/sprites/8898.png",
+    "category": "Feet",
+    "base": 0.8,
+    "sensitivity": 1
+  },
+  {
+    "name": "Riding World Lock - Purple Light",
+    "slug": "riding-world-lock-purple-light",
+    "icon": "https://cdn.growtopiawiki.com/sprites/8900.png",
+    "category": "Feet",
+    "base": 0.8,
+    "sensitivity": 1
+  },
+  {
+    "name": "Riding World Lock - White Light",
+    "slug": "riding-world-lock-white-light",
+    "icon": "https://cdn.growtopiawiki.com/sprites/8902.png",
+    "category": "Feet",
+    "base": 0.95,
+    "sensitivity": 1
+  },
+  {
+    "name": "Riding World Lock - Yellow Light",
+    "slug": "riding-world-lock-yellow-light",
+    "icon": "https://cdn.growtopiawiki.com/sprites/8904.png",
+    "category": "Feet",
+    "base": 2.4,
+    "sensitivity": 1
+  },
+  {
+    "name": "Astro Shades - Green",
+    "slug": "astro-shades-green",
+    "icon": "https://cdn.growtopiawiki.com/sprites/8822.png",
+    "category": "Face",
+    "base": 3.3,
+    "sensitivity": 1
+  },
+  {
+    "name": "Astro Shades - Orange",
+    "slug": "astro-shades-orange",
+    "icon": "https://cdn.growtopiawiki.com/sprites/8818.png",
+    "category": "Face",
+    "base": 3.3,
+    "sensitivity": 1
+  },
+  {
+    "name": "Astro Shades - Purple",
+    "slug": "astro-shades-purple",
+    "icon": "https://cdn.growtopiawiki.com/sprites/8820.png",
+    "category": "Face",
+    "base": 9,
+    "sensitivity": 1
+  },
+  {
+    "name": "Eivor's Tattoos",
+    "slug": "eivor-s-tattoos",
+    "icon": "https://cdn.growtopiawiki.com/sprites/12758.png",
+    "category": "Face",
+    "base": 18,
+    "sensitivity": 1
+  },
+  {
+    "name": "Morty the Gray Elephant",
+    "slug": "morty-the-gray-elephant",
+    "icon": "https://cdn.growtopiawiki.com/sprites/7836.png",
+    "category": "Face",
+    "base": 2.1,
+    "sensitivity": 1
+  },
+  {
+    "name": "Morty the Orange Elephant",
+    "slug": "morty-the-orange-elephant",
+    "icon": "https://cdn.growtopiawiki.com/sprites/7838.png",
+    "category": "Face",
+    "base": 2.1,
+    "sensitivity": 1
+  },
+  {
+    "name": "Morty the Pink Elephant",
+    "slug": "morty-the-pink-elephant",
+    "icon": "https://cdn.growtopiawiki.com/sprites/7840.png",
+    "category": "Face",
+    "base": 4.3,
+    "sensitivity": 1
+  },
+  {
+    "name": "Crystal Infused Sword",
+    "slug": "crystal-infused-sword",
+    "icon": "https://cdn.growtopiawiki.com/sprites/9716.png",
+    "category": "Hand",
+    "base": 4.5,
+    "sensitivity": 1
+  },
+  {
+    "name": "Emerald Pickaxe",
+    "slug": "emerald-pickaxe",
+    "icon": "https://cdn.growtopiawiki.com/sprites/4956.png",
+    "category": "Hand",
+    "base": 4,
+    "sensitivity": 1
+  },
+  {
+    "name": "Galactic Destructor - Blue",
+    "slug": "galactic-destructor-blue",
+    "icon": "https://cdn.growtopiawiki.com/sprites/8438.png",
+    "category": "Hand",
+    "base": 5.5,
+    "sensitivity": 1
+  },
+  {
+    "name": "Galactic Destructor - Green",
+    "slug": "galactic-destructor-green",
+    "icon": "https://cdn.growtopiawiki.com/sprites/8432.png",
+    "category": "Hand",
+    "base": 0.72,
+    "sensitivity": 1
+  },
+  {
+    "name": "Galactic Destructor - Purple",
+    "slug": "galactic-destructor-purple",
+    "icon": "https://cdn.growtopiawiki.com/sprites/8434.png",
+    "category": "Hand",
+    "base": 0.55,
+    "sensitivity": 1
+  },
+  {
+    "name": "Galactic Destructor - Red",
+    "slug": "galactic-destructor-red",
+    "icon": "https://cdn.growtopiawiki.com/sprites/8436.png",
+    "category": "Hand",
+    "base": 0.55,
+    "sensitivity": 1
+  },
+  {
+    "name": "Hovernator Drone - Black",
+    "slug": "hovernator-drone-black",
+    "icon": "https://cdn.growtopiawiki.com/sprites/7570.png",
+    "category": "Hand",
+    "base": 0.4,
+    "sensitivity": 1
+  },
+  {
+    "name": "Hovernator Drone - Red",
+    "slug": "hovernator-drone-red",
+    "icon": "https://cdn.growtopiawiki.com/sprites/7572.png",
+    "category": "Hand",
+    "base": 1,
+    "sensitivity": 1
+  },
+  {
+    "name": "Hovernator Drone - White",
+    "slug": "hovernator-drone-white",
+    "icon": "https://cdn.growtopiawiki.com/sprites/7568.png",
+    "category": "Hand",
+    "base": 0.4,
+    "sensitivity": 1
+  },
+  {
+    "name": "Legendary Katana",
+    "slug": "legendary-katana",
+    "icon": "https://cdn.growtopiawiki.com/sprites/2592.png",
+    "category": "Hand",
+    "base": 75,
+    "sensitivity": 1
+  },
+  {
+    "name": "Mini-Peng",
+    "slug": "mini-peng",
+    "icon": "https://cdn.growtopiawiki.com/sprites/4252.png",
+    "category": "Hand",
+    "base": 18,
+    "sensitivity": 1
+  },
+  {
+    "name": "Sun Blade",
+    "slug": "sun-blade",
+    "icon": "https://cdn.growtopiawiki.com/sprites/8944.png",
+    "category": "Hand",
+    "base": 6,
+    "sensitivity": 1
+  },
+  {
+    "name": "Dragon Warrior's Shield - Crimson",
+    "slug": "dragon-warrior-s-shield-crimson",
+    "icon": "https://cdn.growtopiawiki.com/sprites/7676.png",
+    "category": "Back",
+    "base": 0.33,
+    "sensitivity": 1
+  },
+  {
+    "name": "Dragon Warrior's Shield - Diamond",
+    "slug": "dragon-warrior-s-shield-diamond",
+    "icon": "https://cdn.growtopiawiki.com/sprites/7682.png",
+    "category": "Back",
+    "base": 20,
+    "sensitivity": 1
+  },
+  {
+    "name": "Dragon Warrior's Shield - Purple",
+    "slug": "dragon-warrior-s-shield-purple",
+    "icon": "https://cdn.growtopiawiki.com/sprites/7678.png",
+    "category": "Back",
+    "base": 0.65,
+    "sensitivity": 1
+  },
+  {
+    "name": "Dragon Warrior's Shield - Silver",
+    "slug": "dragon-warrior-s-shield-silver",
+    "icon": "https://cdn.growtopiawiki.com/sprites/7680.png",
+    "category": "Back",
+    "base": 0.22,
+    "sensitivity": 1
+  },
+  {
+    "name": "Legendary Dragon Knight's Wings",
+    "slug": "legendary-dragon-knight-s-wings",
+    "icon": "https://cdn.growtopiawiki.com/sprites/7734.png",
+    "category": "Back",
+    "base": 250,
+    "sensitivity": 1
+  },
+  {
+    "name": "Money Aura",
+    "slug": "money-aura",
+    "icon": "https://cdn.growtopiawiki.com/sprites/9428.png",
+    "category": "Back",
+    "base": 5.5,
+    "sensitivity": 1
+  },
+  {
+    "name": "Nightking's Cape - Black",
+    "slug": "nightking-s-cape-black",
+    "icon": "https://cdn.growtopiawiki.com/sprites/8580.png",
+    "category": "Back",
+    "base": 12,
+    "sensitivity": 1
+  },
+  {
+    "name": "Nightking's Cape - Dark Purple",
+    "slug": "nightking-s-cape-dark-purple",
+    "icon": "https://cdn.growtopiawiki.com/sprites/8578.png",
+    "category": "Back",
+    "base": 4.5,
+    "sensitivity": 1
+  },
+  {
+    "name": "Nightking's Cape - Dark Red",
+    "slug": "nightking-s-cape-dark-red",
+    "icon": "https://cdn.growtopiawiki.com/sprites/8576.png",
+    "category": "Back",
+    "base": 9.5,
+    "sensitivity": 1
+  },
+  {
+    "name": "Wolf Spirit",
+    "slug": "wolf-spirit",
+    "icon": "https://cdn.growtopiawiki.com/sprites/3134.png",
+    "category": "Back",
+    "base": 11,
+    "sensitivity": 1
+  },
+  {
+    "name": "Cursed Spirit Pendant - Blue",
+    "slug": "cursed-spirit-pendant-blue",
+    "icon": "https://cdn.growtopiawiki.com/sprites/9014.png",
+    "category": "Chest",
+    "base": 5.5,
+    "sensitivity": 0.8
+  },
+  {
+    "name": "Cursed Spirit Pendant - Green",
+    "slug": "cursed-spirit-pendant-green",
+    "icon": "https://cdn.growtopiawiki.com/sprites/9010.png",
+    "category": "Chest",
+    "base": 1.1,
+    "sensitivity": 0.8
+  },
+  {
+    "name": "Cursed Spirit Pendant - Purple",
+    "slug": "cursed-spirit-pendant-purple",
+    "icon": "https://cdn.growtopiawiki.com/sprites/9012.png",
+    "category": "Chest",
+    "base": 2.2,
+    "sensitivity": 0.8
+  },
+  {
+    "name": "Cursed Spirit Pendant - Red",
+    "slug": "cursed-spirit-pendant-red",
+    "icon": "https://cdn.growtopiawiki.com/sprites/9008.png",
+    "category": "Chest",
+    "base": 3.3,
+    "sensitivity": 0.8
+  },
+  {
+    "name": "Demonic Soul Aura",
+    "slug": "demonic-soul-aura",
+    "icon": "https://cdn.growtopiawiki.com/sprites/11322.png",
+    "category": "Chest",
+    "base": 3.3,
+    "sensitivity": 1
+  },
+  {
+    "name": "Possessing Scarf",
+    "slug": "possessing-scarf",
+    "icon": "https://cdn.growtopiawiki.com/sprites/11318.png",
+    "category": "Chest",
+    "base": 18,
+    "sensitivity": 1
+  },
+  {
+    "name": "Immortal Sonic Buster Katana",
+    "slug": "immortal-sonic-buster-katana",
+    "icon": "https://cdn.growtopiawiki.com/sprites/16428.png",
+    "category": "Hand",
+    "base": 6,
+    "sensitivity": 1
+  },
+  {
+    "name": "Burning Pearl Spinner",
+    "slug": "burning-pearl-spinner",
+    "icon": "https://cdn.growtopiawiki.com/sprites/14582.png",
+    "category": "Hand",
+    "base": 50,
+    "sensitivity": 1
+  },
+  {
+    "name": "Pet Mech Robot",
+    "slug": "pet-mech-robot",
+    "icon": "https://cdn.growtopiawiki.com/sprites/14240.png",
+    "category": "Face",
+    "base": 90,
+    "sensitivity": 1
+  },
+  {
+    "name": "Growie Award",
+    "slug": "growie-award",
+    "icon": "https://cdn.growtopiawiki.com/sprites/1614.png",
+    "category": "Block",
+    "base": 250,
+    "sensitivity": 1
+  },
+  {
+    "name": "Golden Dragon Statue",
+    "slug": "golden-dragon-statue",
+    "icon": "https://cdn.growtopiawiki.com/sprites/4302.png",
+    "category": "Block",
+    "base": 180,
+    "sensitivity": 1
+  },
+  {
+    "name": "Mint Julep",
+    "slug": "mint-julep",
+    "icon": "https://cdn.growtopiawiki.com/sprites/1602.png",
+    "category": "Consumable",
+    "base": 27,
+    "sensitivity": 1
+  },
+  {
+    "name": "MAGPLANT 5000",
+    "slug": "magplant-5000",
+    "icon": "https://cdn.growtopiawiki.com/sprites/5638.png",
+    "category": "Block",
+    "base": 15,
+    "sensitivity": 0.65
+  },
+  {
+    "name": "GrowScan 9000",
+    "slug": "growscan-9000",
+    "icon": "https://cdn.growtopiawiki.com/sprites/6016.png",
+    "category": "Block",
+    "base": 3.2,
+    "sensitivity": 0.65
+  },
+  {
+    "name": "Royal Lock",
+    "slug": "royal-lock",
+    "icon": "https://cdn.growtopiawiki.com/sprites/4802.png",
+    "category": "Lock",
+    "base": 14,
+    "sensitivity": 0.65
+  }
+]
