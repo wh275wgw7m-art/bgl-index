@@ -1,0 +1,5 @@
+# Neptune AI authenticates the Discord/Supabase user token within the function.
+# With modern sb_publishable keys, legacy gateway JWT validation must be disabled.
+# Do not remove the explicit auth.getUser(token) check inside the function.
+[functions.neptune-ai]
+verify_jwt = false
