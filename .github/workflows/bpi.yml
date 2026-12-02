@@ -1,8 +1,6 @@
-name: 15-minute Eldorado BPI
+name: 45-minute Eldorado BPI
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '7,22,37,52 * * * *'
   push:
     paths:
       - '.github/workflows/bpi.yml'
