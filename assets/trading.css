@@ -1,0 +1,33 @@
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+:root { color-scheme: dark; }
+body { margin: 0; background: #050f17; color: #eafaff; font: 16px/1.5 system-ui, sans-serif; }
+header, main { max-width: 1080px; margin: auto; padding: 20px; }
+header, nav, .hero, .offer, .actions, .pager { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; }
+header, .hero, .offer { justify-content: space-between; }
+header { border-bottom: 1px solid #24516b; }
+a { color: #7ceaff; }
+.brand { font-weight: 850; letter-spacing: .09em; text-decoration: none; }
+.hero { padding: 24px; border-radius: 16px; background: linear-gradient(115deg, #102338, #123750); }
+h1 { font-size: clamp(2rem, 6vw, 3.5rem); margin: 0; line-height: 1.05; }
+h2 { margin: 0 0 12px; }
+p { color: #b7cbd8; }
+.hero p { margin: 12px 0 0; }
+.panel, dialog { background: #091827; border: 1px solid #24516b; border-radius: 14px; padding: 20px; margin-bottom: 18px; color: inherit; }
+dialog { margin: auto; width: min(30rem, 92vw); }
+dialog::backdrop { background: #000a; }
+.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 14px; }
+label { display: grid; gap: 5px; font-weight: 600; min-width: 0; }
+button, input, select, textarea { font: inherit; color: inherit; border: 1px solid #41627b; border-radius: 8px; padding: 8px 12px; background: #102338; min-width: 0; }
+input[type="checkbox"] { justify-self: start; width: 1.25rem; height: 1.25rem; }
+textarea { width: 100%; resize: vertical; }
+button { cursor: pointer; }
+button:disabled { cursor: default; opacity: .55; }
+button.primary { background: #7ceaff; color: #041722; font-weight: 750; }
+.offer { border-top: 1px solid #24516b; padding: 14px 0; overflow-wrap: anywhere; }
+.offer p { margin: 4px 0; }
+.side { font-weight: 750; margin-right: 8px; }
+.buy { color: #71ebac; }
+.sell { color: #ffc290; }
+:focus-visible { outline: 2px solid #7ceaff; outline-offset: 3px; }
+@media (max-width: 520px) { header, main { padding: 12px; } .panel, .hero { padding: 14px; } }
