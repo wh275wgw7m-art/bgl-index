@@ -2,4 +2,4 @@ const i=JSON.parse(document.getElementById('item').textContent),$=id=>document.g
 const alertLink=document.createElement('a');alertLink.href='/alerts/?item='+encodeURIComponent(i.slug||i.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''));alertLink.textContent='🔔 Set price alert';alertLink.style.cssText='display:inline-block;padding:10px 14px;margin:8px;border:1px solid #e9bc59;border-radius:8px;color:#ffda83';$('watch').after(alertLink);
 
 // Load the reusable website guide on every generated item page.
-if(!document.querySelector('script[src^="/assets/site-guide.js"]')){const guide=document.createElement('script');guide.src='/assets/site-guide.js?v=1';guide.defer=true;document.body.append(guide)}
+if(!document.querySelector('script[src^="/assets/site-guide.js"]')){const guide=document.createElement('script');guide.src='/assets/site-guide.js?v=2';guide.defer=true;document.body.append(guide)}
