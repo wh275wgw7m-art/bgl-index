@@ -31,10 +31,12 @@ jobs:
                 const response = await page.goto(url,{waitUntil:'domcontentloaded',timeout:30000});
                 console.log(name, 'HTTP', response?.status(), 'title', await page.title());
                 if (!response?.ok()) continue;
-                await page.waitForTimeout(5000);
+                await page.waitForTimeout(10000);
                 const body = await page.locator('body').innerText();
                 console.log(name, 'rendered text length', body.length, 'price markers', (body.match(/\$\s*\d+(?:\.\d+)?/g)||[]).length);
-                console.log(name, 'challenge indicator', /verify you are human|access denied|captcha|checking your browser/i.test(body));
+                const challenged = /verify you are human|access denied|captcha|checking your browser/i.test(body);
+                console.log(name, 'challenge indicator', challenged);
+                if (!challenged) console.log(name, 'PUBLIC RENDERED TEXT START\n' + body.slice(0,16000) + '\nPUBLIC RENDERED TEXT END');
               } catch(e) { console.log(name, String(e)); }
               finally { await page.close(); }
             }
