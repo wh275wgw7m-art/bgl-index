@@ -82,3 +82,14 @@ main{max-width:1740px}
 }
 @media(min-width:1250px) and (max-width:1450px){.vault-shell{grid-template-columns:minmax(0,1fr) var(--advisor-width)!important}}
 @media(max-width:1249px){.advisor-resize{display:none!important}}
+
+/* Explicit consent and clearly labeled AI mode. */
+.advisor-mode-control{padding:10px 13px 4px;border-bottom:1px solid #325568;background:#061e2d}
+.advisor-mode-row{display:flex;align-items:center;gap:10px;color:#f3d48a;cursor:pointer;font-size:13px}
+.advisor-mode-row input{flex:none;width:18px;height:18px;accent-color:#e9bc59;margin:0}
+.advisor-mode-row span{display:flex;flex-direction:column;gap:2px}
+.advisor-mode-row strong{color:#f5d18b;font-size:13px}
+.advisor-mode-row small{color:#bbd4df;font-size:10px}
+#advisorPrivacyNote{font-size:11px;line-height:1.4;color:#a8cad7;margin:7px 0}
+#advisorAIStatus{font-size:11px;color:#66e3ed;margin:6px 0 5px}
+.advisor-quick-form input:disabled,.advisor-form input:disabled{opacity:.65}
