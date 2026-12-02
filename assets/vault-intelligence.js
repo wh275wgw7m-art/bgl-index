@@ -74,7 +74,9 @@ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();const amount=e.
 else if(e.key==='Home'){e.preventDefault();setAdvisorWidth(minWidth,true)}
 else if(e.key==='End'){e.preventDefault();setAdvisorWidth(widthLimit(),true)}
 });
-window.addEventListener('resize',()=>setAdvisorWidth(parseInt(getComputedStyle(vaultShell).getPropertyValue('--advisor-width'))||defaultWidth));
+window.addEventListener('resize',()=>{if(dockQuery.matches)setAdvisorWidth(parseInt(getComputedStyle(vaultShell).getPropertyValue('--advisor-width'))||defaultWidth)});
+dockQuery.addEventListener?.('change',e=>{if(e.matches){let saved=defaultWidth;try{saved=Number(localStorage.getItem('neptune-advisor-width'))||defaultWidth}catch{}setAdvisorWidth(saved)}});
+
 
 function bubble(text,cls){for(const id of ['advisorMessages','advisorQuickMessages']){const root=$(id);root.append(node('div',text,cls));root.scrollTop=root.scrollHeight}}
 function setDrawer(open,{focus=true}={}){
