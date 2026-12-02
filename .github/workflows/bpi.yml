@@ -75,9 +75,9 @@ jobs:
               sellers=[...new Map(sellers.sort((a,b)=>b.price-a.price).map(s=>[s.name.toLowerCase(),s])).values()].sort((a,b)=>a.price-b.price).slice(0,5);
               if(sellers.length<5) throw Error('Fewer than five eligible sellers');
               const raw=sellers.reduce((s,x)=>s+x.price,0)/sellers.length;
-              data.observations.push({date,price:raw-1.2,kind:'bpi',verified:false,source:'Eldorado',fee:1.2,sellers});
+              data.observations.push({date,price:raw-1.5,kind:'bpi',verified:false,source:'Eldorado',fee:1.5,sellers});
               data.status='Provisional Eldorado-only BPI — '+date+'; 5 sellers; G2G pending.';
-              console.log(JSON.stringify({date,raw,bpi:raw-1.2,sellers},null,2));
+              console.log(JSON.stringify({date,raw,bpi:raw-1.5,sellers},null,2));
             break;
             } catch(e){error=String(e);data.status='Last collector check failed — '+date+'; '+error;console.error(error);if(attempt<3)await new Promise(r=>setTimeout(r,5000));}
             }
