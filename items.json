@@ -83,7 +83,7 @@
     "name": "Phoenix Mantle",
     "slug": "phoenix-mantle",
     "icon": "https://cdn.growtopiawiki.com/sprites/14600.png",
-    "category": "—",
+    "category": "Neck",
     "base": 2.5,
     "sensitivity": 1
   },
@@ -132,7 +132,7 @@
     "slug": "phoenix-wings",
     "icon": "https://cdn.growtopiawiki.com/sprites/1674.png",
     "category": "Back",
-    "base": 390,
+    "base": 350,
     "sensitivity": 1
   },
   {
@@ -444,7 +444,7 @@
     "slug": "horns-of-growganoth",
     "icon": "https://cdn.growtopiawiki.com/sprites/9036.png",
     "category": "Hat",
-    "base": 3.4,
+    "base": 3,
     "sensitivity": 1
   },
   {
@@ -835,7 +835,7 @@
     "name": "Pet Mech Robot",
     "slug": "pet-mech-robot",
     "icon": "https://cdn.growtopiawiki.com/sprites/14240.png",
-    "category": "Face",
+    "category": "Hat",
     "base": 90,
     "sensitivity": 1
   },
@@ -883,8 +883,104 @@
     "name": "Royal Lock",
     "slug": "royal-lock",
     "icon": "https://cdn.growtopiawiki.com/sprites/4802.png",
-    "category": "Lock",
+    "category": "Block",
     "base": 14,
     "sensitivity": 0.65
+  },
+  {
+    "name": "Ultraviolet Crown",
+    "slug": "ultraviolet-crown",
+    "icon": "https://cdn.growtopiawiki.com/sprites/16234.png",
+    "category": "—",
+    "base": 2,
+    "sensitivity": 1
+  },
+  {
+    "name": "Ultraviolet Wings",
+    "slug": "ultraviolet-wings",
+    "icon": "https://cdn.growtopiawiki.com/sprites/14604.png",
+    "category": "—",
+    "base": 2,
+    "sensitivity": 1
+  },
+  {
+    "name": "Draconic Weather Machine - Dragon's Keep",
+    "slug": "draconic-weather-machine-dragon-s-keep",
+    "icon": "",
+    "category": "Weather Machine",
+    "base": 2,
+    "sensitivity": 1
+  },
+  {
+    "name": "Epoch Machine",
+    "slug": "epoch-machine",
+    "icon": "https://cdn.growtopiawiki.com/sprites/5958.png",
+    "category": "Weather Machine",
+    "base": 2,
+    "sensitivity": 1
+  },
+  {
+    "name": "Neptune's Weather Machine - Atlantis",
+    "slug": "neptune-s-weather-machine-atlantis",
+    "icon": "",
+    "category": "Weather Machine",
+    "base": 10,
+    "sensitivity": 1
+  },
+  {
+    "name": "Weather Machine - Guild",
+    "slug": "weather-machine-guild",
+    "icon": "https://cdn.growtopiawiki.com/sprites/6280.png",
+    "category": "Weather Machine",
+    "base": 3,
+    "sensitivity": 1
+  },
+  {
+    "name": "Alaskan King Crab Crown",
+    "slug": "alaskan-king-crab-crown",
+    "icon": "https://cdn.growtopiawiki.com/sprites/11152.png",
+    "category": "Hat",
+    "base": 4,
+    "sensitivity": 1
+  },
+  {
+    "name": "Giant Eye Head",
+    "slug": "giant-eye-head",
+    "icon": "https://cdn.growtopiawiki.com/sprites/8372.png",
+    "category": "Hat",
+    "base": 35,
+    "sensitivity": 1
+  },
+  {
+    "name": "Horn Headband",
+    "slug": "horn-headband",
+    "icon": "https://cdn.growtopiawiki.com/sprites/10926.png",
+    "category": "Hat",
+    "base": 2.5,
+    "sensitivity": 1
+  },
+  {
+    "name": "Hotpants",
+    "slug": "hotpants",
+    "icon": "https://cdn.growtopiawiki.com/sprites/4664.png",
+    "category": "Pants",
+    "base": 3,
+    "sensitivity": 1
+  },
+  {
+    "name": "Pure Being of Light and Shadow",
+    "slug": "pure-being-of-light-and-shadow",
+    "icon": "https://cdn.growtopiawiki.com/sprites/10914.png",
+    "category": "Pants",
+    "base": 2,
+    "sensitivity": 1
+  },
+  {
+    "name": "Sonic Buster Katana",
+    "slug": "sonic-buster-katana",
+    "icon": "https://cdn.growtopiawiki.com/sprites/11118.png",
+    "category": "Hand",
+    "base": 6,
+    "sensitivity": 1
   }
 ]
