@@ -88,17 +88,38 @@ async function answer(command: string, term: string) {
     '\n[Open Trading Hub](' + site + '/trading/?item=' + encodeURIComponent(item.name) + ')';
 }
 
-async function sendAnswer(token: string, command: string, term: string) {
-  let content;
-  try { content = await answer(command, term); }
-  catch { content = 'BUYNEPTUNE data is temporarily unavailable. Try again shortly.'; }
-  const response = await fetch('https://discord.com/api/v10/webhooks/' + appId + '/' + token + '/messages/@original', {
-    method: 'PATCH',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ content, allowed_mentions: allowedMentions }),
-    signal: AbortSignal.timeout(6000),
-  });
-  if (!response.ok) console.error('Discord reply failed:', response.status);
+const sleep = (ms: number) => new Promise<void>(resolve => setTimeout(resolve, ms));
+
+async function finishReply(token: string, pending: Promise<string>) {
+  const url = 'https://discord.com/api/v10/webhooks/' + appId + '/' + token + '/messages/@original';
+  const content = await pending;
+  const body = JSON.stringify({ content, allowed_mentions: allowedMentions });
+  for (const pause of [400, 900, 2000, 3500]) {
+    await sleep(pause);
+    try {
+      const response = await fetch(url, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body,
+        signal: AbortSignal.timeout(5000),
+      });
+      if (response.ok) return;
+      const detail = await response.json().catch(() => null);
+      const code = typeof detail?.code === 'number' ? detail.code : null;
+      console.warn('Discord reply rejected', { status: response.status, code });
+      if (![404, 429].includes(response.status) && response.status < 500) return;
+      if (response.status === 429) {
+        const retryAfter = Number(detail?.retry_after ?? response.headers.get('Retry-After'));
+        if (Number.isFinite(retryAfter) && retryAfter > 0) {
+          if (retryAfter > 20) return;
+          await sleep(retryAfter * 1000);
+        }
+      }
+    } catch {
+      console.warn('Discord reply request failed');
+    }
+  }
+  console.error('Discord reply attempts exhausted');
 }
 
 Deno.serve(async request => {
@@ -113,7 +134,15 @@ Deno.serve(async request => {
   const term = interaction.data?.options?.[0]?.value;
   if (interaction.type !== 2 || interaction.application_id !== appId || !commandNames.has(command) ||
       !/^[a-z\d_.-]{20,256}$/i.test(interaction.token || '')) return new Response(null, { status: 400 });
-  EdgeRuntime.waitUntil(sendAnswer(interaction.token, command, typeof term === 'string' ? term.slice(0, 100) : '')
-    .catch(() => console.error('Discord reply could not be sent')));
-  return Response.json({ type: 5, data: { allowed_mentions: allowedMentions } });
+  const pending = answer(command, typeof term === 'string' ? term.slice(0, 100) : '')
+    .catch(() => 'BUYNEPTUNE data is temporarily unavailable. Try again shortly.');
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const fast = await Promise.race([
+    pending,
+    new Promise<null>(resolve => { timer = setTimeout(() => resolve(null), 1100); })
+  ]);
+  clearTimeout(timer);
+  if (fast !== null) return Response.json({ type: 4, data: { content: fast, allowed_mentions: allowedMentions } });
+  EdgeRuntime.waitUntil(finishReply(interaction.token, pending));
+  return Response.json({ type: 5 });
 });
