@@ -906,7 +906,7 @@
   {
     "name": "Draconic Weather Machine - Dragon's Keep",
     "slug": "draconic-weather-machine-dragon-s-keep",
-    "icon": "",
+    "icon": "https://cdn.growtopiawiki.com/sprites/15150.png",
     "category": "Weather Machine",
     "base": 2,
     "sensitivity": 1
@@ -922,7 +922,7 @@
   {
     "name": "Neptune's Weather Machine - Atlantis",
     "slug": "neptune-s-weather-machine-atlantis",
-    "icon": "",
+    "icon": "https://cdn.growtopiawiki.com/sprites/14598.png",
     "category": "Weather Machine",
     "base": 10,
     "sensitivity": 1
