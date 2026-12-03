@@ -1,4 +1,4 @@
-import {db,vaultState} from './vault.js?v=20261203-3';
+import {db,vaultState} from './vault.js?v=20261203-4';
 const $=id=>document.getElementById(id),fmt=n=>Number(n||0).toLocaleString('en-US',{maximumFractionDigits:2}),bgl=n=>fmt(n)+' BGL',n=v=>Number(v),node=(t,s='',cls='')=>{const e=document.createElement(t);e.textContent=s;if(cls)e.className=cls;return e};
 const check=r=>{if(r.error)throw r.error;return r.data},positive=x=>Number.isFinite(x)&&x>0&&x<=1e8;
 let trades=[],journalReady=false,selected='overview',marketOffers=[];
