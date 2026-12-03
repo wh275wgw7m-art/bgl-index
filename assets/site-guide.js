@@ -13,13 +13,44 @@ alerts:[['Create a price alert','Sign in with Discord, choose an item, a directi
 item:[['How is this price calculated?','The displayed item price is estimated from its reference value and the latest BGL Index. The chart is modeled rather than recorded item transactions.'],['Add to inventory','Use Add to inventory to save this item in this browser. Visit My Portfolio to maintain a private account-linked portfolio.'],['Create an alert','Use Set price alert to follow this item in Price Alerts.']],
 legal:[['About BUYNEPTUNE','BUYNEPTUNE is an independent Growtopia market information and community platform; it is not affiliated with Ubisoft.'],['Contact the community','Use the official BUYNEPTUNE Discord community for general support. Never post account passwords or authentication codes.']]
 };
-const root=document.createElement('div');root.id='bn-guide';root.innerHTML='<button type="button" id="bn-guide-launcher" aria-label="Open BUYNEPTUNE Quick Guide" aria-expanded="false" aria-controls="bn-guide-panel"><span aria-hidden="true">?</span><span class="bn-guide-label">Quick Guide</span></button><aside id="bn-guide-panel" aria-label="BUYNEPTUNE website guide" role="dialog" aria-modal="false" hidden><div class="bn-guide-head"><div><strong>♆ BUYNEPTUNE Guide</strong><small></small></div><button type="button" id="bn-guide-close" aria-label="Close guide">×</button></div><p class="bn-guide-intro">How can I help you navigate?</p><div class="bn-guide-links"></div><h3>Quick answers</h3><div class="bn-guide-tips"></div><p class="bn-guide-note">For support, visit <a href="https://discord.gg/JB4MdrtCdm" target="_blank" rel="noopener noreferrer">our Discord community</a>. This guide is not a live chat or generative AI.</p></aside>';
+const root=document.createElement('div');root.id='bn-guide';root.innerHTML='<button type="button" id="bn-guide-launcher" aria-label="Open Quick Guide" aria-expanded="false" aria-controls="bn-guide-panel"><span aria-hidden="true">?</span><span class="bn-guide-label">Quick Guide</span></button><aside id="bn-guide-panel" aria-label="BUYNEPTUNE Quick Guide" role="dialog" aria-modal="false" hidden><div class="bn-guide-head"><div><strong>♆ BUYNEPTUNE Quick Guide</strong><small>Learn the essentials and get started in seconds.</small></div><button type="button" id="bn-guide-close" aria-label="Close guide">×</button></div><nav class="bn-guide-tabs" aria-label="Guide sections"></nav><div class="bn-guide-content"></div><p class="bn-guide-note">Need help? <a href="https://discord.gg/JB4MdrtCdm" target="_blank" rel="noopener noreferrer">Join our Discord community ↗</a></p></aside>';
 document.body.append(root);
 const stylesheet=document.createElement('link');stylesheet.rel='stylesheet';stylesheet.href='/assets/site-guide.css?v=2';document.head.append(stylesheet);
 const panel=root.querySelector('#bn-guide-panel'),launcher=root.querySelector('#bn-guide-launcher'),close=root.querySelector('#bn-guide-close');
-root.querySelector('.bn-guide-head small').textContent=names[section];
-const links=root.querySelector('.bn-guide-links');for(const a of common){const link=document.createElement('a');link.href=a.url;link.textContent=a.title;links.append(link)}
-const entries=root.querySelector('.bn-guide-tips');for(const [q,a] of tips[section]){const d=document.createElement('details'),summary=document.createElement('summary'),p=document.createElement('p');summary.textContent=q;p.textContent=a;d.append(summary,p);entries.append(d)}
+const style=document.createElement('style');style.textContent=`
+#bn-guide #bn-guide-panel{width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 90px);padding:18px;overflow:auto;box-sizing:border-box;background:#082432;border:1px solid #a98b50;border-radius:16px;box-shadow:0 12px 40px #0008;color:#e5f2f6}
+#bn-guide #bn-guide-launcher{border-radius:10px;box-shadow:none}
+#bn-guide .bn-guide-head strong{font-size:clamp(17px,3vw,24px);line-height:1.2}
+#bn-guide .bn-guide-head small{font-size:12px;line-height:1.4}
+#bn-guide .bn-guide-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:14px 0}
+#bn-guide .bn-guide-tabs button{display:flex;align-items:center;justify-content:center;gap:6px;padding:10px 4px;min-width:0;border:1px solid #365b6b;border-radius:8px;background:#0d3040;color:#e5f2f6;font:600 13px system-ui;cursor:pointer}
+#bn-guide .bn-guide-tabs button[aria-pressed=true]{background:#f3ca76;color:#092432;border-color:#f3ca76}
+#bn-guide .bn-guide-content h3{font:650 17px system-ui;color:#ffda89;margin:16px 0 10px}
+#bn-guide .bn-guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#bn-guide .bn-guide-steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+#bn-guide .bn-guide-card{display:flex;flex-direction:column;gap:7px;padding:12px;min-width:0;border:1px solid #365b6b;border-radius:9px;background:#0c2d3c;color:#e5f2f6;text-decoration:none;text-align:left}
+#bn-guide .bn-guide-card:hover{border-color:#64dce8;background:#123b4a}
+#bn-guide .bn-guide-card strong{font:650 14px system-ui;color:#e5f2f6}
+#bn-guide .bn-guide-card small{font:400 12px/1.45 system-ui;color:#b5cdd7}
+#bn-guide .bn-guide-card svg{color:#64dce8;width:23px;height:23px}
+#bn-guide .bn-guide-tabs svg{width:16px;height:16px;flex:none}
+#bn-guide .bn-guide-content details{border:1px solid #365b6b;border-radius:8px;padding:10px;margin:6px 0}
+#bn-guide .bn-guide-content summary{cursor:pointer;font:600 13px system-ui}
+#bn-guide .bn-guide-content details p{font:400 13px/1.5 system-ui;color:#b5cdd7;margin:8px 0 0}
+#bn-guide .bn-guide-note{font-size:12px;margin:14px 0 0}
+@media(max-width:600px){#bn-guide #bn-guide-panel{width:calc(100vw - 20px);padding:12px;max-height:calc(100dvh - 85px)}#bn-guide .bn-guide-steps{grid-template-columns:1fr}#bn-guide .bn-guide-tabs button{font-size:11px;gap:3px}#bn-guide .bn-guide-tabs svg{width:13px;height:13px}#bn-guide .bn-guide-card{padding:9px}}
+`;document.head.append(style);
+const icons={search:'M21 21l-5-5 M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0',trade:'M3 7h18l-4-4 M21 17H3l4 4',wallet:'M20 8V5H5a2 2 0 0 0 0 4h16v11H5a2 2 0 0 1-2-2V7 M21 13h-5v3h5',bell:'M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9 M10 21h4',grid:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',help:'M12 17h.01 M9 9a3 3 0 1 1 4 3c-1 1-1 1-1 2 M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0',tip:'M9 18h6 M10 22h4 M8 15a7 7 0 1 1 8 0l-1 3H9z'};
+function icon(k){return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[k]+'"/></svg>'}
+const features=[['search','Items & Prices','Browse estimated in-game item prices.','/#items'],['trade','Trading Hub','Find buying and selling offers from players.','/trading/'],['wallet','My Portfolio','Track holdings, wealth and goals.','/vault/'],['bell','Price Alerts','Set target prices and review on-site alerts.','/alerts/']];
+const faq=[['What is the BGL Index (BPI)?',tips.market[0][1]],['How are item prices calculated?',tips.item[0][1]],['Is BUYNEPTUNE official?',tips.legal[0][1]]];
+const content=root.querySelector('.bn-guide-content'),nav=root.querySelector('.bn-guide-tabs');
+function heading(t){const h=document.createElement('h3');h.textContent=t;content.append(h)}
+function cards(items,steps=false){const g=document.createElement('div');g.className='bn-guide-grid'+(steps?' bn-guide-steps':'');items.forEach(([k,t,d,u],i)=>{const a=document.createElement('a');a.className='bn-guide-card';a.href=u;a.innerHTML=icon(k);const title=document.createElement('strong'),desc=document.createElement('small');title.textContent=(steps?(i+1)+'. ':'')+t;desc.textContent=d;a.append(title,desc);g.append(a)});content.append(g)}
+function questions(items){for(const [q,a] of items){const d=document.createElement('details'),summary=document.createElement('summary'),p=document.createElement('p');summary.textContent=q;p.textContent=a;d.append(summary,p);content.append(d)}}
+const tabs=[['search','Quick Start'],['grid','Features'],['help','FAQ'],['tip','Tips']];
+function show(i){content.replaceChildren();[...nav.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));if(i===0){heading('Get started in 3 steps');cards([['search','Find an item','Search by name to see its estimated price.','/#items'],['trade','Trade','Explore player offers and trade in-game.','/trading/'],['wallet','Track your wealth','Save holdings in My Portfolio.','/vault/']],true);heading('Explore the main features');cards(features);heading('Popular questions');questions(faq)}else if(i===1){heading('Explore the main features');cards(features)}else if(i===2){heading('Popular questions');questions(faq);heading(names[section]+' help');questions(tips[section])}else{heading(names[section]+' tips');questions(tips[section]);heading('Trade safely');questions([tips.trading[2]])}}
+tabs.forEach(([k,t],i)=>{const b=document.createElement('button');b.type='button';b.innerHTML=icon(k);b.append(document.createTextNode(t));b.onclick=()=>show(i);nav.append(b)});show(0);
 const setOpen=open=>{panel.hidden=!open;launcher.setAttribute('aria-expanded',String(open));if(open)close.focus();else launcher.focus()};
 launcher.addEventListener('click',()=>setOpen(panel.hidden));close.addEventListener('click',()=>setOpen(false));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)setOpen(false)});
