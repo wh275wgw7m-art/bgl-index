@@ -1034,7 +1034,7 @@
   {
     "name": "Magic Pearls",
     "slug": "magic-pearls",
-    "icon": "",
+    "icon": "https://cdn.growtopiawiki.com/sprites/16210.png",
     "category": "—",
     "base": 1.9,
     "sensitivity": 1
