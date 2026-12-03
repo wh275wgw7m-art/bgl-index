@@ -1,0 +1,49 @@
+name: Deploy Neptune Discord bot
+on:
+  workflow_dispatch:
+    inputs:
+      guild_id:
+        description: Optional test Discord server ID. Leave blank to register commands globally.
+        type: string
+      register_only:
+        description: Skip deployment if the Supabase function is already deployed.
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: neptune-discord-deployment
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        if: ${{ !inputs.register_only }}
+        with:
+          version: latest
+      - name: Deploy signed interactions endpoint
+        if: ${{ !inputs.register_only }}
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          NEPTUNE_DISCORD_PUBLIC_KEY: ${{ vars.NEPTUNE_DISCORD_PUBLIC_KEY }}
+        run: |
+          set -eu
+          if [ -z "$SUPABASE_ACCESS_TOKEN" ]; then
+            echo "Missing GitHub secret SUPABASE_ACCESS_TOKEN" >&2
+            exit 1
+          fi
+          if ! printf '%s' "$NEPTUNE_DISCORD_PUBLIC_KEY" | grep -Eq '^[0-9a-fA-F]{64}$'; then
+            echo "Set the Discord application Public Key in the NEPTUNE_DISCORD_PUBLIC_KEY repository variable" >&2
+            exit 1
+          fi
+          supabase secrets set "NEPTUNE_DISCORD_PUBLIC_KEY=$NEPTUNE_DISCORD_PUBLIC_KEY" --project-ref vdwgozdsywisxewkbsgz
+          supabase functions deploy neptune-discord --project-ref vdwgozdsywisxewkbsgz --use-api --no-verify-jwt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Register slash commands
+        env:
+          NEPTUNE_DISCORD_BOT_TOKEN: ${{ secrets.NEPTUNE_DISCORD_BOT_TOKEN }}
+          NEPTUNE_TEST_GUILD_ID: ${{ inputs.guild_id }}
+        run: node scripts/discord/register.mjs

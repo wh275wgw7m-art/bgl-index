@@ -3,3 +3,7 @@
 # Do not remove the explicit auth.getUser(token) check inside the function.
 [functions.neptune-ai]
 verify_jwt = false
+
+# Discord authenticates requests with Ed25519 signatures.
+[functions.neptune-discord]
+verify_jwt = false
