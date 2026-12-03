@@ -1,0 +1,26 @@
+#chat-log .chat-message { padding: 5px 30px 5px 0; border-radius: 5px; }
+#chat-log .chat-message.grouped { padding-block: 1px; }
+#chat-log .chat-meta { gap: 6px; min-width: 0; }
+#chat-log .chat-meta .discord-avatar { width: 26px; height: 26px; }
+#chat-log .chat-meta strong { font-size: 13px; overflow-wrap: anywhere; }
+#chat-log .chat-meta small { font-size: 11px; white-space: nowrap; opacity: .8; }
+#chat-log .chat-message p { margin: 2px 0 0 32px; font-size: 14px; line-height: 1.4; }
+#chat-log .chat-message mark { color: #abeef0; background: #155066; border-radius: 4px; padding: 0 3px; }
+#chat-log .chat-quote { display: block; max-width: calc(100% - 32px); margin: 3px 0 0 32px; padding: 2px 6px; min-height: 22px; border: 0; border-left: 2px solid #6e9aa9; border-radius: 0; background: transparent; color: #b7d8e3; box-shadow: none; font-size: 12px; text-overflow: ellipsis; overflow: hidden; white-space: nowrap; }
+#chat-log .chat-target { background: #225364; }
+#chat-form { flex-shrink: 0; align-items: end; }
+#chat-form textarea, .bn-trade-tools textarea { width: 100%; flex: 1; min-width: 0; min-height: 40px; resize: none; box-sizing: border-box; padding: 8px 10px; border-radius: 8px; border: 1px solid #426b7a; background: #082432; color: #e5edf5; font: inherit; }
+#chat-form textarea { overflow-y: auto; font-size: 16px; }
+.chat-reply-draft { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 4px; color: #b7d8e3; font-size: 12px; }
+.chat-reply-draft span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chat-reply-draft button, #chat-form .chat-mention-picker button { min-height: 28px; padding: 4px 7px; font-size: 13px; }
+.chat-mention-picker { position: absolute; inset: auto 0 calc(100% + 4px) 0; z-index: 12; max-height: 180px; overflow: auto; display: grid; padding: 4px; background: #123747; border: 1px solid #426b7a; border-radius: 8px; }
+.chat-mention-picker [aria-selected=true] { background: #205064; }
+.chat-reply-draft[hidden], .chat-mention-picker[hidden] { display: none; }
+.bn-trade-thread { flex-basis: 100%; min-width: 0; }
+.bn-trade-thread[hidden] { display: none; }
+.bn-trade-thread-log { max-height: 240px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+.bn-trade-thread-log p { margin: 6px 0; }
+.bn-trade-compose { width: min(440px, 90vw); border: 1px solid #6e8992; border-radius: 12px; padding: 16px; color: #e5edf5; background: #082432; }
+.bn-trade-compose::backdrop { background: #021018a8; }
+.bn-trade-compose label { flex: 1 0 100%; }

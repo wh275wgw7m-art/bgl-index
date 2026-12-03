@@ -48,6 +48,8 @@ export function addTradingNotifications(db, { anchor, catalog, offerCard, loadOf
   anchor.before(tools);
 
   let user;
+  let activeThread = params.has('request') ? params.get('request') : null;
+  const drafts = new Map();
   let epoch = 0;
 
   async function loadWatches() {
@@ -98,7 +100,48 @@ export function addTradingNotifications(db, { anchor, catalog, offerCard, loadOf
       const offer = element('a', row.item_name);
       offer.href = '/trading/?offer=' + encodeURIComponent(row.listing_id);
       info.append(offer, element('div', (incoming ? 'Incoming' : 'Sent') + ' · ' + row.state + (contact ? ' · ' + contact : '')));
+      if (row.asking_price != null) info.append(element('div', row.asking_price + ' BGL each at time of request'));
       entry.append(info);
+      entry.append(button(activeThread === row.id ? 'Hide conversation' : 'Open conversation', async () => {
+        activeThread = activeThread === row.id ? null : row.id;
+        await loadRequests();
+      }));
+      if (activeThread === row.id) {
+        const thread = element('div', '', 'bn-trade-thread');
+        const history = element('div', 'Loading messages…', 'bn-trade-thread-log');
+        thread.append(history);
+        loadThread(row, history, current).catch(error => {
+          history.textContent = unavailable(error) ? 'Private messages are awaiting site setup.' : error.message;
+        });
+        if (['pending', 'accepted'].includes(row.state)) {
+          const reply = element('form');
+          const input = element('textarea');
+          input.rows = 2;
+          input.maxLength = 500;
+          input.required = true;
+          input.setAttribute('aria-label', 'Private trade message');
+          input.placeholder = 'Write a private message…';
+          input.value = drafts.get(row.id) || '';
+          input.oninput = () => drafts.set(row.id, input.value);
+          const send = element('button', 'Send message');
+          reply.append(input, send);
+          reply.onsubmit = async event => {
+            event.preventDefault();
+            if (!input.value.trim()) return;
+            send.disabled = true;
+            try {
+              dataOrThrow(await db.rpc('reply_to_trade', { p_request: row.id, p_body: input.value }));
+              drafts.delete(row.id);
+              input.value = '';
+              await loadThread(row, history, current);
+              notifyChanged();
+            } catch (error) { status.textContent = error.message; }
+            finally { send.disabled = false; }
+          };
+          thread.append(reply);
+        }
+        entry.append(thread);
+      }
       if (row.state === 'pending') {
         const actions = element('div', '', 'bn-trade-actions');
         for (const [state, label] of (incoming ? [['accepted', 'Accept'], ['declined', 'Decline']] : [['withdrawn', 'Withdraw']])) {
@@ -113,6 +156,66 @@ export function addTradingNotifications(db, { anchor, catalog, offerCard, loadOf
       return entry;
     }));
     if (!rows.length) requestList.append(element('p', 'No trade requests yet.'));
+  }
+
+  function unavailable(error) {
+    return ['PGRST202','PGRST205','42P01','42883'].includes(error.code);
+  }
+
+  async function loadThread(row, history, current) {
+    const result = await db.from('trade_request_messages').select('id,sender_id,body,created_at')
+      .eq('request_id', row.id).order('id', { ascending: false }).limit(50);
+    if (current !== user?.id) return;
+    const messages = dataOrThrow(result).reverse();
+    history.replaceChildren(...messages.map(message => {
+      const line = element('p');
+      line.append(element('strong', message.sender_id === current ? 'You' : 'Other player'),
+        element('small', ' · ' + new Date(message.created_at).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})),
+        element('div', message.body));
+      return line;
+    }));
+    if (!messages.length) history.textContent = 'No messages yet.';
+    history.scrollTop = history.scrollHeight;
+  }
+
+  function composeTrade(row) {
+    const dialog = element('dialog', '', 'bn-trade-compose');
+    const form = element('form');
+    const input = element('textarea');
+    input.maxLength = 500;
+    input.required = true;
+    input.rows = 3;
+    const label = element('label', 'Private message');
+    label.append(input);
+    const send = element('button', 'Send message');
+    const cancel = element('button', 'Cancel', 'secondary');
+    cancel.type = 'button';
+    cancel.onclick = () => dialog.close();
+    const feedback = element('p');
+    feedback.setAttribute('role', 'status');
+    form.append(label, send, cancel);
+    dialog.append(element('h2', row.offer_type === 'sell' ? 'Message seller' : 'Message buyer'),
+      element('p', row.item_name + ' · ' + row.price_bgl + ' BGL each'), form, feedback);
+    tools.append(dialog);
+    dialog.addEventListener('close', () => dialog.remove(), { once: true });
+    const account = user?.id;
+    form.onsubmit = async event => {
+      event.preventDefault();
+      if (!input.value.trim()) return;
+      if (!account || user?.id !== account) { dialog.close(); return; }
+      send.disabled = true;
+      try {
+        activeThread = dataOrThrow(await db.rpc('open_trade_conversation', { p_listing: String(row.id), p_body: input.value }));
+        dialog.close();
+        requests.open = true;
+        await loadRequests();
+        document.getElementById('request-' + activeThread)?.scrollIntoView({block:'nearest'});
+        notifyChanged();
+      } catch (error) {
+        feedback.textContent = unavailable(error) ? 'Private messages are awaiting site setup.' : error.message;
+      } finally { send.disabled = false; }
+    };
+    dialog.showModal();
   }
 
   form.onsubmit = async event => {
@@ -134,7 +237,7 @@ export function addTradingNotifications(db, { anchor, catalog, offerCard, loadOf
   };
 
   async function refreshRequests() {
-    if (!document.hidden && user) await loadRequests();
+    if (!document.hidden && user && !requestList.contains(document.activeElement)) await loadRequests();
   }
   function run(task) {
     task.catch(error => {
@@ -149,6 +252,11 @@ export function addTradingNotifications(db, { anchor, catalog, offerCard, loadOf
   return {
     async showSession(account) {
       epoch++;
+      if (user?.id !== account?.id) {
+        drafts.clear();
+        activeThread = params.get('request');
+        tools.querySelector('dialog[open]')?.close();
+      }
       user = account;
       form.hidden = !user;
       requestList.replaceChildren();
@@ -180,13 +288,16 @@ export function addTradingNotifications(db, { anchor, catalog, offerCard, loadOf
       if (params.has('request')) requests.scrollIntoView({ block: 'nearest' });
     },
     requestButton(row) {
-      return button('Request trade', async () => {
-        dataOrThrow(await db.rpc('request_trade', { p_listing: String(row.id) }));
-        status.textContent = 'Trade request sent.';
+      return button(row.offer_type === 'sell' ? 'Message seller' : 'Message buyer', async () => {
+        if (!user) throw Error('Sign in to message this player.');
+        const result = await db.from('trade_requests').select('id')
+          .eq('listing_id', String(row.id)).eq('requester_id', user.id).maybeSingle();
+        const existing = dataOrThrow(result);
+        if (!existing) { composeTrade(row); return; }
+        activeThread = existing.id;
         requests.open = true;
-        requests.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
         await loadRequests();
-        notifyChanged();
+        document.getElementById('request-' + existing.id)?.scrollIntoView({block:'nearest'});
       });
     }
   };

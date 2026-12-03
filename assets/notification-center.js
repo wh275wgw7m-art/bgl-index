@@ -36,6 +36,7 @@ let listEpoch = 0;
 let settingsEpoch = 0;
 let currentConfig;
 let pushEnabled = false;
+let mentionPush = false;
 let discordEnabled = false;
 let latest;
 
@@ -69,10 +70,11 @@ async function loadHistory(append = false) {
 
 async function loadSettings() {
   const epoch = ++settingsEpoch;
-  const [config, preference, worker] = await Promise.all([
+  const [config, preference, worker, mentions] = await Promise.all([
     db.from('notification_config').select('push_public_key,discord_enabled').maybeSingle(),
     db.from('notification_preferences').select('user_id').eq('user_id', user.id).maybeSingle(),
-    registration
+    registration,
+    db.from('chat_push_preferences').select('user_id').eq('user_id', user.id).maybeSingle()
   ]);
   const subscription = await worker?.pushManager?.getSubscription();
   const result = subscription
@@ -93,6 +95,9 @@ async function loadSettings() {
   $('push-toggle').hidden = !pushEnabled && (!pushAvailable || Notification.permission === 'denied');
   $('push-toggle').textContent = pushEnabled ? 'Turn off on this device' : 'Enable on this device';
   $('push-test').hidden = !pushEnabled || !pushAvailable;
+  mentionPush = !!mentions.data;
+  $('mention-push').hidden = !!mentions.error || (!mentionPush && !pushEnabled);
+  $('mention-push').textContent = mentionPush ? 'Turn off mention push' : 'Enable mention push';
   $('discord-state').textContent = discordEnabled
     ? 'Opted in. Allow direct messages from server members in the BUYNEPTUNE Discord if needed.'
     : currentConfig?.discord_enabled
@@ -139,6 +144,16 @@ buttonAction('push-toggle', async () => {
     notice('Push enabled on this device.');
   }
   await loadSettings();
+});
+
+buttonAction('mention-push', async () => {
+  const id = user.id;
+  const preferences = db.from('chat_push_preferences');
+  dataOrThrow(await (mentionPush ? preferences.delete().eq('user_id', id) : preferences.upsert({ user_id: id })));
+  if (user?.id === id) {
+    await loadSettings();
+    notice(mentionPush ? 'Mention push enabled.' : 'Mention push disabled.');
+  }
 });
 
 buttonAction('discord-toggle', async () => {
