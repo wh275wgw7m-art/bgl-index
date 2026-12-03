@@ -1,0 +1,31 @@
+name: Resolve missing item icons
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 * * * *'
+permissions:
+  contents: write
+concurrency:
+  group: resolve-item-icons
+  cancel-in-progress: false
+jobs:
+  resolve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/resolve-icons.mjs
+      - name: Commit verified icons
+        run: |
+          git config user.name "BUYNEPTUNE icon sync"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add items.json index.html items sitemap.xml
+          if git diff --cached --quiet; then
+            echo "No verified icon changes"
+          else
+            git commit -m "Resolve missing item icons"
+            git push
+          fi
