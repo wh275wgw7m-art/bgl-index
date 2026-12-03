@@ -108,6 +108,9 @@ export function mountNotifications(db, container) {
   const panel = element('div', '', 'bn-notification-popover');
   panel.id = 'bn-notification-popover';
   panel.hidden = true;
+  panel.dataset.positioned = '';
+  const topLayer = typeof panel.showPopover === 'function';
+  if (topLayer) panel.setAttribute('popover', 'manual');
   const title = element('strong', 'Notifications');
   const items = element('div');
   const historyLink = element('a', 'Open notification center');
@@ -115,6 +118,7 @@ export function mountNotifications(db, container) {
   panel.append(title, items, historyLink);
   root.append(bell, panel);
   container.append(root);
+  if (!topLayer) document.body.append(panel);
 
   let userId;
   let epoch = 0;
@@ -140,22 +144,49 @@ export function mountNotifications(db, container) {
     }
   }
 
+  function positionPanel() {
+    if (panel.hidden) return;
+    const gap = 8;
+    const margin = 12;
+    const viewport = document.documentElement;
+    const anchor = bell.getBoundingClientRect();
+    const width = Math.min(350, Math.max(0, viewport.clientWidth - 2 * margin));
+    const upper = Math.max(0, anchor.top - gap - margin);
+    const lower = Math.max(0, viewport.clientHeight - anchor.bottom - gap - margin);
+    const preferred = Math.min(440, viewport.clientHeight * .65);
+    const opensAbove = lower < preferred && upper > lower;
+    const height = Math.min(preferred, opensAbove ? upper : lower);
+    const left = Math.max(margin, Math.min(anchor.right - width, viewport.clientWidth - width - margin));
+    panel.style.width = `${width}px`;
+    panel.style.maxHeight = `${height}px`;
+    panel.style.left = `${left}px`;
+    panel.style.top = opensAbove ? 'auto' : `${Math.max(margin, anchor.bottom + gap)}px`;
+    panel.style.bottom = opensAbove ? `${Math.max(margin, viewport.clientHeight - anchor.top + gap)}px` : 'auto';
+  }
+
   function setOpen(open) {
+    if (panel.hidden === !open) return;
+    if (!open && topLayer) panel.hidePopover();
     panel.hidden = !open;
     bell.setAttribute('aria-expanded', String(open));
-    if (open) refresh().catch(() => {});
+    if (!open) return;
+    positionPanel();
+    if (topLayer) panel.showPopover();
+    refresh().catch(() => {});
   }
 
   bell.addEventListener('click', () => setOpen(panel.hidden));
   document.addEventListener('click', event => {
-    if (!root.contains(event.target)) setOpen(false);
+    if (!root.contains(event.target) && !panel.contains(event.target)) setOpen(false);
   });
-  root.addEventListener('keydown', event => {
+  document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && !panel.hidden) {
       setOpen(false);
       bell.focus();
     }
   });
+  window.addEventListener('resize', positionPanel);
+  window.addEventListener('scroll', positionPanel, { capture: true, passive: true });
   const update = () => refresh().catch(() => {});
   window.addEventListener('bn-notifications-changed', update);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) update(); });
