@@ -38,7 +38,7 @@ jobs:
             exit 1
           fi
           supabase secrets set "NEPTUNE_DISCORD_PUBLIC_KEY=$NEPTUNE_DISCORD_PUBLIC_KEY" --project-ref vdwgozdsywisxewkbsgz --yes
-          supabase functions deploy neptune-discord --project-ref vdwgozdsywisxewkbsgz --use-api --no-verify-jwt
+          supabase functions deploy neptune-discord --project-ref vdwgozdsywisxewkbsgz --use-api --no-verify-jwt --yes
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
