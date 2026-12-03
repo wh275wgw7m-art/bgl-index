@@ -76,7 +76,37 @@ function normalize(value: string) {
   return value.toLowerCase().replace(/[^a-z0-9]/g, '');
 }
 
-const autocompleteItems = (suggestedItems as string[]).map(name => ({ name, key: normalize(name) }));
+const bundledItems = (suggestedItems as string[]).map(name => ({ name, key: normalize(name) }));
+let autocompleteItems = bundledItems;
+let refreshAfter = 0;
+let pendingRefresh: Promise<void> | undefined;
+
+async function refreshAutocomplete() {
+  if (pendingRefresh) return pendingRefresh;
+  if (Date.now() < refreshAfter) return;
+  pendingRefresh = (async () => {
+    try {
+      const response = await fetch(site + '/items.json', {
+        cache: 'no-cache',
+        signal: AbortSignal.timeout(750),
+      });
+      if (!response.ok) throw new Error('Catalog unavailable');
+      const catalog = await response.json();
+      const items: Item[] = Array.isArray(catalog) ? catalog : catalog.items;
+      const names = [...new Set(items.map(item => item.name).filter(
+        name => typeof name === 'string' && name.length <= 100 && normalize(name),
+      ))].sort((a, b) => a.localeCompare(b, 'en'));
+      if (!names.length) throw new Error('Catalog empty');
+      autocompleteItems = names.map(name => ({ name, key: normalize(name) }));
+      refreshAfter = Date.now() + 60000;
+    } catch {
+      refreshAfter = Date.now() + 10000;
+    } finally {
+      pendingRefresh = undefined;
+    }
+  })();
+  return pendingRefresh;
+}
 
 function itemChoices(term: string) {
   const key = normalize(term);
@@ -180,6 +210,7 @@ Deno.serve(async request => {
       (command === 'price' || command === 'offers')) {
     const focused = interaction.data?.options?.find((option: { name: string; focused?: boolean }) =>
       option.name === 'item' && option.focused === true);
+    if (typeof focused?.value === 'string') await refreshAutocomplete();
     const choices = typeof focused?.value === 'string' ? itemChoices(focused.value.slice(0, 100)) : [];
     return Response.json({ type: 8, data: { choices } });
   }
