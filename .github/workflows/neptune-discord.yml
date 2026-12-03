@@ -37,7 +37,7 @@ jobs:
             echo "Set the Discord application Public Key in the NEPTUNE_DISCORD_PUBLIC_KEY repository variable" >&2
             exit 1
           fi
-          supabase secrets set "NEPTUNE_DISCORD_PUBLIC_KEY=$NEPTUNE_DISCORD_PUBLIC_KEY" --project-ref vdwgozdsywisxewkbsgz
+          supabase secrets set "NEPTUNE_DISCORD_PUBLIC_KEY=$NEPTUNE_DISCORD_PUBLIC_KEY" --project-ref vdwgozdsywisxewkbsgz --yes
           supabase functions deploy neptune-discord --project-ref vdwgozdsywisxewkbsgz --use-api --no-verify-jwt
       - uses: actions/setup-node@v4
         with:
