@@ -1,0 +1,30 @@
+name: BUYNEPTUNE Sheet Sync
+on:
+  schedule:
+    - cron: '17 */3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: sheet-catalog-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/sync-sheet.cjs
+      - run: node scripts/generate-items.cjs
+      - name: Commit catalog changes
+        run: |
+          git add items.json items/ sitemap.xml
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Sync item catalog from Google Sheet"
+          git pull --rebase origin main
+          git push origin HEAD:main
