@@ -1006,5 +1006,197 @@
     "category": "Hand",
     "base": 0.9,
     "sensitivity": 0.9
+  },
+  {
+    "name": "Ultraviolet Charm",
+    "slug": "ultraviolet-charm",
+    "icon": "https://cdn.growtopiawiki.com/sprites/12190.png",
+    "category": "Chest",
+    "base": 0.19,
+    "sensitivity": 1
+  },
+  {
+    "name": "Draconic Rocket Parasol",
+    "slug": "draconic-rocket-parasol",
+    "icon": "https://cdn.growtopiawiki.com/sprites/7696.png",
+    "category": "Hand",
+    "base": 1,
+    "sensitivity": 1
+  },
+  {
+    "name": "Draconic Soul Cannon",
+    "slug": "draconic-soul-cannon",
+    "icon": "https://cdn.growtopiawiki.com/sprites/11622.png",
+    "category": "Hand",
+    "base": 0.3,
+    "sensitivity": 1
+  },
+  {
+    "name": "Magic Pearls",
+    "slug": "magic-pearls",
+    "icon": "",
+    "category": "—",
+    "base": 1.9,
+    "sensitivity": 1
+  },
+  {
+    "name": "Weather Machine - Balloon Warz",
+    "slug": "weather-machine-balloon-warz",
+    "icon": "",
+    "category": "Weather Machine",
+    "base": 1.2,
+    "sensitivity": 0.85
+  },
+  {
+    "name": "Weather Machine - Black Hole",
+    "slug": "weather-machine-black-hole",
+    "icon": "",
+    "category": "Weather Machine",
+    "base": 0.45,
+    "sensitivity": 1
+  },
+  {
+    "name": "Weather Machine - Comet",
+    "slug": "weather-machine-comet",
+    "icon": "",
+    "category": "Weather Machine",
+    "base": 0.58,
+    "sensitivity": 1
+  },
+  {
+    "name": "Weather Machine - Nebula",
+    "slug": "weather-machine-nebula",
+    "icon": "",
+    "category": "Weather Machine",
+    "base": 1.4,
+    "sensitivity": 0.9
+  },
+  {
+    "name": "Altair's Hood",
+    "slug": "altair-s-hood",
+    "icon": "https://cdn.growtopiawiki.com/sprites/12740.png",
+    "category": "Hat",
+    "base": 1.9,
+    "sensitivity": 0.68
+  },
+  {
+    "name": "Challenge Crown",
+    "slug": "challenge-crown",
+    "icon": "https://cdn.growtopiawiki.com/sprites/3138.png",
+    "category": "Hat",
+    "base": 1.3,
+    "sensitivity": 1
+  },
+  {
+    "name": "Crystal Crown",
+    "slug": "crystal-crown",
+    "icon": "https://cdn.growtopiawiki.com/sprites/11116.png",
+    "category": "Hat",
+    "base": 0.19,
+    "sensitivity": 1
+  },
+  {
+    "name": "Draconic Crown",
+    "slug": "draconic-crown",
+    "icon": "https://cdn.growtopiawiki.com/sprites/13068.png",
+    "category": "Hat",
+    "base": 0.63,
+    "sensitivity": 1
+  },
+  {
+    "name": "Haunted Jack O' Lantern",
+    "slug": "haunted-jack-o-lantern",
+    "icon": "https://cdn.growtopiawiki.com/sprites/10166.png",
+    "category": "Hat",
+    "base": 0.29,
+    "sensitivity": 1
+  },
+  {
+    "name": "Horns of Infinity",
+    "slug": "horns-of-infinity",
+    "icon": "https://cdn.growtopiawiki.com/sprites/6782.png",
+    "category": "Hat",
+    "base": 0.1,
+    "sensitivity": 0.56
+  },
+  {
+    "name": "Non La",
+    "slug": "non-la",
+    "icon": "https://cdn.growtopiawiki.com/sprites/4244.png",
+    "category": "Hat",
+    "base": 2.7,
+    "sensitivity": 1
+  },
+  {
+    "name": "Superfly Hat",
+    "slug": "superfly-hat",
+    "icon": "https://cdn.growtopiawiki.com/sprites/9016.png",
+    "category": "Hat",
+    "base": 0.38,
+    "sensitivity": 1
+  },
+  {
+    "name": "The Beast with a Thousand Eyes Mask",
+    "slug": "the-beast-with-a-thousand-eyes-mask",
+    "icon": "https://cdn.growtopiawiki.com/sprites/8358.png",
+    "category": "Hat",
+    "base": 4,
+    "sensitivity": 1
+  },
+  {
+    "name": "TXMom's Crown",
+    "slug": "txmom-s-crown",
+    "icon": "https://cdn.growtopiawiki.com/sprites/4626.png",
+    "category": "Hat",
+    "base": 0.26,
+    "sensitivity": 1
+  },
+  {
+    "name": "Zephyr Helm",
+    "slug": "zephyr-helm",
+    "icon": "https://cdn.growtopiawiki.com/sprites/5322.png",
+    "category": "Hat",
+    "base": 0.42,
+    "sensitivity": 1
+  },
+  {
+    "name": "Legendbot-009",
+    "slug": "legendbot-009",
+    "icon": "https://cdn.growtopiawiki.com/sprites/1780.png",
+    "category": "Shirt",
+    "base": 30,
+    "sensitivity": 1
+  },
+  {
+    "name": "Uranium Necklace",
+    "slug": "uranium-necklace",
+    "icon": "https://cdn.growtopiawiki.com/sprites/4656.png",
+    "category": "Chest",
+    "base": 0.65,
+    "sensitivity": 1
+  },
+  {
+    "name": "Zraei's Dragoscarf",
+    "slug": "zraei-s-dragoscarf",
+    "icon": "https://cdn.growtopiawiki.com/sprites/4590.png",
+    "category": "Chest",
+    "base": 0.75,
+    "sensitivity": 1
+  },
+  {
+    "name": "Blades of Athena",
+    "slug": "blades-of-athena",
+    "icon": "",
+    "category": "Hand",
+    "base": 1.3,
+    "sensitivity": 1
+  },
+  {
+    "name": "Golden Heart Crystal",
+    "slug": "golden-heart-crystal",
+    "icon": "",
+    "category": "Consumable",
+    "base": 11,
+    "sensitivity": 1
   }
 ]
