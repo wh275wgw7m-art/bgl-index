@@ -1042,7 +1042,7 @@
   {
     "name": "Weather Machine - Balloon Warz",
     "slug": "weather-machine-balloon-warz",
-    "icon": "https://static.wikia.nocookie.net/growtopia/images/a/a2/Balloon_Weather.png/revision/latest?cb=20230303173005",
+    "icon": "",
     "category": "Weather Machine",
     "base": 1.2,
     "sensitivity": 0.85
@@ -1050,7 +1050,7 @@
   {
     "name": "Weather Machine - Black Hole",
     "slug": "weather-machine-black-hole",
-    "icon": "https://static.wikia.nocookie.net/growtopia/images/f/f6/Weather_Machine_-_Black_Hole.png/revision/latest?cb=20230830083041",
+    "icon": "/assets/item-icons/weather-machine-black-hole.webp",
     "category": "Weather Machine",
     "base": 0.45,
     "sensitivity": 1
@@ -1058,7 +1058,7 @@
   {
     "name": "Weather Machine - Comet",
     "slug": "weather-machine-comet",
-    "icon": "https://static.wikia.nocookie.net/growtopia/images/1/1a/Comet_Weather.png/revision/latest?cb=20230303173422",
+    "icon": "",
     "category": "Weather Machine",
     "base": 0.58,
     "sensitivity": 1
@@ -1066,7 +1066,7 @@
   {
     "name": "Weather Machine - Nebula",
     "slug": "weather-machine-nebula",
-    "icon": "https://static.wikia.nocookie.net/growtopia/images/e/ef/Weather_Machine_-_Nebula.png/revision/latest?cb=20220629075432",
+    "icon": "/assets/item-icons/weather-machine-nebula.webp",
     "category": "Weather Machine",
     "base": 1.4,
     "sensitivity": 0.9
