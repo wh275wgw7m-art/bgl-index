@@ -26,8 +26,14 @@ if(candidate&&/^https:\/\/(?:cdn\.)?growtopiawiki\.com\/[^?#]+\.(?:png|gif|webp)
 }catch(e){console.warn('Wiki API:',name,e.message)}
 return '';
 }
+async function lookupId(name){
+const known={'draconic guardian':15910,'immortal da vinci wings':16262,'immortal swordfish sword':16258};
+if(known[norm(name)])return await verified('https://cdn.growtopiawiki.com/sprites/'+known[norm(name)]+'.png');
+try{const response=await fetch('https://setplannergt.com/item/'+slug(name),{signal:AbortSignal.timeout(10000),redirect:'error'});if(!response.ok)return '';const html=await response.text();const heading=html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i);if(!heading||norm(decode(heading[1].replace(/<[^>]+>/g,'').trim()))!==norm(name))return '';const plain=html.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');const id=plain.match(/\bItem ID\s+(\d+)\b/i)?.[1];if(id)return await verified('https://cdn.growtopiawiki.com/sprites/'+id+'.png')}catch(e){console.warn('Item ID lookup:',name,e.message)}return '';
+}
 async function discover(name){
 if(lookups++>=100)return '';
+const idIcon=await lookupId(name);if(idIcon)return idIcon;
 const api=await wikiApi(name);if(api)return api;
 try{
 const page='https://growtopiawiki.com/w/'+encodeURIComponent(name.replaceAll(' ','_'));
