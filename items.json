@@ -986,7 +986,7 @@
   {
     "name": "Draconic Guardian",
     "slug": "draconic-guardian",
-    "icon": "",
+    "icon": "https://cdn.growtopiawiki.com/sprites/15910.png",
     "category": "—",
     "base": 1.6,
     "sensitivity": 1
@@ -994,7 +994,7 @@
   {
     "name": "Immortal Da Vinci Wings",
     "slug": "immortal-da-vinci-wings",
-    "icon": "",
+    "icon": "https://cdn.growtopiawiki.com/sprites/16262.png",
     "category": "Back",
     "base": 1.7,
     "sensitivity": 0.9
@@ -1002,7 +1002,7 @@
   {
     "name": "Immortal Swordfish Sword",
     "slug": "immortal-swordfish-sword",
-    "icon": "",
+    "icon": "https://cdn.growtopiawiki.com/sprites/16258.png",
     "category": "Hand",
     "base": 0.9,
     "sensitivity": 0.9
