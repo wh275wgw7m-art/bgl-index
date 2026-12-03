@@ -1,0 +1,43 @@
+name: Build social preview
+on:
+  push:
+    paths:
+      - '.github/workflows/social-preview.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pillow cairosvg
+      - run: |
+          python - <<'PY'
+          from PIL import Image, ImageOps, ImageDraw, ImageFont
+          import cairosvg, io
+          im=ImageOps.fit(Image.open('assets/alerts-temple.webp').convert('RGB'),(1200,630))
+          im=Image.blend(im,Image.new('RGB',im.size,'#041b29'),.68)
+          d=ImageDraw.Draw(im)
+          gold='#efc46b'
+          font=lambda size,b=False: ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans'+('-Bold' if b else '')+'.ttf',size)
+          logo=Image.open(io.BytesIO(cairosvg.svg2png(url='assets/neptune-emblem.svg',output_width=170,output_height=170))).convert('RGBA')
+          im.paste(logo,(92,218),logo)
+          d.line((300,190,300,438),fill=gold,width=2)
+          f=font(76,True)
+          d.text((340,211),'BUY',font=f,fill='white')
+          d.text((340+d.textlength('BUY',font=f),211),'NEPTUNE',font=f,fill=gold)
+          d.text((344,310),'G R O W T O P I A   M A R K E T   H U B',font=font(23),fill='#b7dce8')
+          d.text((344,375),'Track Item Prices, BGL Index,',font=font(35),fill='white')
+          d.text((344,420),'and Market Trends.',font=font(35),fill='white')
+          d.line((70,550,1130,550),fill=gold,width=2)
+          d.text((600,580),'BUYNEPTUNE.COM',font=font(20,True),fill=gold,anchor='mm')
+          im.save('assets/social-preview.jpg',quality=92)
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/social-preview.jpg
+          git diff --cached --quiet && exit 0
+          git commit -m 'Generate BUYNEPTUNE social preview'
+          git pull --rebase
+          git push
