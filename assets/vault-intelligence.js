@@ -89,7 +89,7 @@ drawer.setAttribute('role',docked?'complementary':'dialog');
 drawer.setAttribute('aria-modal',drawerOpen?'true':'false');
 document.body.classList.toggle('advisor-drawer-open',drawerOpen&&window.innerWidth<=700);
 if(docked){if(focus&&open)$('advisorQuickQuestion').focus();return}
-if(drawerOpen){lastFocus=document.activeElement;if(focus)$('advisorQuickQuestion').focus()}
+if(drawerOpen){if(!wasOpen)lastFocus=document.activeElement;if(focus&&!wasOpen){if(window.innerWidth<=700){$('advisorClose').focus({preventScroll:true})}else{$('advisorQuickQuestion').focus()}}}
 else if(wasOpen&&focus&&lastFocus?.isConnected)lastFocus.focus();
 }
 if(dockQuery.addEventListener)dockQuery.addEventListener('change',()=>setDrawer(false,{focus:false}));
