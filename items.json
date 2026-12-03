@@ -982,5 +982,29 @@
     "category": "Hand",
     "base": 6,
     "sensitivity": 1
+  },
+  {
+    "name": "Draconic Guardian",
+    "slug": "draconic-guardian",
+    "icon": "",
+    "category": "—",
+    "base": 1.6,
+    "sensitivity": 1
+  },
+  {
+    "name": "Immortal Da Vinci Wings",
+    "slug": "immortal-da-vinci-wings",
+    "icon": "",
+    "category": "Back",
+    "base": 1.7,
+    "sensitivity": 0.9
+  },
+  {
+    "name": "Immortal Swordfish Sword",
+    "slug": "immortal-swordfish-sword",
+    "icon": "",
+    "category": "Hand",
+    "base": 0.9,
+    "sensitivity": 0.9
   }
 ]
