@@ -10,10 +10,10 @@ body.advisor-drawer-open .advisor-launcher{opacity:0!important;pointer-events:no
 }
 </style><style id="assistant-dock-fix">@media(max-width:700px){#mobile-assistant-dock{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:8px;z-index:1000;width:max-content;max-width:calc(100vw - 24px);pointer-events:none}#mobile-assistant-dock>#advisorLauncher,#mobile-assistant-dock>#bn-guide-launcher{position:static!important;inset:auto!important;transform:none!important;flex:none;box-sizing:border-box!important;margin:0!important;pointer-events:auto}#mobile-assistant-dock>#advisorLauncher{width:132px!important;min-width:132px!important;max-width:132px!important}#mobile-assistant-dock>#bn-guide-launcher{width:44px!important;min-width:44px!important;max-width:44px!important}body.advisor-drawer-open #mobile-assistant-dock{display:none!important}}@media(min-width:701px){#mobile-assistant-dock{display:contents}}</style></head><body><main>
 <header class="bn-header mast"><a class="bn-back back" href="/">‹ Main Site</a><div class="bn-brand brand"><img src="/assets/neptune-emblem.svg" alt=""><span><span class="bn-brand-name">BUY<b>NEPTUNE</b></span><small class="bn-subtitle">PRIVATE WEALTH DASHBOARD</small></span></div><div class="bn-identity identity"><span class="bn-user" id="username" hidden>My Portfolio</span><button class="bn-auth-btn" id="login">Continue with Discord</button><button class="bn-auth-btn" id="logout" hidden>Sign out</button></div></header>
-<section class="hero"><div><p class="eyebrow">YOUR PERSONAL COMMAND CENTER</p><h1>My <span>Portfolio</span></h1><p>Track your in-game wealth, plan your next milestone and understand your portfolio. Your holdings are private to your account.</p></div><div class="hero-mark">♆</div></section>
+<section class="hero"><div><p class="eyebrow">PORTFOLIO ANALYTICS</p><h1>My <span>Portfolio</span></h1><p>Monitor your holdings, allocation and in-game wealth. Private to your account.</p></div><div class="hero-mark">♆</div></section>
 <p id="notice" role="status">Sign in to access your private vault.</p>
 <div id="gate" class="gate"><h2>Your wealth, your strategy.</h2><p>Sign in with your BUYNEPTUNE Discord account to securely store holdings and goals across your devices.</p><button id="gate-login">Continue with Discord</button><p class="muted">In-game BGL valuations only · No real-money trading</p></div>
-<div id="vault" hidden><div class="vault-shell"><div class="vault-primary"><nav class="vault-tabs" aria-label="Portfolio sections"><button type="button" class="vault-tab active" data-view="overview" aria-selected="true">⌂ Overview</button><button type="button" class="vault-tab" data-view="activity" aria-selected="false">↔ Activity</button><button type="button" class="vault-tab" data-view="plan" aria-selected="false">◎ Plan</button></nav><div id="view-overview" class="vault-view">
+<div id="vault" hidden><div class="vault-shell"><div class="vault-primary"><nav class="vault-tabs" aria-label="Portfolio sections"><button type="button" class="vault-tab active" data-view="overview" aria-selected="true">⌂ Overview</button><button type="button" class="vault-tab" data-view="activity" aria-selected="false">↔ Activity</button><button type="button" class="vault-tab" data-view="plan" aria-selected="false">◎ Goals</button></nav><div id="view-overview" class="vault-view">
 <div class="stats">
 <div class="stat primary"><small>ESTIMATED TOTAL WEALTH</small><strong id="net">—</strong><span>All holdings expressed in BGL</span></div>
 <div class="stat"><small>LIQUID CURRENCY</small><strong id="liquid">—</strong><span id="liquidPct">—</span></div>
@@ -39,7 +39,7 @@ body.advisor-drawer-open .advisor-launcher{opacity:0!important;pointer-events:no
 <div id="advisorBackdrop" class="advisor-backdrop" hidden></div>
 <aside id="advisorDrawer" class="advisor-drawer" role="dialog" aria-modal="false" aria-label="Neptune AI quick chat" hidden>
 <div class="drawer-header"><div class="drawer-title"><span class="drawer-mark" aria-hidden="true">✦</span><span><strong>Neptune AI</strong><small>Personal portfolio assistant · AI optional</small></span></div><button id="advisorClose" type="button" aria-label="Close Neptune AI" title="Minimize Advisor">×</button></div>
-<div class="advisor-mode-control"><label class="advisor-mode-row"><input type="checkbox" id="advisorUseAI"><span><strong>Use Gemini AI Beta</strong><small>Off by default · 5 AI questions/day</small></span></label><p id="advisorPrivacyNote">When enabled, your question, recent chat and a limited summary of your private portfolio are sent to Google Gemini. Free-tier content may be used to improve Google's products. You can turn this off anytime.</p><div id="advisorAIStatus" role="status" aria-live="polite">Rule-based Advisor active — no portfolio data sent to Gemini.</div></div><div class="drawer-prompt-list"><button type="button" data-ask="Review my portfolio">Portfolio</button><button type="button" data-ask="What should I do today?">Next steps</button><button type="button" data-ask="How are my goals going?">Goals</button></div>
+<div class="advisor-mode-control"><label class="advisor-mode-row"><input type="checkbox" id="advisorUseAI"><span><strong>Use Gemini AI Beta</strong><small>Off by default · 5 AI questions/day</small></span></label><details class="ai-privacy"><summary>AI privacy &amp; data use</summary><p id="advisorPrivacyNote">When enabled, your question, recent chat and a limited summary of your private portfolio are sent to Google Gemini. Free-tier content may be used to improve Google's products. You can turn this off anytime.</p></details><div id="advisorAIStatus" role="status" aria-live="polite">Rule-based Advisor active — no portfolio data sent to Gemini.</div></div><div class="drawer-prompt-list"><button type="button" data-ask="Review my portfolio">Portfolio</button><button type="button" data-ask="What should I do today?">Next steps</button><button type="button" data-ask="How are my goals going?">Goals</button></div>
 <div id="advisorQuickMessages" class="advisor-quick-messages" aria-live="polite"><div class="bot-bubble">Ask me about your portfolio, goals or item affordability. I'm here whenever you need me.</div></div>
 <form id="advisorQuickForm" class="advisor-quick-form"><input id="advisorQuickQuestion" type="text" autocomplete="off" maxlength="500" placeholder="Ask about your portfolio…" aria-label="Question for Neptune AI" required><button type="submit" aria-label="Send question">➤</button></form>
 <div class="drawer-footer">In-game estimates only · No trading actions</div>
@@ -66,4 +66,49 @@ body.advisor-drawer-open .advisor-launcher{opacity:0!important;pointer-events:no
 body.advisor-drawer-open{overflow:hidden!important}
 body.advisor-drawer-open #mobile-assistant-dock{display:none!important}
 }
-</style><script id="mobile-ai-viewport-script">(()=>{const drawer=document.getElementById('advisorDrawer');if(!drawer)return;const marker=document.createComment('desktop advisor location');drawer.before(marker);const mq=matchMedia('(max-width:700px)');function size(){const v=window.visualViewport;if(!mq.matches)return;drawer.style.setProperty('--ai-vv-width',(v?v.width:window.innerWidth)+'px');drawer.style.setProperty('--ai-vv-height',(v?v.height:window.innerHeight)+'px');drawer.style.setProperty('--ai-vv-top',(v?v.offsetTop:0)+'px');drawer.style.setProperty('--ai-vv-left',(v?v.offsetLeft:0)+'px')}function layout(){if(mq.matches){document.body.append(drawer);size()}else{marker.after(drawer)}}mq.addEventListener('change',layout);window.addEventListener('resize',size);window.visualViewport?.addEventListener('resize',size);window.visualViewport?.addEventListener('scroll',size);layout()})();</script><style id="mobile-ai-transition">@media(max-width:700px){#advisorDrawer:not([hidden]){animation:neptune-chat-enter 180ms ease-out both}#advisorDrawer:focus-within .advisor-quick-messages{scroll-padding-bottom:12px}#advisorDrawer .drawer-header button:focus:not(:focus-visible){outline:none}#advisorDrawer:has(#advisorQuickQuestion:focus) .advisor-mode-control{max-height:18%;}#advisorDrawer:has(#advisorQuickQuestion:focus) .drawer-prompt-list{padding-block:4px!important}}@keyframes neptune-chat-enter{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}@media(prefers-reduced-motion:reduce){#advisorDrawer:not([hidden]){animation:none!important}}</style></body></html>
+</style><script id="mobile-ai-viewport-script">(()=>{const drawer=document.getElementById('advisorDrawer');if(!drawer)return;const marker=document.createComment('desktop advisor location');drawer.before(marker);const mq=matchMedia('(max-width:700px)');function size(){const v=window.visualViewport;if(!mq.matches)return;drawer.style.setProperty('--ai-vv-width',(v?v.width:window.innerWidth)+'px');drawer.style.setProperty('--ai-vv-height',(v?v.height:window.innerHeight)+'px');drawer.style.setProperty('--ai-vv-top',(v?v.offsetTop:0)+'px');drawer.style.setProperty('--ai-vv-left',(v?v.offsetLeft:0)+'px')}function layout(){if(mq.matches){document.body.append(drawer);size()}else{marker.after(drawer)}}mq.addEventListener('change',layout);window.addEventListener('resize',size);window.visualViewport?.addEventListener('resize',size);window.visualViewport?.addEventListener('scroll',size);layout()})();</script><style id="mobile-ai-transition">@media(max-width:700px){#advisorDrawer:not([hidden]){animation:neptune-chat-enter 180ms ease-out both}#advisorDrawer:focus-within .advisor-quick-messages{scroll-padding-bottom:12px}#advisorDrawer .drawer-header button:focus:not(:focus-visible){outline:none}#advisorDrawer:has(#advisorQuickQuestion:focus) .advisor-mode-control{max-height:18%;}#advisorDrawer:has(#advisorQuickQuestion:focus) .drawer-prompt-list{padding-block:4px!important}}@keyframes neptune-chat-enter{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}@media(prefers-reduced-motion:reduce){#advisorDrawer:not([hidden]){animation:none!important}}</style><style id="portfolio-analytics-redesign">
+body{background:linear-gradient(180deg,#031521ed,#031521 540px),url('/assets/trading-atlantis.webp') center top/auto 520px no-repeat,#031521;font-size:14px}
+main{padding:16px 22px}
+header.bn-header{min-height:72px;padding:9px 16px;margin-bottom:12px;border-radius:12px;box-shadow:none;gap:16px;border-color:#355564}
+header.bn-header .bn-brand img{width:44px;height:44px}
+header.bn-header .bn-brand-name{font-size:23px}
+header.bn-header .bn-subtitle{font-size:9px;margin-top:3px;letter-spacing:1.4px}
+header.bn-header .bn-back,header.bn-header .bn-auth-btn{min-height:36px;padding:7px 13px;font-size:13px;border-radius:8px}
+header.bn-header .bn-user{font-size:14px}
+.hero{min-height:0;padding:15px 20px;margin:0 0 8px;border-radius:12px;border-color:#365768;box-shadow:none;background:linear-gradient(110deg,#092736,#071e2b)}
+.hero h1{font:750 clamp(27px,3vw,36px)/1.2 system-ui,sans-serif;letter-spacing:-1px}
+.hero p:not(.eyebrow){margin:5px 0 0;font-size:13px;max-width:none}
+.hero p.eyebrow{font-size:10px;letter-spacing:1.5px;margin-bottom:4px}
+.hero-mark{font-size:48px;line-height:1;opacity:.55}
+#notice{font-size:12px;color:#a7c2cf;margin:8px 2px 10px}
+.vault-tabs{margin:0 0 12px;padding:4px;gap:4px;border-radius:10px;box-shadow:none;border-color:#355564}
+.vault-tab{min-height:36px;font-size:13px;border-radius:7px;padding:6px 8px}
+.vault-tab.active,.vault-tab[aria-selected=true]{background:#183744;border-color:#58717a;box-shadow:none;color:#ffe0a0}
+.vault-primary .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.stat{padding:12px 14px;border-radius:10px;border-color:#355564;background:#092532;box-shadow:none}
+.stat.primary{grid-column:1/-1;padding:15px 17px;border-color:#9b804b;box-shadow:none;background:linear-gradient(100deg,#142f37,#092532)}
+.stat small{font-size:10px;letter-spacing:.8px}
+.stat strong{font-size:clamp(18px,1.7vw,26px);line-height:1.25;margin:5px 0;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+.stat.primary strong{font-size:clamp(29px,3vw,40px)}
+.stat span{font-size:11px}
+.vault-view section{border-color:#355564;background:#092330;box-shadow:none;border-radius:11px;padding:15px;margin:12px 0}
+.heading h2,.action-strip .heading h2{font:650 17px/1.3 system-ui,sans-serif;color:#e5edf1;letter-spacing:-.25px}
+.heading small{font-size:11px}
+.action-entry{padding:9px;background:#071e2a;border-color:#294856}
+.action-entry p{font-size:12px}
+th,td{padding:9px 8px;font-variant-numeric:tabular-nums}
+.outline{border-radius:8px;padding:7px 11px;font-size:12px}
+#advisorDrawer{border-color:#426372;box-shadow:none;background:#071f2c;border-radius:12px}
+#advisorDrawer .drawer-header{min-height:55px;padding:10px 12px;background:#0c2c3a}
+.drawer-title strong{font:700 17px system-ui,sans-serif}
+.drawer-mark{width:32px;height:32px;border-radius:8px;font-size:20px}
+.advisor-mode-control{padding:8px 12px}
+.ai-privacy{font-size:11px;color:#b5ced9;margin-top:5px}
+.ai-privacy summary{cursor:pointer;color:#b5ced9}
+#advisorAIStatus{margin:5px 0;font-size:11px}
+.drawer-prompt-list{padding:8px 10px;gap:5px}
+.drawer-prompt-list button{background:#102f3c;border-color:#355564;min-height:32px}
+.advisor-quick-messages .bot-bubble{border-color:#355564;background:#0c2b3a}
+@media(min-width:1250px){.vault-shell{gap:15px}.vault-shell .advisor-float .advisor-drawer{box-shadow:none;border-radius:12px}.vault-shell .drawer-header{min-height:55px}.vault-shell .advisor-resize{width:14px;left:-10px;border-color:#526c77;box-shadow:none}}
+@media(max-width:760px){main{padding:10px}header.bn-header{padding:9px;gap:8px}header.bn-header .bn-brand{flex-basis:145px;gap:7px}header.bn-header .bn-brand img{width:34px;height:34px}header.bn-header .bn-brand-name{font-size:18px}header.bn-header .bn-subtitle{font-size:8px}header.bn-header .bn-identity{gap:8px}.hero{padding:12px 14px}.hero p:not(.eyebrow){font-size:12px}.vault-primary .stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:last-child{grid-column:1/-1}.stat{padding:11px}.stat strong{font-size:22px}.vault-view section{padding:12px}.vault-tab{min-height:42px}}
+</style></body></html>
