@@ -14,8 +14,21 @@ let changed=0,added=0,skipped=0,icons=0;const missing=[];
 async function verified(candidate){try{const p=await fetch(candidate,{signal:AbortSignal.timeout(8000),redirect:'error'});const type=p.headers.get('content-type')||'';await p.body?.cancel();return p.ok&&type.startsWith('image/')?candidate:''}catch{return ''}}
 let lookups=0;
 const decode=s=>s.replace(/&(?:amp|quot|apos|#39|#x27|nbsp|lt|gt);/gi,x=>({'&amp;':'&','&quot;':'"','&apos;':"'",'&#39;':"'",'&#x27;':"'",'&nbsp;':' ','&lt;':'<','&gt;':'>'}[x.toLowerCase()]||x));
+async function wikiApi(name){
+try{
+const u=new URL('https://growtopiawiki.com/api.php');u.search=new URLSearchParams({action:'query',format:'json',formatversion:'2',titles:name,prop:'pageimages|images',piprop:'original',pilicense:'any',imlimit:'max'});
+const r=await fetch(u,{signal:AbortSignal.timeout(10000)});if(!r.ok)return '';
+const p=(await r.json()).query?.pages?.[0];if(!p||p.missing||norm(p.title)!==norm(name))return '';
+const exact=(p.images||[]).filter(i=>norm(i.title.replace(/^File:/i,'').replace(/\.(png|gif|webp)$/i,'').replaceAll('_',' '))===norm(name));
+let candidate=p.original?.source;
+if(exact.length===1){u.search=new URLSearchParams({action:'query',format:'json',formatversion:'2',titles:exact[0].title,prop:'imageinfo',iiprop:'url'});const q=await fetch(u,{signal:AbortSignal.timeout(10000)});if(q.ok)candidate=(await q.json()).query?.pages?.[0]?.imageinfo?.[0]?.url||candidate}
+if(candidate&&/^https:\/\/(?:cdn\.)?growtopiawiki\.com\/[^?#]+\.(?:png|gif|webp)$/i.test(candidate))return await verified(candidate);
+}catch(e){console.warn('Wiki API:',name,e.message)}
+return '';
+}
 async function discover(name){
 if(lookups++>=100)return '';
+const api=await wikiApi(name);if(api)return api;
 try{
 const page='https://growtopiawiki.com/w/'+encodeURIComponent(name.replaceAll(' ','_'));
 const response=await fetch(page,{signal:AbortSignal.timeout(10000),headers:{'User-Agent':'BUYNEPTUNE catalog sync (https://buyneptune.com/)'}});
@@ -26,7 +39,7 @@ if(!heading||norm(decode(heading[1].replace(/<[^>]+>/g,'').trim()))!==norm(name)
 const candidates=new Set();
 for(const match of html.matchAll(/<img\b[^>]*>/gi)){
 const tag=match[0],alt=tag.match(/\balt\s*=\s*["']([^"']*)["']/i),src=tag.match(/\bsrc\s*=\s*["']((?:https:)?\/\/cdn\.growtopiawiki\.com\/sprites\/\d+\.png)["']/i);
-if(alt&&src&&norm(decode(alt[1]))===norm(name))candidates.add(src[1].startsWith('//')?'https:'+src[1]:src[1]);
+if(alt&&src&&norm(decode(alt[1]).replace(/\.(png|gif|webp)$/i,'').replaceAll('_',' '))===norm(name))candidates.add(src[1].startsWith('//')?'https:'+src[1]:src[1]);
 }
 if(candidates.size===1)return await verified([...candidates][0]);
 }catch(e){console.warn('Wiki lookup failed:',name,e.message)}
