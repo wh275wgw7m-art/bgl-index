@@ -3,7 +3,7 @@ const token = process.env.NEPTUNE_DISCORD_BOT_TOKEN;
 const guild = process.env.NEPTUNE_TEST_GUILD_ID?.trim();
 if (!token) throw new Error('Missing NEPTUNE_DISCORD_BOT_TOKEN');
 if (guild && !/^\d{17,22}$/.test(guild)) throw new Error('Invalid Discord server ID');
-const item = { type: 3, name: 'item', description: 'Growtopia item name', required: true, max_length: 100 };
+const item = { type: 3, name: 'item', description: 'Growtopia item name', required: true, max_length: 100, autocomplete: true };
 const commands = [
   { name: 'price', description: 'Look up a BUYNEPTUNE item price estimate', options: [item] },
   { name: 'index', description: 'Show the latest BUYNEPTUNE BGL Index' },
@@ -18,5 +18,10 @@ for (const command of commands) {
     signal: AbortSignal.timeout(10000),
   });
   if (!response.ok) throw new Error('Discord could not register /' + command.name + ' (HTTP ' + response.status + ')');
-  console.log('Registered /' + command.name + (guild ? ' in the test server' : ' for server installs'));
+  const registered = await response.json();
+  if (command.options && !registered.options?.some(option => option.name === 'item' && option.autocomplete)) {
+    throw new Error('Discord did not enable autocomplete for /' + command.name);
+  }
+  console.log('Registered /' + command.name + (guild ? ' in the test server' : ' for server installs') +
+    (command.options ? ' with item autocomplete' : ''));
 }

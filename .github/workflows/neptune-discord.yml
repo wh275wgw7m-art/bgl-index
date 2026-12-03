@@ -2,7 +2,7 @@ name: Deploy Neptune Discord bot
 on:
   push:
     branches: [main]
-    paths: ['supabase/functions/neptune-discord/**']
+    paths: ['supabase/functions/neptune-discord/**', 'scripts/discord/register.mjs', 'scripts/discord/bundle-catalog.mjs', 'items.json']
   workflow_dispatch:
     inputs:
       guild_id:
@@ -21,6 +21,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Check whether command definitions changed
+        id: commands
+        if: github.event_name == 'push'
+        env:
+          PREVIOUS_SHA: ${{ github.event.before }}
+        run: |
+          if ! git diff --quiet "$PREVIOUS_SHA" "$GITHUB_SHA" -- scripts/discord/register.mjs; then
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Bundle the current item catalog
+        if: ${{ !inputs.register_only }}
+        run: node scripts/discord/bundle-catalog.mjs
       - uses: supabase/setup-cli@v1
         if: ${{ !inputs.register_only }}
         with:
@@ -43,12 +57,16 @@ jobs:
           supabase secrets set "NEPTUNE_DISCORD_PUBLIC_KEY=$NEPTUNE_DISCORD_PUBLIC_KEY" --project-ref vdwgozdsywisxewkbsgz --yes
           supabase functions deploy neptune-discord --project-ref vdwgozdsywisxewkbsgz --use-api --no-verify-jwt --yes
       - uses: actions/setup-node@v4
-        if: github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'workflow_dispatch' || steps.commands.outputs.changed == 'true'
         with:
           node-version: '22'
       - name: Register slash commands
-        if: github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'workflow_dispatch' || steps.commands.outputs.changed == 'true'
         env:
           NEPTUNE_DISCORD_BOT_TOKEN: ${{ secrets.NEPTUNE_DISCORD_BOT_TOKEN }}
           NEPTUNE_TEST_GUILD_ID: ${{ inputs.guild_id }}
-        run: node scripts/discord/register.mjs
+        run: |
+          node scripts/discord/register.mjs
+          if [ "$GITHUB_EVENT_NAME" = 'push' ]; then
+            NEPTUNE_TEST_GUILD_ID=808985070961819669 node scripts/discord/register.mjs
+          fi

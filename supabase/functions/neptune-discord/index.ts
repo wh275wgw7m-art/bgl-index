@@ -1,3 +1,5 @@
+import suggestedItems from './catalog.json' with { type: 'json' };
+
 const appId = '1578130345008824461';
 const site = 'https://buyneptune.com';
 const db = 'https://vdwgozdsywisxewkbsgz.supabase.co';
@@ -70,6 +72,20 @@ function message(content: string): Reply {
   return { content, allowed_mentions: allowedMentions };
 }
 
+function normalize(value: string) {
+  return value.toLowerCase().replace(/[^a-z0-9]/g, '');
+}
+
+const autocompleteItems = (suggestedItems as string[]).map(name => ({ name, key: normalize(name) }));
+
+function itemChoices(term: string) {
+  const key = normalize(term);
+  const exact = autocompleteItems.filter(item => key && item.key === key);
+  const prefixes = autocompleteItems.filter(item => item.key !== key && item.key.startsWith(key));
+  const partial = key ? autocompleteItems.filter(item => item.key.includes(key) && !item.key.startsWith(key)) : [];
+  return [...exact, ...prefixes, ...partial].slice(0, 25).map(({ name }) => ({ name, value: name }));
+}
+
 async function answer(command: string, term: string): Promise<Reply> {
   if (command === 'index') {
     const [quote, previous] = await marketQuotes();
@@ -80,7 +96,6 @@ async function answer(command: string, term: string): Promise<Reply> {
     return card('BGL Index', '**$' + Number(quote.price).toFixed(2) + ' USD / BGL**' + movement +
       '\nLast observed ' + stamp(quote.date), 'View index chart', site + '/#history');
   }
-  const normalize = (value: string) => value.toLowerCase().replace(/[^a-z0-9]/g, '');
   const name = normalize(term);
   if (!name) return message('Enter an item name.');
   const items = await get<Item[]>(site + '/items.json');
@@ -161,6 +176,13 @@ Deno.serve(async request => {
   catch { return new Response(null, { status: 400 }); }
   if (interaction.type === 1) return Response.json({ type: 1 });
   const command = interaction.data?.name;
+  if (interaction.type === 4 && interaction.application_id === appId &&
+      (command === 'price' || command === 'offers')) {
+    const focused = interaction.data?.options?.find((option: { name: string; focused?: boolean }) =>
+      option.name === 'item' && option.focused === true);
+    const choices = typeof focused?.value === 'string' ? itemChoices(focused.value.slice(0, 100)) : [];
+    return Response.json({ type: 8, data: { choices } });
+  }
   const term = interaction.data?.options?.[0]?.value;
   if (interaction.type !== 2 || interaction.application_id !== appId || !commandNames.has(command) ||
       !/^[a-z\d_.-]{20,256}$/i.test(interaction.token || '')) return new Response(null, { status: 400 });
