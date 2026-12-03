@@ -48,6 +48,12 @@
   box-shadow: 0 10px 25px #0009;
   z-index: 1200;
 }
+.bn-notification-popover[data-positioned] {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  box-sizing: border-box;
+}
 .bn-notification-popover a,.bn-notification-row a { color: #96eeef; }
 .bn-notification-popover p { margin: 8px 0; }
 .bn-notification-row {
