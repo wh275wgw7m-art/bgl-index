@@ -1,5 +1,8 @@
 name: Deploy Neptune Discord bot
 on:
+  push:
+    branches: [main]
+    paths: ['supabase/functions/neptune-discord/**']
   workflow_dispatch:
     inputs:
       guild_id:
@@ -40,9 +43,11 @@ jobs:
           supabase secrets set "NEPTUNE_DISCORD_PUBLIC_KEY=$NEPTUNE_DISCORD_PUBLIC_KEY" --project-ref vdwgozdsywisxewkbsgz --yes
           supabase functions deploy neptune-discord --project-ref vdwgozdsywisxewkbsgz --use-api --no-verify-jwt --yes
       - uses: actions/setup-node@v4
+        if: github.event_name == 'workflow_dispatch'
         with:
           node-version: '22'
       - name: Register slash commands
+        if: github.event_name == 'workflow_dispatch'
         env:
           NEPTUNE_DISCORD_BOT_TOKEN: ${{ secrets.NEPTUNE_DISCORD_BOT_TOKEN }}
           NEPTUNE_TEST_GUILD_ID: ${{ inputs.guild_id }}

@@ -21,7 +21,7 @@ async function verified(request: Request, body: string) {
   return crypto.subtle.verify('Ed25519', key, hex(signature), encoder.encode(timestamp + body));
 }
 
-type Item = { name: string; slug: string; base: number; sensitivity?: number };
+type Item = { name: string; slug: string; base: number; sensitivity?: number; icon?: string };
 type Observation = { kind: string; date: string; price: number };
 type Listing = { offer_type: string; price_bgl: number; quantity: number };
 
@@ -45,33 +45,60 @@ function plain(value: string) {
   return value.replaceAll(/[\\`*_~|[\]<>]/g, '\\$&');
 }
 
-async function answer(command: string, term: string) {
+type Reply = {
+  allowed_mentions: typeof allowedMentions;
+  content?: string;
+  embeds?: object[];
+  components?: object[];
+};
+
+function card(title: string, description: string, label: string, url: string, thumbnail?: string): Reply {
+  return {
+    allowed_mentions: allowedMentions,
+    embeds: [{
+      title, description,
+      color: 0xe4b64e,
+      author: { name: 'BUYNEPTUNE', url: site, icon_url: site + '/assets/neptune-app-192.png' },
+      footer: { text: 'buyneptune.com' },
+      ...(thumbnail?.startsWith('https://') ? { thumbnail: { url: thumbnail } } : {}),
+    }],
+    components: [{ type: 1, components: [{ type: 2, style: 5, label, url }] }],
+  };
+}
+
+function message(content: string): Reply {
+  return { content, allowed_mentions: allowedMentions };
+}
+
+async function answer(command: string, term: string): Promise<Reply> {
   if (command === 'index') {
     const [quote, previous] = await marketQuotes();
-    const change = previous && quote ? (Number(quote.price) / Number(previous.price) - 1) * 100 : undefined;
-    return quote ? '**BGL Index · $' + Number(quote.price).toFixed(2) + ' USD/BGL**' +
-      (change == null ? '' : ' · ' + (change >= 0 ? '+' : '') + change.toFixed(2) + '% since previous') + '\nLast observation ' +
-      stamp(quote.date) + ' · [BUYNEPTUNE](' + site + '/)' : 'No BGL Index observation is available.';
+    if (!quote) return message('No BGL Index observation is available.');
+    const change = previous ? (Number(quote.price) / Number(previous.price) - 1) * 100 : undefined;
+    const direction = change === 0 ? '•' : (change ?? 0) > 0 ? '▲' : '▼';
+    const movement = change == null ? '' : '\n' + direction + ' ' + Math.abs(change).toFixed(2) + '% since previous';
+    return card('BGL Index', '**$' + Number(quote.price).toFixed(2) + ' USD / BGL**' + movement +
+      '\nLast observed ' + stamp(quote.date), 'View index chart', site + '/#history');
   }
-  if (!term.trim()) return 'Enter an item name.';
-  const items = await get<Item[]>(site + '/items.json');
   const normalize = (value: string) => value.toLowerCase().replace(/[^a-z0-9]/g, '');
   const name = normalize(term);
-  if (!name) return 'Enter an item name.';
+  if (!name) return message('Enter an item name.');
+  const items = await get<Item[]>(site + '/items.json');
   const exact = items.find(item => normalize(item.name) === name);
   const matches = exact ? [exact] : items.filter(item => normalize(item.name).includes(name));
-  if (!matches.length) return 'No matching item. Browse the catalog at ' + site + '/items/.';
-  if (matches.length > 1) return 'Use a more specific item name. Matches include ' +
-    matches.slice(0,5).map(item => plain(item.name)).join(', ') + '.';
+  if (!matches.length) return card('No matching item', 'Try another item name or browse the catalog.',
+    'Browse items', site + '/items/');
+  if (matches.length > 1) return message('Use a more specific item name. Matches include ' +
+    matches.slice(0,5).map(item => plain(item.name)).join(', ') + '.');
   const item = matches[0];
   const title = plain(item.name);
   if (command === 'price') {
     const [quote] = await marketQuotes();
-    if (!quote) return 'An item estimate is unavailable until the BGL Index updates.';
+    if (!quote) return message('An item estimate is unavailable until the BGL Index updates.');
     const estimate = Math.max(0, Number(item.base) * (1 + Number(item.sensitivity ?? 1) * (6 / Number(quote.price) - 1)));
-    if (!Number.isFinite(estimate)) return 'This item does not have a price estimate yet.';
-    return '**' + title + ' · ' + number.format(estimate) + ' BGL**\nEstimated price · Index observation ' +
-      stamp(quote.date) + ' · [Item page](' + site + '/items/' + encodeURIComponent(item.slug) + '/)';
+    if (!Number.isFinite(estimate)) return message('This item does not have a price estimate yet.');
+    return card(title, '**' + number.format(estimate) + ' BGL**\nEstimated item price · Index observed ' + stamp(quote.date),
+      'View price history', site + '/items/' + encodeURIComponent(item.slug) + '/', item.icon);
   }
   const query = new URLSearchParams({
     select: 'offer_type,price_bgl,quantity',
@@ -79,21 +106,24 @@ async function answer(command: string, term: string) {
     status: 'eq.active',
     expires_at: 'gt.' + new Date().toISOString(),
     order: 'created_at.desc',
-    limit: '5',
+    limit: '3',
   });
   const offers = await get<Listing[]>(db + '/rest/v1/listings?' + query, { apikey: publicDbKey });
-  const lines = offers.map(row => (row.offer_type === 'buy' ? 'Buying' : 'Selling') + ' · ' +
-    number.format(Number(row.price_bgl)) + ' BGL each · ' + number.format(Number(row.quantity)) + ' available/requested');
-  return '**' + title + '**\n' + (lines.join('\n') || 'No active offers.') +
-    '\n[Open Trading Hub](' + site + '/trading/?item=' + encodeURIComponent(item.name) + ')';
+  const lines = offers.map(row => {
+    const quantity = Number(row.quantity);
+    return '**' + (row.offer_type === 'buy' ? 'BUYING' : 'SELLING') + '** · ' +
+      number.format(Number(row.price_bgl)) + ' BGL each · ' + number.format(quantity) +
+      (quantity === 1 ? ' item' : ' items');
+  });
+  return card(title + ' · Active offers', lines.join('\n') || 'No active offers.',
+    'Browse all offers', site + '/trading/?item=' + encodeURIComponent(item.name));
 }
 
 const sleep = (ms: number) => new Promise<void>(resolve => setTimeout(resolve, ms));
 
-async function finishReply(token: string, pending: Promise<string>) {
+async function finishReply(token: string, pending: Promise<Reply>) {
   const url = 'https://discord.com/api/v10/webhooks/' + appId + '/' + token + '/messages/@original';
-  const content = await pending;
-  const body = JSON.stringify({ content, allowed_mentions: allowedMentions });
+  const body = JSON.stringify(await pending);
   for (const pause of [400, 900, 2000, 3500]) {
     await sleep(pause);
     try {
@@ -135,14 +165,14 @@ Deno.serve(async request => {
   if (interaction.type !== 2 || interaction.application_id !== appId || !commandNames.has(command) ||
       !/^[a-z\d_.-]{20,256}$/i.test(interaction.token || '')) return new Response(null, { status: 400 });
   const pending = answer(command, typeof term === 'string' ? term.slice(0, 100) : '')
-    .catch(() => 'BUYNEPTUNE data is temporarily unavailable. Try again shortly.');
+    .catch(() => message('BUYNEPTUNE data is temporarily unavailable. Try again shortly.'));
   let timer: ReturnType<typeof setTimeout> | undefined;
   const fast = await Promise.race([
     pending,
     new Promise<null>(resolve => { timer = setTimeout(() => resolve(null), 1100); })
   ]);
   clearTimeout(timer);
-  if (fast !== null) return Response.json({ type: 4, data: { content: fast, allowed_mentions: allowedMentions } });
+  if (fast !== null) return Response.json({ type: 4, data: fast });
   EdgeRuntime.waitUntil(finishReply(interaction.token, pending));
   return Response.json({ type: 5 });
 });
