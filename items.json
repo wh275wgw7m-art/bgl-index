@@ -1042,7 +1042,7 @@
   {
     "name": "Weather Machine - Balloon Warz",
     "slug": "weather-machine-balloon-warz",
-    "icon": "",
+    "icon": "/assets/item-icons/weather-machine-balloon-warz.png",
     "category": "Weather Machine",
     "base": 1.2,
     "sensitivity": 0.85
@@ -1058,7 +1058,7 @@
   {
     "name": "Weather Machine - Comet",
     "slug": "weather-machine-comet",
-    "icon": "",
+    "icon": "/assets/item-icons/weather-machine-comet.png",
     "category": "Weather Machine",
     "base": 0.58,
     "sensitivity": 1
