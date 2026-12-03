@@ -1198,5 +1198,77 @@
     "category": "Consumable",
     "base": 11,
     "sensitivity": 1
+  },
+  {
+    "name": "Plasma Heart",
+    "slug": "plasma-heart",
+    "icon": "https://cdn.growtopiawiki.com/sprites/10810.png",
+    "category": "Shirt",
+    "base": 0.37,
+    "sensitivity": 1
+  },
+  {
+    "name": "Muddy Pants",
+    "slug": "muddy-pants",
+    "icon": "https://cdn.growtopiawiki.com/sprites/2584.png",
+    "category": "Pants",
+    "base": 0.18,
+    "sensitivity": 1
+  },
+  {
+    "name": "Rok's Overalls",
+    "slug": "rok-s-overalls",
+    "icon": "https://cdn.growtopiawiki.com/sprites/12084.png",
+    "category": "Pants",
+    "base": 0.2,
+    "sensitivity": 0.65
+  },
+  {
+    "name": "Demon Chariot",
+    "slug": "demon-chariot",
+    "icon": "https://cdn.growtopiawiki.com/sprites/4168.png",
+    "category": "Feet",
+    "base": 1,
+    "sensitivity": 1
+  },
+  {
+    "name": "Doom Plow",
+    "slug": "doom-plow",
+    "icon": "https://cdn.growtopiawiki.com/sprites/5212.png",
+    "category": "Feet",
+    "base": 0.55,
+    "sensitivity": 1
+  },
+  {
+    "name": "Ice Skates of Winter",
+    "slug": "ice-skates-of-winter",
+    "icon": "https://cdn.growtopiawiki.com/sprites/5418.png",
+    "category": "Feet",
+    "base": 0.35,
+    "sensitivity": 1
+  },
+  {
+    "name": "Riding Phoenix",
+    "slug": "riding-phoenix",
+    "icon": "https://cdn.growtopiawiki.com/sprites/3696.png",
+    "category": "Feet",
+    "base": 2.5,
+    "sensitivity": 1
+  },
+  {
+    "name": "Cyber Punk Mask",
+    "slug": "cyber-punk-mask",
+    "icon": "https://cdn.growtopiawiki.com/sprites/10230.png",
+    "category": "Face",
+    "base": 0.8,
+    "sensitivity": 1
+  },
+  {
+    "name": "Mood Mask",
+    "slug": "mood-mask",
+    "icon": "https://cdn.growtopiawiki.com/sprites/11546.png",
+    "category": "Face",
+    "base": 0.3,
+    "sensitivity": 1
   }
 ]
