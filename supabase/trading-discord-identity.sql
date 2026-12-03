@@ -8,10 +8,10 @@ create or replace function public.sync_trading_discord_profile() returns void la
 declare u uuid:=auth.uid(); m jsonb; n text; h text; a text;
 begin
  if u is null then raise exception 'Sign in first'; end if;
- select raw_user_meta_data into m from auth.users where id=u;
- if not exists(select 1 from auth.identities where user_id=u and provider='discord') then raise exception 'Discord sign-in required'; end if;
- n:=left(coalesce(nullif(m#>>'{custom_claims,global_name}',''),nullif(m->>'full_name',''),nullif(m->>'name',''),'Discord player'),80);
- h:=left(coalesce(nullif(m->>'preferred_username',''),nullif(m->>'user_name',''),nullif(m->>'name',''),n),80);
+ select identity_data into m from auth.identities where user_id=u and provider='discord' limit 1;
+ if m is null then raise exception 'Discord sign-in required'; end if;
+ n:=left(coalesce(nullif(m->>'global_name',''),nullif(m#>>'{custom_claims,global_name}',''),nullif(m->>'full_name',''),nullif(m->>'name',''),'Discord player'),80);
+ h:=left(coalesce(nullif(m->>'preferred_username',''),nullif(m->>'username',''),nullif(m->>'user_name',''),nullif(m->>'name',''),n),80);
  a:=case when m->>'avatar_url' like 'https://cdn.discordapp.com/%' then m->>'avatar_url' else null end;
  insert into public.profiles(id,growid,discord_name,discord_username,discord_avatar)
  values(u,'D'||left(replace(u::text,'-',''),23),n,h,a)
