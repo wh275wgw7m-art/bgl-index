@@ -1,5 +1,7 @@
+import { mountNotifications, disconnectPush } from '/assets/notifications.js';
 import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 const db=createClient('https://vdwgozdsywisxewkbsgz.supabase.co','sb_publishable_KnYWXBsmhPyo7PtS_MMNnw_vhC_Zhiv');
+mountNotifications(db, document.querySelector('.bn-identity'));
 const $=id=>document.getElementById(id),format=n=>Number(n||0).toLocaleString('en-US',{maximumFractionDigits:2}),money=n=>format(n)+' BGL',num=v=>Number(v);
 let user=null,catalog=[],bySlug=new Map(),balances=null,holdings=[],goals=[],snapshots=[],bpi=6;
 const note=s=>$('notice').textContent=s||'',check=r=>{if(r.error)throw r.error;return r.data},safe=v=>Number.isFinite(v)&&v>=0&&v<=100000000;
@@ -13,7 +15,7 @@ function validate(values){if(!values.every(safe))throw Error('Enter valid nonneg
 function showUser(){const logged=!!user;$('gate').hidden=logged;$('vault').hidden=!logged;$('login').hidden=logged;$('logout').hidden=!logged;$('username').hidden=!logged;$('username').textContent=user?(user.user_metadata?.custom_claims?.global_name||user.user_metadata?.full_name||user.user_metadata?.name||'My Portfolio'):'My Portfolio';}
 async function signIn(){check(await db.auth.signInWithOAuth({provider:'discord',options:{redirectTo:location.origin+'/vault/'}}))}
 $('login').onclick=$('gate-login').onclick=()=>signIn().catch(err);
-$('logout').onclick=async()=>{try{check(await db.auth.signOut());user=null;holdings=[];goals=[];balances=null;snapshots=[];showUser();note('Signed out. Your saved portfolio remains private in your account.')}catch(e){err(e)}};
+$('logout').onclick=async()=>{try{await disconnectPush(db);check(await db.auth.signOut());user=null;holdings=[];goals=[];balances=null;snapshots=[];showUser();note('Signed out. Your saved portfolio remains private in your account.')}catch(e){err(e)}};
 async function loadMarket(){try{const r=await fetch('https://raw.githubusercontent.com/wh275wgw7m-art/bgl-index/main/data.json?t='+Date.now());if(r.ok){const d=await r.json();const p=(d.observations||[]).filter(x=>x.kind==='bpi'&&Number(x.price)>0).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date)).at(-1);if(p)bpi=num(p.price)}}catch{}}
 let highlightedIndex=-1;
 function chooseItem(i){$('item').value=i.slug;$('item-search').value=i.name;closeItemOptions();}

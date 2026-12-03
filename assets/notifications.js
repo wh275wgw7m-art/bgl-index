@@ -1,0 +1,178 @@
+export const dbUrl = 'https://vdwgozdsywisxewkbsgz.supabase.co';
+export const dbPublicKey = 'sb_publishable_KnYWXBsmhPyo7PtS_MMNnw_vhC_Zhiv';
+
+export function element(tag, value, className) {
+  const node = document.createElement(tag);
+  if (value) node.textContent = value;
+  if (className) node.className = className;
+  return node;
+}
+
+export function dataOrThrow(result) {
+  if (result.error) throw result.error;
+  return result.data;
+}
+
+export function notifyChanged() {
+  window.dispatchEvent(new Event('bn-notifications-changed'));
+}
+
+export function installPwa() {
+  if (!document.querySelector('link[rel="manifest"]')) {
+    for (const [rel, href] of [
+      ['manifest', '/manifest.webmanifest'],
+      ['apple-touch-icon', '/assets/neptune-app-180.png']
+    ]) {
+      const link = element('link');
+      link.rel = rel;
+      link.href = href;
+      document.head.append(link);
+    }
+  }
+  if ('serviceWorker' in navigator) {
+    return navigator.serviceWorker.register('/sw.js').catch(() => null);
+  }
+  return Promise.resolve(null);
+}
+
+export async function disconnectPush(db) {
+  if (!('serviceWorker' in navigator)) return;
+  const registration = await navigator.serviceWorker.getRegistration('/');
+  const subscription = await registration?.pushManager?.getSubscription();
+  if (!subscription) return;
+  // Unsubscribing also invalidates this endpoint when the network is unavailable.
+  await subscription.unsubscribe();
+  await db.rpc('remove_notification_device', { p_endpoint: subscription.endpoint });
+}
+
+function notificationLink(row) {
+  const targets = new Set(['/alerts/', '/trading/', '/notifications/']);
+  const target = new URL(row.path, location.origin);
+  if (target.origin !== location.origin || !targets.has(target.pathname)) return '/notifications/';
+  target.searchParams.set('notification', row.id);
+  return target.pathname + target.search;
+}
+
+export function notificationRow(row) {
+  const wrapper = element('div', '', 'bn-notification-row');
+  wrapper.dataset.unread = String(!row.read_at);
+  const link = element('a');
+  link.href = notificationLink(row);
+  link.append(element('strong', row.title), element('div', row.body));
+  const time = element('time', new Date(row.created_at).toLocaleString());
+  time.dateTime = row.created_at;
+  wrapper.append(link, time);
+  return wrapper;
+}
+
+export function notificationsQuery(db) {
+  return db.from('notifications').select('id,title,body,path,created_at,read_at,kind')
+    .order('created_at', { ascending: false }).order('id', { ascending: false });
+}
+
+export async function markDeepLinkRead(db) {
+  const url = new URL(location.href);
+  const id = url.searchParams.get('notification');
+  if (!id || !/^[0-9a-f-]{36}$/i.test(id)) return;
+  const { data, error } = await db.from('notifications').select('created_at').eq('id', id).maybeSingle();
+  if (error || !data) return;
+  const result = await db.rpc('read_notifications', { p_through: data.created_at, p_id: id });
+  if (!result.error) {
+    url.searchParams.delete('notification');
+    history.replaceState(history.state, '', url);
+    notifyChanged();
+  }
+}
+
+export function mountNotifications(db, container) {
+  const registration = installPwa();
+  if (!container || document.querySelector('.bn-notifications')) return registration;
+  if (!document.querySelector('link[href="/assets/notifications.css"]')) {
+    const css = element('link');
+    css.rel = 'stylesheet';
+    css.href = '/assets/notifications.css';
+    document.head.append(css);
+  }
+
+  const root = element('div', '', 'bn-notifications');
+  const bell = element('button', '', 'bn-bell');
+  bell.type = 'button';
+  bell.setAttribute('aria-label', 'Notifications');
+  bell.setAttribute('aria-expanded', 'false');
+  bell.setAttribute('aria-controls', 'bn-notification-popover');
+  bell.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12a2 2 0 0 0 4 0"/></svg>';
+  const count = element('span', '', 'bn-bell-count');
+  count.hidden = true;
+  count.setAttribute('aria-hidden', 'true');
+  bell.append(count);
+  const panel = element('div', '', 'bn-notification-popover');
+  panel.id = 'bn-notification-popover';
+  panel.hidden = true;
+  const title = element('strong', 'Notifications');
+  const items = element('div');
+  const historyLink = element('a', 'Open notification center');
+  historyLink.href = '/notifications/';
+  panel.append(title, items, historyLink);
+  root.append(bell, panel);
+  container.append(root);
+
+  let userId;
+  let epoch = 0;
+
+  async function refresh() {
+    const current = ++epoch;
+    if (!userId) {
+      count.hidden = true;
+      bell.setAttribute('aria-label', 'Notifications');
+      items.replaceChildren(element('p', 'Sign in to view your notifications.'));
+      return;
+    }
+    const unread = db.from('notifications').select('id', { count: 'exact', head: true }).is('read_at', null);
+    const [badge, recent] = await Promise.all([unread, panel.hidden ? null : notificationsQuery(db).limit(5)]);
+    if (current !== epoch) return;
+    const total = badge.count || 0;
+    count.hidden = !total;
+    count.textContent = total > 99 ? '99+' : String(total);
+    bell.setAttribute('aria-label', total ? `Notifications, ${total} unread` : 'Notifications');
+    if (recent) {
+      items.replaceChildren(...(recent.data?.length ? recent.data.map(notificationRow) :
+        [element('p', recent.error ? 'Notification history is unavailable.' : 'You have no notifications yet.')]));
+    }
+  }
+
+  function setOpen(open) {
+    panel.hidden = !open;
+    bell.setAttribute('aria-expanded', String(open));
+    if (open) refresh().catch(() => {});
+  }
+
+  bell.addEventListener('click', () => setOpen(panel.hidden));
+  document.addEventListener('click', event => {
+    if (!root.contains(event.target)) setOpen(false);
+  });
+  root.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !panel.hidden) {
+      setOpen(false);
+      bell.focus();
+    }
+  });
+  const update = () => refresh().catch(() => {});
+  window.addEventListener('bn-notifications-changed', update);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) update(); });
+  setInterval(() => { if (!document.hidden) update(); }, 30000);
+  db.auth.onAuthStateChange((_event, session) => {
+    const next = session?.user.id;
+    const changed = next !== userId;
+    if (changed) {
+      items.replaceChildren();
+      count.hidden = true;
+      epoch++;
+    }
+    userId = next;
+    setTimeout(() => {
+      if (changed && next) markDeepLinkRead(db).catch(() => {});
+      update();
+    }, 0);
+  });
+  return registration;
+}

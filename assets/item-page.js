@@ -3,3 +3,13 @@ const alertLink=document.createElement('a');alertLink.href='/alerts/?item='+enco
 
 // Load the reusable website guide on every generated item page.
 if(!document.querySelector('script[src^="/assets/site-guide.js"]')){const guide=document.createElement('script');guide.src='/assets/site-guide.js?v=2';guide.defer=true;document.body.append(guide)}
+
+Promise.all([
+  import('/assets/notifications.js'),
+  import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm')
+]).then(([notifications, { createClient }]) => {
+  notifications.mountNotifications(
+    createClient(notifications.dbUrl, notifications.dbPublicKey),
+    document.querySelector('main nav')
+  );
+}).catch(() => {});

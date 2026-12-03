@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#041b2a">
+  <title>Notifications | BUYNEPTUNE</title>
+  <link rel="icon" href="/assets/neptune-emblem.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/assets/neptune-app-180.png">
+  <link rel="stylesheet" href="/assets/shared-header.css?v=1">
+  <link rel="stylesheet" href="/assets/notifications.css">
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:linear-gradient(#041b2a88,#041b2ae8),url('/assets/alerts-temple.webp') center/cover fixed;color:#e5f2f6;font:16px/1.5 system-ui}
+    main{max-width:920px;margin:auto;padding:18px}
+    main section{margin:14px 0;padding:16px;background:#072536f5;border:1px solid #688592;border-radius:14px}
+    h1,h2,h3{color:#ffda83;margin:0 0 8px}
+    a{color:#96eeef}
+    p{margin:6px 0 12px}
+    button,select{font:inherit;background:#103547;color:#e5f2f6;border:1px solid #698894;border-radius:8px;padding:8px 12px}
+    button{cursor:pointer}
+    button:disabled{opacity:.55;cursor:default}
+    [hidden]{display:none!important}
+    .actions,.section-title{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+    .section-title h2{margin-right:auto}
+    .channel{border-top:1px solid #315365;padding:12px 0}
+    .channel p,#notice{color:#b5ceda}
+    #more{margin-top:12px}
+  </style>
+</head>
+<body>
+  <main>
+    <header class="bn-header">
+      <a class="bn-back" href="/">‹ Main Site</a>
+      <div class="bn-brand"><img src="/assets/neptune-emblem.svg" alt=""><span class="bn-brand-name">BUY<b>NEPTUNE</b></span></div>
+      <div class="bn-identity">
+        <button class="bn-auth-btn" id="login" type="button">Continue with Discord</button>
+        <button class="bn-auth-btn" id="logout" type="button" hidden>Sign out</button>
+      </div>
+    </header>
+    <h1>Notifications</h1>
+    <p id="notice" role="status"></p>
+    <section id="history" hidden>
+      <div class="section-title">
+        <h2>History</h2>
+        <select id="filter" aria-label="Filter notifications">
+          <option value="">All notifications</option><option value="unread">Unread</option>
+          <option value="price">Price alerts</option><option value="offer">Trading offers</option><option value="request">Trade requests</option>
+        </select>
+        <button id="read-all" type="button">Mark all read</button>
+      </div>
+      <div id="notification-list"></div>
+      <button id="more" type="button" hidden>Load older notifications</button>
+    </section>
+    <section id="delivery" hidden>
+      <h2>Delivery settings</h2>
+      <div class="channel">
+        <h3>Browser push</h3><p id="push-state"></p>
+        <div class="actions"><button id="push-toggle" type="button" hidden></button><button id="push-test" type="button" hidden>Send a push test</button></div>
+      </div>
+      <div class="channel">
+        <h3>Neptune Discord bot</h3><p id="discord-state"></p>
+        <div class="actions"><button id="discord-toggle" type="button" hidden></button><button id="discord-test" type="button" hidden>Send a Discord test</button></div>
+      </div>
+      <a href="/trading/#watch-offers">Manage trading offer watches</a>
+    </section>
+    <section>
+      <h2>Install BUYNEPTUNE</h2>
+      <p id="install-help">Use your browser’s install menu. On iPhone or iPad, open BUYNEPTUNE in Safari, tap Share, then Add to Home Screen.</p>
+      <button id="install" type="button" hidden>Install app</button>
+    </section>
+  </main>
+  <script type="module" src="/assets/notification-center.js"></script>
+</body>
+</html>
