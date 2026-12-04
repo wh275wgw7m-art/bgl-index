@@ -44,8 +44,20 @@ export function addTradingNotifications(db, { anchor, catalog, offerCard, loadOf
   form.append(itemLabel, typeLabel, submit);
   watch.append(element('summary', 'Watch offers'), form, watches);
   requests.append(requestSummary, element('p', 'Private conversations about in-game trades.'), requestList);
-  tools.append(watch, requests, status, linkedOffer);
+  tools.append(status, linkedOffer);
   anchor.before(tools);
+  // Keep watch settings and the private-message launcher inside the Channels sidebar.
+  const sidebar = document.getElementById('chat-side');
+  const channels = document.getElementById('chat-channels');
+  if (sidebar && channels) {
+    channels.insertAdjacentElement('afterend', watch);
+    watch.insertAdjacentElement('afterend', requests);
+  } else tools.prepend(watch, requests);
+  // A floating conversation window never changes the trading columns' dimensions.
+  requests.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && requests.open) { requests.open = false; requestSummary.focus(); }
+  });
+
 
   let user;
   let activeThread = params.has('request') ? params.get('request') : null;
