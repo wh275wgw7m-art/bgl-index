@@ -96,3 +96,21 @@
   border-top: 1px solid #315365;
 }
 .bn-trade-highlighted { background: #103547; }
+
+/* Ring only while there are unread notifications. Long rest between gentle double-rings. */
+@keyframes bn-unread-bell-ring{
+  0%,3%,10%,16%,100%{transform:rotate(0)}
+  5%{transform:rotate(13deg)}
+  7%{transform:rotate(-11deg)}
+  12%{transform:rotate(8deg)}
+  14%{transform:rotate(-5deg)}
+}
+@media(prefers-reduced-motion:no-preference){
+  .bn-notifications .bn-bell:has(.bn-bell-count:not([hidden])) svg{
+    transform-origin:50% 15%;
+    animation:bn-unread-bell-ring 7s ease-in-out infinite;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .bn-notifications .bn-bell svg{animation:none!important}
+}
