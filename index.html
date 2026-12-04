@@ -122,6 +122,24 @@ html,body{max-width:100%;overflow-x:hidden}main#home{margin:0;padding:8px 10px 2
 .bn-home-chat-messages{flex:1 1 auto!important;min-height:0!important;overflow:auto!important}
 .bn-home-chat-footer{flex:0 0 auto!important}
 @media(max-width:1050px){.bn-community-row{grid-template-columns:1fr!important}.bn-community-row>.feed-panel,.bn-community-row>.bn-home-chat{height:auto!important;min-height:220px!important;max-height:330px!important}}
+</style><style id="bn-community-typography-unified">
+/* Match the homepage's clean interface typography across both community panels. */
+#home .bn-community-row .feed-head h2,
+#home .bn-community-row .bn-home-chat-head h2{
+  font-family:inherit!important;font-size:19px!important;font-weight:750!important;
+  letter-spacing:-.35px!important;line-height:1.25!important;
+}
+#home .bn-community-row .bn-home-chat-head h2::first-letter{font-size:inherit!important}
+#home .bn-community-row .bn-home-chat,
+#home .bn-community-row .bn-home-chat *:not(.bn-live-dot),
+#home .bn-community-row .feed-panel{font-family:inherit}
+#home .bn-community-row .bn-home-chat-name{font-size:13px;font-weight:700;letter-spacing:0}
+#home .bn-community-row .bn-home-chat-body{font-size:13px;line-height:1.55}
+#home .bn-community-row .bn-home-chat-time{font-size:11px;font-weight:400}
+#home .bn-community-row .bn-home-chat-head small,
+#home .bn-community-row .bn-home-chat-footer span{font-size:12px}
+#home .bn-community-row .bn-home-chat-head>a,
+#home .bn-community-row .bn-home-chat-footer>a{font-size:12px;font-weight:650}
 </style><script id="bn-home-chat-preview">
 (()=>{const box=document.getElementById('bn-home-chat-messages');if(!box)return;
 const api='https://vdwgozdsywisxewkbsgz.supabase.co/rest/v1/chat_messages',key='sb_publishable_KnYWXBsmhPyo7PtS_MMNnw_vhC_Zhiv';
