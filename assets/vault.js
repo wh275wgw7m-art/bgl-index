@@ -16,7 +16,13 @@ function validate(values){if(!values.every(safe))throw Error('Enter valid nonneg
 const accountHeader=mountAccountHeader(db,()=>user);
 function showUser(){accountHeader.refresh();const logged=!!user;$('gate').hidden=logged;$('vault').hidden=!logged;$('login').hidden=logged;$('logout').hidden=!logged;$('username').hidden=!logged;if(!logged)$('username').textContent='My Portfolio';}
 async function signIn(provider){check(await db.auth.signInWithOAuth({provider,options:{redirectTo:location.origin+'/vault/'}}))}
-function chooseSignIn(){let box=document.getElementById('bn-vault-auth-choices');if(!box){box=document.createElement('div');box.id='bn-vault-auth-choices';box.className='bn-vault-auth-options';box.setAttribute('role','group');box.setAttribute('aria-label','Choose sign-in provider');const google=document.createElement('button');google.type='button';google.textContent='Continue with Google';google.onclick=()=>signIn('google').catch(err);const discord=document.createElement('button');discord.type='button';discord.textContent='Continue with Discord';discord.onclick=()=>signIn('discord').catch(err);box.append(google,discord);$('gate-login').insertAdjacentElement('afterend',box)}box.hidden=false;box.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}
+function chooseSignIn(){
+  if(typeof window.bnOpenSignIn==='function'){window.bnOpenSignIn(db,location.href);return}
+  // The shared modal script is deferred; load it before opening rather than creating a second UI.
+  const existing=document.querySelector('script[src*="site-guide.js"]');
+  if(existing){existing.addEventListener('load',()=>window.bnOpenSignIn?.(db,location.href),{once:true});return}
+  note('Sign-in is loading. Please try again in a moment.');
+}
 $('login').onclick=$('gate-login').onclick=chooseSignIn;
 $('logout').onclick=async()=>{try{try{await disconnectPush(db)}catch(pushError){console.warn('Push cleanup failed during sign out:',pushError)}check(await db.auth.signOut());user=null;holdings=[];goals=[];balances=null;snapshots=[];showUser();note('Signed out. Your saved portfolio remains private in your account.')}catch(e){err(e)}};
 async function loadMarket(){try{const r=await fetch('https://raw.githubusercontent.com/wh275wgw7m-art/bgl-index/main/data.json?t='+Date.now());if(r.ok){const d=await r.json();const p=(d.observations||[]).filter(x=>x.kind==='bpi'&&Number(x.price)>0).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date)).at(-1);if(p)bpi=num(p.price)}}catch{}}
