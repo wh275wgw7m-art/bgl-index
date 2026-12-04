@@ -8,7 +8,7 @@ function installFooter(){
   if(!document.getElementById('bn-unified-footer-style')){
     const style=document.createElement('style');style.id='bn-unified-footer-style';
     style.textContent=`
-      footer.bn-unified-footer{box-sizing:border-box!important;margin:18px 0 12px!important;padding:16px 18px!important;border:1px solid #36596b!important;border-top:2px solid #b9964d!important;border-radius:14px!important;background:linear-gradient(125deg,rgba(5,25,39,.96),rgba(8,35,51,.94))!important;color:#d7e5ee!important;box-shadow:0 8px 22px #00152255!important;text-align:left!important;max-width:100%!important}
+      footer.bn-unified-footer{box-sizing:border-box!important;margin:18px 0 12px!important;padding:16px 2px!important;border:0!important;border-top:1px solid #36596b!important;border-radius:0!important;background:transparent!important;color:#d7e5ee!important;box-shadow:none!important;text-align:left!important;max-width:100%!important}
       .bn-unified-footer .bn-footer-head,.bn-unified-footer .bn-footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
       .bn-unified-footer .bn-footer-brand{display:flex;align-items:center;gap:10px}
       .bn-unified-footer .bn-footer-mark{width:38px;height:38px;border:1px solid #b9964d;border-radius:10px;display:grid;place-items:center;color:#f1c976;background:#12394a;font-size:23px}
@@ -20,7 +20,7 @@ function installFooter(){
       .bn-unified-footer .legal-links a:hover,.bn-unified-footer .legal-links a:focus-visible{color:#ffda83!important;text-decoration:underline!important}
       .bn-unified-footer .bn-footer-link-icon{color:#e9c374;font-size:15px}
       .bn-unified-footer .bn-footer-bottom{line-height:1.5}
-      @media(max-width:600px){footer.bn-unified-footer{padding:13px 12px!important;margin:12px 0 84px!important}.bn-unified-footer .bn-footer-tag{display:none}.bn-unified-footer .legal-links{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 9px}.bn-unified-footer .legal-links a{white-space:normal;font-size:11px}.bn-unified-footer .bn-footer-bottom{font-size:10px;gap:5px}}
+      @media(max-width:600px){footer.bn-unified-footer{padding:13px 2px!important;margin:12px 0 84px!important}.bn-unified-footer .bn-footer-tag{display:none}.bn-unified-footer .legal-links{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 9px}.bn-unified-footer .legal-links a{white-space:normal;font-size:11px}.bn-unified-footer .bn-footer-bottom{font-size:10px;gap:5px}}
     `;
     document.head.append(style);
   }
