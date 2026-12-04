@@ -18,7 +18,7 @@ export function addTradingNotifications(db, { anchor, catalog, offerCard, loadOf
   watch.id = 'watch-offers';
   const requests = element('details');
   requests.id = 'trade-requests';
-  const requestSummary = element('summary', 'Trade requests');
+  const requestSummary = element('summary', 'Messages');
   const status = element('p');
   status.setAttribute('role', 'status');
   const linkedOffer = element('div', '', 'bn-linked-offer');
@@ -43,7 +43,7 @@ export function addTradingNotifications(db, { anchor, catalog, offerCard, loadOf
   const submit = element('button', 'Watch offers');
   form.append(itemLabel, typeLabel, submit);
   watch.append(element('summary', 'Watch offers'), form, watches);
-  requests.append(requestSummary, element('p', 'Send a request from an offer. Agree on the trade with the other player.'), requestList);
+  requests.append(requestSummary, element('p', 'Private conversations about in-game trades.'), requestList);
   tools.append(watch, requests, status, linkedOffer);
   anchor.before(tools);
 
@@ -82,7 +82,7 @@ export function addTradingNotifications(db, { anchor, catalog, offerCard, loadOf
     ]);
     if (run !== epoch || current !== user?.id) return;
     const rows = dataOrThrow(result);
-    requestSummary.textContent = 'Trade requests' + (rows.some(row => row.state === 'pending' && row.owner_id === current)
+    requestSummary.textContent = 'Messages' + (rows.some(row => row.state === 'pending' && row.owner_id === current)
       ? ' · ' + rows.filter(row => row.state === 'pending' && row.owner_id === current).length + ' incoming' : '');
     if (!requests.open) return;
     if (direct.data && !rows.some(row => row.id === direct.data.id)) rows.unshift(direct.data);
@@ -90,24 +90,36 @@ export function addTradingNotifications(db, { anchor, catalog, offerCard, loadOf
       ? await db.rpc('trade_request_contacts', { p_ids: rows.map(row => row.id) }) : { data: [] };
     if (run !== epoch || current !== user?.id) return;
     const contacts = new Map((contactResult.data || []).map(entry => [entry.user_id, entry.contact]));
-    requestList.replaceChildren(...rows.map(row => {
-      const entry = element('div', '', 'bn-trade-notification-row');
+    const shell = element('div', '', 'bn-messages-shell');
+    const inbox = element('div', '', 'bn-messages-inbox');
+    const conversation = element('div', '', 'bn-messages-conversation');
+    shell.append(inbox, conversation);
+    const entries = rows.map(row => {
+      const entry = element('div', '', 'bn-message-entry');
       const incoming = row.owner_id === current;
       const contact = contacts.get(incoming ? row.requester_id : row.owner_id);
-      const info = element('div');
+      const info = element('div', '', 'bn-message-preview');
       entry.id = 'request-' + row.id;
+      if (activeThread === row.id) entry.classList.add('selected');
       if (row.id === highlighted) entry.classList.add('bn-trade-highlighted');
       const offer = element('a', row.item_name);
       offer.href = '/trading/?offer=' + encodeURIComponent(row.listing_id);
-      info.append(offer, element('div', (incoming ? 'Incoming' : 'Sent') + ' · ' + row.state + (contact ? ' · ' + contact : '')));
+      info.append(element('strong', contact || (incoming ? 'Interested player' : 'Offer owner')), offer, element('small', (incoming ? 'Incoming' : 'Sent') + ' · ' + row.state));
       if (row.asking_price != null) info.append(element('div', row.asking_price + ' BGL each at time of request'));
       entry.append(info);
-      entry.append(button(activeThread === row.id ? 'Hide conversation' : 'Open conversation', async () => {
+      entry.append(button(activeThread === row.id ? 'Close' : 'Open', async () => {
         activeThread = activeThread === row.id ? null : row.id;
         await loadRequests();
       }));
       if (activeThread === row.id) {
-        const thread = element('div', '', 'bn-trade-thread');
+        const thread = element('div', '', 'bn-trade-thread bn-message-active');
+        const heading = element('div', '', 'bn-thread-header');
+        const headInfo = element('div');
+        headInfo.append(element('strong', contact || (incoming ? 'Interested player' : 'Offer owner')), element('small', row.item_name + ' · ' + (row.asking_price == null ? 'Price unspecified' : row.asking_price + ' BGL') + ' · ' + row.state));
+        heading.append(headInfo);
+        const actionsMenu = element('details', '', 'bn-thread-actions');
+        actionsMenu.append(element('summary', 'Actions'));
+        thread.append(heading);
         const history = element('div', 'Loading messages…', 'bn-trade-thread-log');
         thread.append(history);
         loadThread(row, history, current).catch(error => {
@@ -124,6 +136,9 @@ export function addTradingNotifications(db, { anchor, catalog, offerCard, loadOf
           input.value = drafts.get(row.id) || '';
           input.oninput = () => drafts.set(row.id, input.value);
           const send = element('button', 'Send message');
+          reply.className = 'bn-thread-composer';
+          send.textContent = 'Send ➤';
+          input.addEventListener('keydown', event => { if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); reply.requestSubmit(); } });
           reply.append(input, send);
           reply.onsubmit = async event => {
             event.preventDefault();
@@ -140,7 +155,7 @@ export function addTradingNotifications(db, { anchor, catalog, offerCard, loadOf
           };
           thread.append(reply);
         }
-        entry.append(thread);
+        conversation.append(thread);
       }
       if (row.state === 'pending') {
         const actions = element('div', '', 'bn-trade-actions');
@@ -151,11 +166,15 @@ export function addTradingNotifications(db, { anchor, catalog, offerCard, loadOf
             await loadRequests();
           }));
         }
-        entry.append(actions);
+        actionsMenu.append(actions);
+        if (activeThread === row.id) heading.append(actionsMenu);
       }
       return entry;
-    }));
-    if (!rows.length) requestList.append(element('p', 'No trade requests yet.'));
+    });
+    inbox.replaceChildren(...entries);
+    if (!rows.length) inbox.append(element('p', 'No conversations yet.'));
+    if (!activeThread || !rows.some(row => row.id === activeThread)) conversation.append(element('p', 'Choose a conversation to read and reply.'));
+    requestList.replaceChildren(shell);
   }
 
   function unavailable(error) {
@@ -168,7 +187,7 @@ export function addTradingNotifications(db, { anchor, catalog, offerCard, loadOf
     if (current !== user?.id) return;
     const messages = dataOrThrow(result).reverse();
     history.replaceChildren(...messages.map(message => {
-      const line = element('p');
+      const line = element('div', '', message.sender_id === current ? 'bn-message-bubble self' : 'bn-message-bubble');
       line.append(element('strong', message.sender_id === current ? 'You' : 'Other player'),
         element('small', ' · ' + new Date(message.created_at).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})),
         element('div', message.body));
@@ -263,7 +282,7 @@ export function addTradingNotifications(db, { anchor, catalog, offerCard, loadOf
       watches.replaceChildren();
       status.textContent = '';
       if (!user) {
-        requestSummary.textContent = 'Trade requests';
+        requestSummary.textContent = 'Messages';
         requestList.append(element('p', 'Sign in to view your trade requests.'));
         watches.append(element('p', 'Sign in to watch trading offers.'));
       }
