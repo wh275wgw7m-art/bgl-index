@@ -20,25 +20,30 @@ const commands = [
   { name: 'help', description: 'Explore BUYNEPTUNE bot commands' },
 ];
 const endpoint = 'https://discord.com/api/v10/applications/' + appId + (guild ? '/guilds/' + guild : '') + '/commands';
-for (const command of commands) {
-  const response = await fetch(endpoint, {
-    method: 'POST',
-    headers: { Authorization: 'Bot ' + token, 'Content-Type': 'application/json' },
-    body: JSON.stringify(guild ? command : { ...command, integration_types: [0], contexts: [0] }),
-    signal: AbortSignal.timeout(10000),
-  });
-  if (!response.ok) throw new Error('Discord could not register /' + command.name + ' (HTTP ' + response.status + ')');
-  const registered = await response.json();
-  if (command.options && !registered.options?.some(option => option.autocomplete)) {
-    throw new Error('Discord did not enable autocomplete for /' + command.name);
-  }
-  console.log('Registered /' + command.name + (guild ? ' in the test server' : ' for server installs') +
-    (command.options ? ' with item autocomplete' : ''));
+const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+async function discordRequest(url,method,body){
+ for(let attempt=0;attempt<8;attempt++){
+  const response=await fetch(url,{method,headers:{Authorization:'Bot '+token,'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(15000)});
+  if(response.status!==429)return response;
+  const details=await response.json().catch(()=>({}));
+  const seconds=Number(details.retry_after??response.headers.get('Retry-After')??2);
+  const wait=Math.max(1500,Math.min(60000,(Number.isFinite(seconds)?seconds:2)*1000+500));
+  console.log('Discord rate limited; waiting '+Math.round(wait/1000)+' seconds (attempt '+(attempt+1)+')');
+  await sleep(wait);
+ }
+ throw new Error('Discord rate limit persisted after retries');
 }
-
-if (clearGuild) {
+for(const command of commands){
+ const response=await discordRequest(endpoint,'POST',guild?command:{...command,integration_types:[0],contexts:[0]});
+ if(!response.ok)throw new Error('Discord could not register /'+command.name+' (HTTP '+response.status+')');
+ const registered=await response.json();
+ if(command.options&&!registered.options?.some(option=>option.autocomplete))throw new Error('Discord did not enable autocomplete for /'+command.name);
+ console.log('Registered /'+command.name+(guild?' in test server':' globally'));
+ await sleep(400);
+}
+if(clearGuild){
  const url='https://discord.com/api/v10/applications/'+appId+'/guilds/'+clearGuild+'/commands';
- const response=await fetch(url,{method:'PUT',headers:{Authorization:'Bot '+token,'Content-Type':'application/json'},body:'[]',signal:AbortSignal.timeout(10000)});
- if(!response.ok)throw new Error('Could not remove duplicated test-server commands (HTTP '+response.status+')');
- console.log('Cleared test-server command overrides for '+clearGuild+'; global commands remain available.');
+ const response=await discordRequest(url,'PUT',[]);
+ if(!response.ok)throw new Error('Could not remove duplicate server commands (HTTP '+response.status+')');
+ console.log('Cleared test-server overrides; global commands remain.');
 }
