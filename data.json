@@ -1,5 +1,5 @@
 {
-  "status": "Last collector check failed — 2026-12-04T17:32:13.502Z; Error: Ambiguous next page 3",
+  "status": "Last collector check failed — 2026-12-04T18:02:15.804Z; Error: Ambiguous next page 3",
   "observations": [
     {
       "date": "2026-02-01",
@@ -4287,7 +4287,7 @@
     }
   ],
   "lastAttempt": {
-    "date": "2026-12-04T17:32:13.502Z",
+    "date": "2026-12-04T18:02:15.804Z",
     "success": false,
     "error": "Error: Ambiguous next page 3"
   }
