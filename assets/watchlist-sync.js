@@ -22,6 +22,7 @@ export function mountWatchlistSync(db){
     const {data:{user},error}=await db.auth.getUser();
     if(token!==revision)return;
     userId=error?null:user?.id||null;
+    window.bnWatchlistAccountActive=Boolean(userId);
     if(!userId){button.hidden=true;status.textContent='';emit(browserItems());return}
     button.hidden=false;
     const {data,error:readError}=await db.from('item_watchlist').select('item_name').eq('user_id',userId);
