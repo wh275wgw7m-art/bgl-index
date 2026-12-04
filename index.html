@@ -109,6 +109,11 @@ html,body{max-width:100%;overflow-x:hidden}main#home{margin:0;padding:8px 10px 2
 .bn-community-row .feed-list{max-height:230px;overflow:auto}
 .bn-community-row .feed-offer{padding:9px 11px}
 @media(max-width:1050px){.bn-community-row{grid-template-columns:1fr!important}.bn-community-row>.feed-panel,.bn-community-row>.bn-home-chat{min-height:0!important;max-height:none}.bn-home-chat-messages{min-height:115px!important;max-height:205px!important}.bn-community-row .feed-list{max-height:none}}
+</style><style id="bn-community-specificity-fix">
+/* Override the homepage's older #home .feed-panel margin-top rule. */
+#home .bn-community-row>.feed-panel,#home .bn-community-row>.bn-home-chat{margin:0!important;align-self:stretch!important}
+#home .bn-community-row{align-items:stretch!important}
+#home .bn-community-row>.feed-panel,#home .bn-community-row>.bn-home-chat{padding:15px 17px!important}
 </style><style id="bn-community-final-alignment">
 .bn-community-row{align-items:stretch!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
 .bn-community-row>.feed-panel,.bn-community-row>.bn-home-chat{height:300px!important;min-height:300px!important;max-height:300px!important;box-sizing:border-box!important;margin:0!important;display:flex!important;flex-direction:column!important}
