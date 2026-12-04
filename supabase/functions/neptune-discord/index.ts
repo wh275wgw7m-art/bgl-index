@@ -6,7 +6,7 @@ const db = 'https://vdwgozdsywisxewkbsgz.supabase.co';
 const publicDbKey = 'sb_publishable_KnYWXBsmhPyo7PtS_MMNnw_vhC_Zhiv';
 const encoder = new TextEncoder();
 const number = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 });
-const compactPrice=(value:number)=>!Number.isFinite(value)?'—':new Intl.NumberFormat('en-US',{minimumFractionDigits:0,maximumFractionDigits:value<100?2:value<1000?1:0}).format(value);
+const compactPrice=(value:number)=>!Number.isFinite(value)?'—':new Intl.NumberFormat('en-US',{maximumFractionDigits:value<100?2:value<1000?1:0}).format(value);
 const allowedMentions = { parse: [] };
 const commandNames = new Set(['price','index','market','offers','compare','trending','watchlist','alert','help']);
 
@@ -206,7 +206,7 @@ async function enhanced(command:string,term:string,second:string):Promise<Reply>
   const top=items.map(x=>{const now=priceOf(x,latest.price),before=priceOf(x,previous.price);return {x,now,change:before>0?(now/before-1)*100:0}})
    .filter(x=>Number.isFinite(x.change)).sort((a,b)=>Math.abs(b.change)-Math.abs(a.change)).slice(0,8);
   return embed('📈 Modeled movers','These are BPI-modeled changes, not actual item trades. Updated '+stamp(latest.date),
-   top.map(x=>({name:plain(x.x.name),value:compactPrice(x.now)+' BGL · '+(x.change>0?'🟢 ':x.change<0?'🔴 ':'⚪ ')+percent(x.change),inline:true})),
+   top.map(x=>({name:plain(x.x.name),value:compactPrice(x.now)+' BGL · '+percent(x.change),inline:true})),
    [{label:'Browse items',url:site+'/items/'}]);
  }
  const first=find(term);
@@ -214,7 +214,7 @@ async function enhanced(command:string,term:string,second:string):Promise<Reply>
  if(command==='compare'){
   const other=find(second);if(!other)return message('Second item not found.');
   const a=priceOf(first,latest.price),b=priceOf(other,latest.price);
-  return embed('⚖️ Item comparison','Estimated difference: **'+number.format(Math.abs(a-b))+' BGL**',[
+  return embed('⚖️ Item comparison','Estimated difference: **'+compactPrice(Math.abs(a-b))+' BGL**',[
    {name:plain(first.name),value:compactPrice(a)+' BGL',inline:true},
    {name:plain(other.name),value:compactPrice(b)+' BGL',inline:true},
    {name:'Observation',value:stamp(latest.date)}
@@ -224,77 +224,7 @@ async function enhanced(command:string,term:string,second:string):Promise<Reply>
  const movement=before&&before>0?(now/before-1)*100:null;
  return embed('⚓ '+plain(first.name),'**CURRENT ESTIMATED VALUE**\n## '+compactPrice(now)+' BGL\n'+trend(movement)+
   (/legendary/i.test(first.category||'')?'\n⚠️ Untradable legendary · Recipe value':''),
-  [...(first.category&&first.category.trim()&&first.category!=='—'?[{name:'Category',value:plain(first.category),inline:true}]:[]),{name:'BPI reference',value:',
-  [{label:'View item & history',url:itemLink(first)},{label:'Set alert',url:site+'/alerts/?item='+encodeURIComponent(first.name)}],first.icon);
-}
-
-const sleep = (ms: number) => new Promise<void>(resolve => setTimeout(resolve, ms));
-
-async function finishReply(token: string, pending: Promise<Reply>) {
-  const url = 'https://discord.com/api/v10/webhooks/' + appId + '/' + token + '/messages/@original';
-  const body = JSON.stringify(await pending);
-  for (const pause of [400, 900, 2000, 3500]) {
-    await sleep(pause);
-    try {
-      const response = await fetch(url, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body,
-        signal: AbortSignal.timeout(5000),
-      });
-      if (response.ok) return;
-      const detail = await response.json().catch(() => null);
-      const code = typeof detail?.code === 'number' ? detail.code : null;
-      console.warn('Discord reply rejected', { status: response.status, code });
-      if (![404, 429].includes(response.status) && response.status < 500) return;
-      if (response.status === 429) {
-        const retryAfter = Number(detail?.retry_after ?? response.headers.get('Retry-After'));
-        if (Number.isFinite(retryAfter) && retryAfter > 0) {
-          if (retryAfter > 20) return;
-          await sleep(retryAfter * 1000);
-        }
-      }
-    } catch {
-      console.warn('Discord reply request failed');
-    }
-  }
-  console.error('Discord reply attempts exhausted');
-}
-
-Deno.serve(async request => {
-  if (request.method !== 'POST') return new Response(null, { status: 405 });
-  const text = await request.text();
-  if (text.length > 50000 || !await verified(request, text)) return new Response('Invalid signature', { status: 401 });
-  let interaction;
-  try { interaction = JSON.parse(text); }
-  catch { return new Response(null, { status: 400 }); }
-  if (interaction.type === 1) return Response.json({ type: 1 });
-  const command = interaction.data?.name;
-  if (interaction.type === 4 && interaction.application_id === appId &&
-      (['price','offers','compare','alert'].includes(command))) {
-    const focused = interaction.data?.options?.find((option: { name: string; focused?: boolean }) =>
-      ['item','first','second'].includes(option.name) && option.focused === true);
-    if (typeof focused?.value === 'string') await refreshAutocomplete();
-    const choices = typeof focused?.value === 'string' ? itemChoices(focused.value.slice(0, 100)) : [];
-    return Response.json({ type: 8, data: { choices } });
-  }
-  const term = interaction.data?.options?.[0]?.value;
- const second = interaction.data?.options?.find((option:{name:string;value?:string})=>option.name==='second')?.value;
-  if (interaction.type !== 2 || interaction.application_id !== appId || !commandNames.has(command) ||
-      !/^[a-z\d_.-]{20,256}$/i.test(interaction.token || '')) return new Response(null, { status: 400 });
-  const pending = answer(command, typeof term === 'string' ? term.slice(0, 100) : '',typeof second==='string'?second.slice(0,100):'')
-    .catch(() => message('BUYNEPTUNE data is temporarily unavailable. Try again shortly.'));
-  let timer: ReturnType<typeof setTimeout> | undefined;
-  const fast = await Promise.race([
-    pending,
-    new Promise<null>(resolve => { timer = setTimeout(() => resolve(null), 1100); })
-  ]);
-  clearTimeout(timer);
-  if (fast !== null) return Response.json({ type: 4, data: fast });
-  EdgeRuntime.waitUntil(finishReply(interaction.token, pending));
-  return Response.json({ type: 5 });
-});
-+latest.price.toFixed(2),inline:true},{name:'Updated',value:stamp(latest.date),inline:true}],
+  [...(first.category&&first.category.trim()&&first.category!=='—'?[{name:'Category',value:plain(first.category),inline:true}]:[]),{name:'BPI reference',value:'$'+latest.price.toFixed(2),inline:true},{name:'Updated',value:stamp(latest.date),inline:true}],
   [{label:'View item & history',url:itemLink(first)},{label:'Set alert',url:site+'/alerts/?item='+encodeURIComponent(first.name)}],first.icon);
 }
 
