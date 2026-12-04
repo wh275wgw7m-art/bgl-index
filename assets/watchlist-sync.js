@@ -34,6 +34,7 @@ export function mountWatchlistSync(db){
     if(readError){status.textContent='Watchlist sync unavailable; changes are not saved to your account.';return}
     const merged=new Set((data||[]).map(x=>x.item_name));
     for(const [name,enabled] of pending){if(enabled)merged.add(name);else merged.delete(name)}
+    for(const {name,enabled} of queued){if(enabled)merged.add(name);else merged.delete(name)}
     emit([...merged]);
     loaded=true;
     status.textContent='Account watchlist synced';
