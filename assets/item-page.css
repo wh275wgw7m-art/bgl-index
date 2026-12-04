@@ -49,3 +49,60 @@ main>section:first-of-type{min-height:0}
 .bn-item-navigation a{padding:10px 13px;border:1px solid #315563;border-radius:9px;background:#102b3a;text-decoration:none;font-size:13px}
 @media(min-width:900px){main{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}main>section{min-height:0}main>section:nth-of-type(2) svg{min-height:260px}}
 @media(max-width:899px){.bn-insights{gap:6px}.bn-insights>div{padding:9px}main>nav .bn-back{margin-left:0}}
+
+
+/* BUYNEPTUNE item intelligence — balanced dashboard */
+main{max-width:1600px;padding:20px clamp(16px,3vw,46px);gap:18px}
+.bn-hero{grid-column:1/-1;min-height:85px;border:1px solid #376d7e;border-radius:16px;background:radial-gradient(ellipse at 85% 30%,#14526a 0%,transparent 43%),linear-gradient(115deg,#102b3b,#071b29);padding:18px 26px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.bn-hero-title{display:flex;align-items:center;gap:13px;color:#f1d08b;font-size:15px;font-weight:800;letter-spacing:.13em}
+.bn-hero-symbol{font-size:34px;color:#2ce4f3}
+.bn-hero-caption{font-size:13px;color:#a9c9d7}
+main>section{border-radius:16px;background:linear-gradient(155deg,#102c3a,#0b202d);border:1px solid #356176;box-shadow:0 12px 35px #0002}
+main>section:first-of-type{display:flex;flex-direction:column;justify-content:center;min-height:0}
+main>section:nth-of-type(2){display:flex;flex-direction:column;min-height:0}
+.bn-chart-tabs{display:flex;gap:7px;margin-bottom:12px}
+.bn-chart-tabs button,.bn-range-buttons button{margin:0;background:transparent;border:1px solid transparent;color:#b8d4de;border-radius:8px;padding:9px 13px;font-size:13px;font-weight:650}
+.bn-chart-tabs button.active,.bn-range-buttons button.active{color:#e7fcff;border-color:#1698b0;background:#12485c;box-shadow:inset 0 0 14px #11b6d222}
+.bn-chart-tabs button:hover,.bn-range-buttons button:hover{border-color:#267c92}
+.bn-range-buttons{display:flex;gap:3px;align-items:center;flex-wrap:wrap;background:#0b2230;border:1px solid #24495a;border-radius:10px;padding:3px}
+.bn-chart-header{margin-bottom:12px}
+.bn-chart-header h2{font-size:20px}
+.bn-chart-wrap{position:relative;flex:1;min-height:250px}
+.bn-chart-wrap svg{height:100%;min-height:250px;max-height:360px;overflow:visible;touch-action:pan-y}
+.bn-chart-tooltip{position:absolute;pointer-events:none;z-index:2;min-width:145px;padding:10px 12px;border:1px solid #27d4e8;border-radius:10px;background:#061a26ee;box-shadow:0 8px 28px #0008;white-space:nowrap}
+.bn-chart-tooltip small{display:block;color:#a8cad6;margin-bottom:5px;font-size:11px}
+.bn-chart-tooltip b{font-size:16px;color:#f0fcff}
+.bn-insight-caption{font-size:11px;font-weight:800;letter-spacing:.11em;color:#91b7c6;margin:14px 0 0}
+.bn-insights{margin-top:8px}
+.bn-insights>div{background:#13384a;border-color:#2b6176}
+.bn-item-heading img{width:90px;height:90px;flex-basis:90px}
+.bn-price-label{margin-top:20px}
+#price{font-size:clamp(36px,3.3vw,52px)}
+.bn-meta{margin-top:22px;padding-top:15px}
+.bn-actions{margin-top:20px}
+@media(min-width:900px){
+ main{grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:stretch}
+ main>nav{grid-column:1/-1}
+ main>section:first-of-type,main>section:nth-of-type(2){height:100%;margin:0;min-height:540px}
+ main>section:nth-of-type(2) svg{min-height:250px}
+ main>.bn-hero{grid-column:1/-1}
+}
+@media(max-width:899px){
+ .bn-hero{padding:14px 18px}
+ .bn-hero-caption{display:none}
+ main>section:first-of-type{min-height:0}
+ .bn-chart-tabs{margin-top:4px}
+ .bn-chart-header{align-items:flex-start}
+ .bn-range-buttons button{padding:8px 10px}
+ .bn-chart-wrap{min-height:240px}
+ .bn-chart-wrap svg{min-height:240px}
+}
+@media(max-width:520px){
+ main{padding:14px}
+ main>section{padding:15px}
+ .bn-chart-header h2{font-size:17px}
+ .bn-range-buttons{gap:0}
+ .bn-range-buttons button{font-size:11px;padding:7px}
+ .bn-insights b{font-size:13px}
+ .bn-item-heading img{width:72px;height:72px;flex-basis:72px}
+}
