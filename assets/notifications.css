@@ -134,3 +134,56 @@
 @media(prefers-reduced-motion:reduce){
  .bn-notifications.bn-has-unread .bn-bell svg{animation:none!important;will-change:auto}
 }
+
+
+/* Consistent compact notification dropdown, including item detail pages */
+.bn-notification-popover{
+ width:min(340px,calc(100vw - 24px));
+ padding:10px;
+ font:13px/1.4 system-ui,sans-serif;
+ border-radius:12px;
+}
+.bn-notification-popover > strong{
+ display:block;
+ font:750 16px/1.3 system-ui,sans-serif;
+ color:#e9f8ff;
+ padding:4px 6px 9px;
+ margin:0;
+ border-bottom:1px solid #2b5363;
+}
+.bn-notification-row{
+ padding:9px 10px;
+ border-radius:7px;
+ margin-top:3px;
+ border-bottom:1px solid #294a59;
+}
+.bn-notification-row a{
+ font:inherit;
+ color:#d8f4fb;
+ line-height:1.4;
+}
+.bn-notification-row a strong{
+ display:block;
+ font:700 13px/1.35 system-ui,sans-serif;
+ color:#e6f8ff;
+ margin:0 0 3px;
+ overflow-wrap:anywhere;
+}
+.bn-notification-row a div{
+ font:400 12px/1.4 system-ui,sans-serif;
+ color:#bad1db;
+ overflow-wrap:anywhere;
+}
+.bn-notification-row time{
+ font:400 11px/1.4 system-ui,sans-serif;
+ margin-top:5px;
+ color:#8eaebb;
+}
+.bn-notification-popover > a{
+ display:block;
+ padding:9px 7px 3px;
+ margin:4px 0 0;
+ font:650 12px/1.4 system-ui,sans-serif;
+}
+.bn-notification-row[data-unread="true"]{border-left:2px solid #ffda83}
+.bn-notification-popover [hidden]{display:none!important}
