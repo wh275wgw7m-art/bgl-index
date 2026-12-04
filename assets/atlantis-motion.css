@@ -1,0 +1,27 @@
+/* BUYNEPTUNE balanced motion system — visual-only; no layout or data changes. */
+:root{--bn-motion-fast:180ms;--bn-motion-normal:320ms;--bn-motion-ease:cubic-bezier(.22,1,.36,1)}
+@keyframes bn-soft-arrive{from{opacity:.72;transform:translate3d(0,7px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes bn-soft-glow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.065)}}
+@keyframes bn-chart-appear{from{opacity:.65;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
+@media (prefers-reduced-motion:no-preference){
+/* Light, one-time entrances. Avoid animating large background images or layout dimensions. */
+:where(.hero,.hero-banner,.market-snapshot,.market-overview,.featured-items,.featured,.vault-primary,.vault-history,.alerts-panel,.trading-offers,.general-chat,.trade-panel,.chat-panel){animation:bn-soft-arrive 520ms var(--bn-motion-ease) both}
+:where(.featured-items,.featured){animation-delay:85ms}
+:where(.vault-history,.general-chat,.chat-panel){animation-delay:65ms}
+/* Short, tactile hover states; only transforms/paint properties. */
+:where(a,button,.btn,.bn-auth-btn,.vault-tab,.bn-header-settings,.bn-bell){transition:background-color var(--bn-motion-fast) ease,color var(--bn-motion-fast) ease,border-color var(--bn-motion-fast) ease,box-shadow var(--bn-motion-fast) ease,filter var(--bn-motion-fast) ease}
+:where(button,.btn,.bn-auth-btn,.bn-header-settings,.bn-bell):not(:disabled):hover{filter:brightness(1.09)}
+:where(button,.btn,.bn-auth-btn,.bn-header-settings,.bn-bell):not(:disabled):active{filter:brightness(.95)}
+:where(.featured-items article,.featured article,.item-card,.offer-card,.trade-offer,.vault-stat,.stat-card,.featured-card){transition:transform var(--bn-motion-normal) var(--bn-motion-ease),border-color var(--bn-motion-normal) ease,box-shadow var(--bn-motion-normal) ease}
+@media (hover:hover) and (pointer:fine){
+:where(.featured-items article,.featured article,.item-card,.offer-card,.trade-offer,.vault-stat,.stat-card,.featured-card):hover{transform:translate3d(0,-2px,0);box-shadow:0 7px 20px rgba(0,12,24,.16)}
+}
+/* Initial chart presentation only. The chart remains readable if JS never runs. */
+:where(#bpi-chart,#market-chart,#detail-chart,#history,.market-chart svg,.market-snapshot svg){animation:bn-chart-appear 780ms ease-out both}
+:where(.bn-header-avatar,.bn-notifications .bn-bell,.bn-profile-header .bn-header-settings){transition:filter 220ms ease,box-shadow 220ms ease}
+@media (hover:hover){:where(.bn-header-avatar,.bn-notifications .bn-bell):hover{filter:brightness(1.13)}}
+}
+/* Mobile: no big entrance movement or chart reveal, retain simple button feedback. */
+@media(max-width:700px){:where(.hero,.hero-banner,.market-snapshot,.market-overview,.featured-items,.featured,.vault-primary,.vault-history,.alerts-panel,.trading-offers,.general-chat,.trade-panel,.chat-panel,#bpi-chart,#market-chart,#detail-chart,#history,.market-chart svg,.market-snapshot svg){animation:none!important}}
+/* Accessibility: no animation or smooth motion for reduced-motion visitors. */
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
