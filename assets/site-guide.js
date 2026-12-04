@@ -8,7 +8,7 @@ function bnOpenSignIn(db,redirectTo){
   document.getElementById('bn-auth-overlay')?.remove();
   const overlay=document.createElement('div');overlay.id='bn-auth-overlay';
   overlay.style.cssText='position:fixed;inset:0;z-index:99999;background:#00111bdc;display:grid;place-items:center;padding:16px';
-  const panel=document.createElement('section');panel.style.cssText='width:min(420px,100%);background:#072638;color:#e4eff5;border:1px solid #c9a75b;border-radius:16px;padding:24px;box-sizing:border-box;max-height:min(90vh,720px);overflow-y:auto;box-shadow:0 16px 50px #0009;font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif';
+  const panel=document.createElement('section');panel.style.cssText='width:min(420px,100%);background:#072638;color:#e4eff5;border:1px solid #c9a75b;border-radius:16px;padding:24px;box-sizing:border-box;max-height:min(90vh,720px);overflow-y:auto;box-shadow:0 16px 50px #0009;font-family:system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif';
   const title=document.createElement('h2');title.textContent='Sign in to BUYNEPTUNE';title.style.cssText='color:#f5d083;margin:0 0 10px;padding-right:42px;font-family:Georgia,serif;font-size:clamp(23px,4vw,29px);line-height:1.15;letter-spacing:-.3px';
   const subtitle=document.createElement('p');subtitle.textContent='Browse freely, or sign in to save your portfolio, alerts and trades.';subtitle.style.cssText='color:#afc8d6;font-size:14px;line-height:1.5;margin:0 0 16px';
   const status=document.createElement('p');status.setAttribute('role','status');status.style.cssText='color:#a8e4e6;font-size:13px;min-height:18px';
