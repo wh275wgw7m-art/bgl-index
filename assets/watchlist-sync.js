@@ -15,20 +15,25 @@ export function mountWatchlistSync(db){
   anchor.insertAdjacentElement('afterend',button);
   button.insertAdjacentElement('afterend',status);
   let userId=null,revision=0;
+  const pending=new Map();
   const emit=(items)=>window.dispatchEvent(new CustomEvent('bn-watchlist-loaded',{detail:{items}}));
   const browserItems=()=>{try{const v=JSON.parse(localStorage.getItem('neptune-stars')||'[]');return Array.isArray(v)?v.filter(x=>typeof x==='string'):[]}catch{return []}};
   async function load(){
     const token=++revision;
     const {data:{user},error}=await db.auth.getUser();
     if(token!==revision)return;
-    userId=error?null:user?.id||null;
+    const nextUserId=error?null:user?.id||null;
+    if(nextUserId!==userId)pending.clear();
+    userId=nextUserId;
     window.bnWatchlistAccountActive=Boolean(userId);
     if(!userId){button.hidden=true;status.textContent='';emit(browserItems());return}
     button.hidden=false;
     const {data,error:readError}=await db.from('item_watchlist').select('item_name').eq('user_id',userId);
     if(token!==revision)return;
     if(readError){status.textContent='Watchlist sync unavailable; changes are not saved to your account.';return}
-    emit((data||[]).map(x=>x.item_name));
+    const merged=new Set((data||[]).map(x=>x.item_name));
+    for(const [name,enabled] of pending){if(enabled)merged.add(name);else merged.delete(name)}
+    emit([...merged]);
     status.textContent='Account watchlist synced';
   }
   window.addEventListener('bn-watchlist-change',async event=>{
@@ -36,11 +41,14 @@ export function mountWatchlistSync(db){
     const {name,enabled}=event.detail||{};
     if(typeof name!=='string'||!name)return;
     const owner=userId;
+    pending.set(name,enabled);
     const result=enabled
       ?await db.from('item_watchlist').upsert({user_id:owner,item_name:name},{onConflict:'user_id,item_name'})
       :await db.from('item_watchlist').delete().eq('user_id',owner).eq('item_name',name);
     if(owner!==userId)return;
-    status.textContent=result.error?'Could not sync watchlist change. Please retry.':'Account watchlist synced';
+    if(result.error){status.textContent='Could not sync watchlist change: '+result.error.message;return}
+    if(pending.get(name)===enabled)pending.delete(name);
+    status.textContent='Account watchlist synced';
   });
   button.onclick=async()=>{
     if(!userId)return;
