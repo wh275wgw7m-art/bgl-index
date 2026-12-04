@@ -127,6 +127,7 @@ export function mountNotifications(db, container) {
     const current = ++epoch;
     if (!userId) {
       count.hidden = true;
+      root.classList.remove('bn-has-unread');
       bell.setAttribute('aria-label', 'Notifications');
       items.replaceChildren(element('p', 'Sign in to view your notifications.'));
       return;
@@ -136,6 +137,7 @@ export function mountNotifications(db, container) {
     if (current !== epoch) return;
     const total = badge.count || 0;
     count.hidden = !total;
+    root.classList.toggle('bn-has-unread', total > 0);
     count.textContent = total > 99 ? '99+' : String(total);
     bell.setAttribute('aria-label', total ? `Notifications, ${total} unread` : 'Notifications');
     if (recent) {
@@ -197,6 +199,7 @@ export function mountNotifications(db, container) {
     if (changed) {
       items.replaceChildren();
       count.hidden = true;
+      root.classList.remove('bn-has-unread');
       epoch++;
     }
     userId = next;
