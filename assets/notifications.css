@@ -74,17 +74,17 @@
   .bn-notification-popover { position: fixed; inset: max(64px,env(safe-area-inset-top)) 12px auto auto; }
 }
 .bn-trade-tools { display: flex; flex-wrap: wrap; align-items: start; gap: 8px; margin: 0 0 12px; }
-.bn-trade-tools details,.bn-linked-offer {
+.bn-trade-tools > details,.bn-linked-offer {
   border: 1px solid #547585;
   border-radius: 10px;
   background: #082432f5;
   padding: 8px 12px;
 }
-.bn-trade-tools details[open],.bn-linked-offer { flex: 1 0 100%; }
-.bn-trade-tools summary { cursor: pointer; color: #ffda83; font-weight: 700; }
-.bn-trade-tools form,.bn-trade-actions { display: flex; align-items: end; gap: 8px; flex-wrap: wrap; }
-.bn-trade-tools form { margin: 12px 0; }
-.bn-trade-tools form label { display: grid; gap: 4px; }
+.bn-trade-tools > details[open],.bn-linked-offer { flex: 1 0 100%; }
+.bn-trade-tools > details > summary { cursor: pointer; color: #ffda83; font-weight: 700; }
+.bn-trade-tools > details > form,.bn-trade-actions { display: flex; align-items: end; gap: 8px; flex-wrap: wrap; }
+.bn-trade-tools > details > form { margin: 12px 0; }
+.bn-trade-tools > details > form label { display: grid; gap: 4px; }
 .bn-trade-tools [role="status"] { margin: 0; align-self: center; }
 .bn-trade-tools :is([role="status"]:empty,[hidden]) { display: none !important; }
 .bn-trade-notification-row {
