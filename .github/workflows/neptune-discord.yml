@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       guild_id:
-        description: Optional test Discord server ID. Leave blank to register commands globally.
+        description: Optional test server ID. Leave blank to register globally and remove duplicate test-server commands.
         type: string
       register_only:
         description: Skip deployment if the Supabase function is already deployed.
@@ -65,8 +65,6 @@ jobs:
         env:
           NEPTUNE_DISCORD_BOT_TOKEN: ${{ secrets.NEPTUNE_DISCORD_BOT_TOKEN }}
           NEPTUNE_TEST_GUILD_ID: ${{ inputs.guild_id }}
+          NEPTUNE_CLEAR_TEST_GUILD_ID: ${{ inputs.guild_id == '' && '808985070961819669' || '' }}
         run: |
           node scripts/discord/register.mjs
-          if [ "$GITHUB_EVENT_NAME" = 'push' ]; then
-            NEPTUNE_TEST_GUILD_ID=808985070961819669 node scripts/discord/register.mjs
-          fi
