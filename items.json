@@ -1274,7 +1274,7 @@
   {
     "name": "Jack's Hat",
     "slug": "jack-s-hat",
-    "icon": "",
+    "icon": "https://cdn.growtopiawiki.com/sprites/7256.png",
     "category": "Hat",
     "base": 2,
     "sensitivity": 1
@@ -1282,7 +1282,7 @@
   {
     "name": "Rose Hairpin",
     "slug": "rose-hairpin",
-    "icon": "",
+    "icon": "https://cdn.growtopiawiki.com/sprites/9642.png",
     "category": "Hat",
     "base": 1,
     "sensitivity": 1
