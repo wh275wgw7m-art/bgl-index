@@ -47,3 +47,6 @@ header.bn-header [hidden]{display:none!important}
   header.bn-header .bn-brand-name{font-size:19px}
   header.bn-header .bn-brand img{width:38px;height:38px}
 }
+
+/* Auth controls: never display hidden sign-in, sign-out, profile or bell UI. */
+header.bn-header .bn-identity #login[hidden],header.bn-header .bn-identity #logout[hidden],header.bn-header .bn-identity #username[hidden],header.bn-header .bn-identity .bn-header-settings[hidden],header.bn-header .bn-identity .bn-header-avatar[hidden]{display:none!important}
