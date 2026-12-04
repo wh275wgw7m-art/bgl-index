@@ -154,7 +154,8 @@ export function addTradingNotifications(db, { anchor, catalog, offerCard, loadOf
   async function loadRequests() {
     const current = user?.id;
     const run = ++epoch;
-    if (!current) return;
+    if (!current) { requestList.replaceChildren(element('p','Sign in to view your conversations.')); return; }
+    if (requests.open && !requestList.querySelector('.bn-messages-shell')) requestList.replaceChildren(element('p','Loading conversations…'));
     const highlighted = params.get('request');
     const [result, direct] = await Promise.all([
       db.from('trade_requests').select('*').order('created_at', { ascending: false }).limit(100),
@@ -163,8 +164,9 @@ export function addTradingNotifications(db, { anchor, catalog, offerCard, loadOf
     ]);
     if (run !== epoch || current !== user?.id) return;
     const rows = dataOrThrow(result);
-    requestSummary.textContent = 'Messages' + (rows.some(row => row.state === 'pending' && row.owner_id === current)
-      ? ' · ' + rows.filter(row => row.state === 'pending' && row.owner_id === current).length + ' incoming' : '');
+    const pendingCount=rows.filter(row => row.state === 'pending' && row.owner_id === current).length;
+    const titleText=document.createTextNode('Messages'+(pendingCount?' · '+pendingCount+' incoming':''));
+    requestSummary.replaceChildren(titleText,minimize);
     if (!requests.open) return;
     if (direct.data && !rows.some(row => row.id === direct.data.id)) rows.unshift(direct.data);
     const contactResult = rows.length
@@ -285,7 +287,7 @@ export function addTradingNotifications(db, { anchor, catalog, offerCard, loadOf
       return entry;
     });
     inbox.replaceChildren(...entries);
-    if (!rows.length) inbox.append(element('p', 'No conversations yet.'));
+    if (!rows.length) inbox.append(element('p', 'No conversations yet. Start a conversation from an offer using Message buyer/seller.'));
     if (!activeThread || !rows.some(row => row.id === activeThread)) conversation.append(element('p', 'Choose a conversation to read and reply.'));
     requestList.replaceChildren(shell);
   }
@@ -369,16 +371,24 @@ export function addTradingNotifications(db, { anchor, catalog, offerCard, loadOf
   };
 
   async function refreshRequests() {
-    if (!document.hidden && user && !requestList.contains(document.activeElement)) await loadRequests();
+    if (!document.hidden && user && requests.open && !requestList.contains(document.activeElement)) await loadRequests();
   }
-  function run(task) {
+  function run(task, context='') {
     task.catch(error => {
-      if (error.code !== 'PGRST205' && error.code !== '42P01') status.textContent = error.message;
+      const message=error?.message || 'Could not load conversations.';
+      status.textContent=message;
+      if(context==='messages' && requests.open){
+        const box=element('div','','bn-message-load-error');
+        box.append(element('strong','Unable to load conversations'),element('p',message));
+        const retry=element('button','Retry','secondary');retry.type='button';retry.onclick=()=>run(loadRequests(),'messages');box.append(retry);
+        requestList.replaceChildren(box);
+      }
+      console.warn('BUYNEPTUNE trading notifications:',error);
     });
   }
 
   setInterval(() => run(refreshRequests()), 45000);
-  requests.ontoggle = () => { if (requests.open) run(loadRequests()); };
+  requests.ontoggle = () => { if (requests.open) run(loadRequests(),'messages'); };
   watch.ontoggle = () => { if (watch.open) run(loadWatches()); };
 
   return {
@@ -402,7 +412,7 @@ export function addTradingNotifications(db, { anchor, catalog, offerCard, loadOf
       if (location.hash === '#watch-offers') watch.open = true;
       if (params.has('request')) requests.open = true;
       if (user) {
-        run(loadRequests());
+        run(loadRequests(),'messages');
         if (watch.open) run(loadWatches());
       }
       const offer = params.get('offer');
