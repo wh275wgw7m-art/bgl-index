@@ -68,29 +68,43 @@ export function addTradingNotifications(db, { anchor, catalog, offerCard, loadOf
     if (!requestSummary.contains(minimize)) requestSummary.append(minimize);
   });
   restoreMinimize.observe(requestSummary, { childList: true });
+  // Native <summary> toggling conflicts with pointer capture. Track drag on window,
+  // and suppress the summary's click only after an actual drag.
   let drag = null;
+  let suppressClick = false;
   requestSummary.addEventListener('pointerdown', event => {
     if (!requests.open || event.button !== 0 || event.target.closest('button,a,input')) return;
-    if (matchMedia('(max-width:700px)').matches) return;
+    if (window.matchMedia('(max-width:700px)').matches) return;
     const rect = requests.getBoundingClientRect();
-    drag = { pointerId:event.pointerId, x:event.clientX, y:event.clientY, left:rect.left, top:rect.top };
-    requestSummary.setPointerCapture(event.pointerId);
-    requests.classList.add('bn-message-dragging');
+    drag = { pointerId:event.pointerId, x:event.clientX, y:event.clientY, left:rect.left, top:rect.top, width:rect.width, height:rect.height, moved:false };
   });
-  requestSummary.addEventListener('pointermove', event => {
-    if (!drag || event.pointerId !== drag.pointerId) return;
-    const rect = requests.getBoundingClientRect();
-    const left = Math.max(0,Math.min(innerWidth-rect.width,drag.left+event.clientX-drag.x));
-    const top = Math.max(0,Math.min(innerHeight-rect.height,drag.top+event.clientY-drag.y));
+  window.addEventListener('pointermove', event => {
+    if (!drag || event.pointerId !== drag.pointerId || !requests.open) return;
+    const dx=event.clientX-drag.x,dy=event.clientY-drag.y;
+    if (!drag.moved && Math.hypot(dx,dy)<5) return;
+    drag.moved=true;
+    requests.classList.add('bn-message-dragging');
+    const left=Math.max(0,Math.min(Math.max(0,innerWidth-drag.width),drag.left+dx));
+    const top=Math.max(0,Math.min(Math.max(0,innerHeight-drag.height),drag.top+dy));
     requests.style.setProperty('left',left+'px','important');
     requests.style.setProperty('top',top+'px','important');
     requests.style.setProperty('right','auto','important');
     requests.style.setProperty('bottom','auto','important');
   });
-  const endDrag = () => { drag=null;requests.classList.remove('bn-message-dragging'); };
-  requestSummary.addEventListener('pointerup',endDrag);
-  requestSummary.addEventListener('pointercancel',endDrag);
-  requestSummary.addEventListener('lostpointercapture',endDrag);
+  const finishDrag = event => {
+    if (!drag || event.pointerId !== drag.pointerId) return;
+    if (drag.moved) suppressClick=true;
+    drag=null;
+    requests.classList.remove('bn-message-dragging');
+  };
+  window.addEventListener('pointerup',finishDrag,true);
+  window.addEventListener('pointercancel',finishDrag,true);
+  requestSummary.addEventListener('click',event=>{
+    if(!suppressClick)return;
+    suppressClick=false;
+    event.preventDefault();
+    event.stopPropagation();
+  },true);
   window.addEventListener('resize', () => {
     if (!requests.open || matchMedia('(max-width:700px)').matches) return;
     const rect=requests.getBoundingClientRect();
