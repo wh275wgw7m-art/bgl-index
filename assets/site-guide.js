@@ -2,6 +2,26 @@
 (()=>{'use strict';
 
 // Unified compact footer across BUYNEPTUNE pages.
+
+function bnOpenSignIn(db,redirectTo){
+  if(!db?.auth)return;
+  document.getElementById('bn-auth-overlay')?.remove();
+  const overlay=document.createElement('div');overlay.id='bn-auth-overlay';
+  overlay.style.cssText='position:fixed;inset:0;z-index:99999;background:#00111bdc;display:grid;place-items:center;padding:16px';
+  const panel=document.createElement('section');panel.style.cssText='width:min(420px,100%);background:#072638;color:#e4eff5;border:1px solid #c9a75b;border-radius:16px;padding:22px;box-shadow:0 16px 50px #0009;font:inherit';
+  const title=document.createElement('h2');title.textContent='Sign in to BUYNEPTUNE';title.style.cssText='color:#f5d083;margin:0 0 8px';
+  const subtitle=document.createElement('p');subtitle.textContent='Browse freely, or sign in to save your portfolio, alerts and trades.';subtitle.style.cssText='color:#afc8d6;font-size:14px';
+  const status=document.createElement('p');status.setAttribute('role','status');status.style.cssText='color:#a8e4e6;font-size:13px;min-height:18px';
+  const btn=(label,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.style.cssText='display:block;width:100%;padding:11px;margin:9px 0;border:1px solid #517b90;border-radius:9px;background:#123c50;color:#fff;font-weight:700;cursor:pointer';b.onclick=fn;return b};
+  const login=async(provider)=>{status.textContent='Opening '+provider+' sign-in…';const {error}=await db.auth.signInWithOAuth({provider,options:{redirectTo:redirectTo||location.href}});if(error)status.textContent=error.message};
+  const email=document.createElement('input');email.type='email';email.autocomplete='email';email.placeholder='Email address';email.setAttribute('aria-label','Email address');email.style.cssText='box-sizing:border-box;width:100%;padding:11px;border:1px solid #517b90;border-radius:8px;background:#041b2a;color:white';
+  panel.append(title,subtitle,btn('Continue with Discord',()=>login('discord')),btn('Continue with Google',()=>login('google')),email,btn('Send email sign-in link',async()=>{if(!email.validity.valid||!email.value){status.textContent='Enter a valid email address.';return}status.textContent='Sending…';const {error}=await db.auth.signInWithOtp({email:email.value.trim(),options:{emailRedirectTo:redirectTo||location.href}});status.textContent=error?error.message:'Check your email for the sign-in link.'}),status,btn('Continue as guest',()=>overlay.remove()));
+  const close=btn('× Close',()=>overlay.remove());close.style.cssText='position:absolute;right:12px;top:9px;background:transparent;border:0;color:#fff;font-size:20px;cursor:pointer';
+  panel.style.position='relative';panel.append(close);overlay.append(panel);overlay.addEventListener('click',e=>{if(e.target===overlay)overlay.remove()});document.addEventListener('keydown',function esc(e){if(e.key==='Escape'){overlay.remove();document.removeEventListener('keydown',esc)}});
+  document.body.append(overlay);
+}
+window.bnOpenSignIn=bnOpenSignIn;
+
 function installFooter(){
   const footers=[...document.querySelectorAll('footer')].filter(f=>f.querySelector('.legal-links'));
   if(!footers.length)return;
