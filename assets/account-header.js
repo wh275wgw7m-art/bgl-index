@@ -10,11 +10,23 @@ const css=`
 .bn-profile-header [hidden]{display:none!important}
 @media(max-width:700px){.bn-identity.bn-profile-header{gap:5px!important;padding:4px!important}.bn-profile-header .bn-user{max-width:90px;font-size:12px!important}.bn-profile-header .bn-header-settings,.bn-profile-header #logout{padding:7px 8px!important;font-size:12px!important}.bn-profile-header .bn-header-avatar svg,.bn-profile-header .bn-header-avatar img{width:29px;height:29px}}
 @media(max-width:420px){.bn-profile-header .bn-user{max-width:68px}.bn-profile-header .bn-header-settings,.bn-profile-header #logout{font-size:11px!important;padding:6px!important}}
+
+/* One consistent control height across portfolio, trading and alerts. */
+.bn-profile-header .bn-header-settings,.bn-profile-header #logout,.bn-profile-header .bn-notifications .bn-bell{box-sizing:border-box!important;height:44px!important;min-height:44px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;font-size:15px!important;font-weight:700!important;line-height:1!important}
+.bn-profile-header .bn-header-settings,.bn-profile-header #logout{padding:0 15px!important}
+.bn-profile-header .bn-notifications .bn-bell{width:44px!important;min-width:44px!important;padding:0!important}
+.bn-profile-header .bn-notifications{order:-1!important}
+.bn-profile-header .bn-header-avatar{order:0!important}.bn-profile-header .bn-user{order:1!important}.bn-profile-header .bn-header-settings{order:2!important}.bn-profile-header #logout{order:3!important}
+@media(max-width:700px){.bn-profile-header .bn-header-settings,.bn-profile-header #logout,.bn-profile-header .bn-notifications .bn-bell{height:36px!important;min-height:36px!important;font-size:12px!important}.bn-profile-header .bn-notifications .bn-bell{width:36px!important;min-width:36px!important}.bn-profile-header .bn-header-settings,.bn-profile-header #logout{padding:0 8px!important}}
 `;
 export function mountAccountHeader(db,getUser,opts={}){
  if(!document.getElementById('bn-shared-account-style')){const st=document.createElement('style');st.id='bn-shared-account-style';st.textContent=css;document.head.append(st)}
  const root=document.querySelector('.bn-identity');if(!root)return {refresh:async()=>{}};
+ if(root.dataset.bnAccountMounted==='1')return root.__bnAccountHeader||{refresh:async()=>{}};
+ root.dataset.bnAccountMounted='1';
  root.classList.add('bn-profile-header');
+ // Clean up duplicated controls left by older account header initializers.
+ root.querySelectorAll('.bn-header-avatar,.bn-header-settings').forEach(el=>el.remove());
  const username=root.querySelector('#username'),logout=root.querySelector('#logout');
  const avatar=document.createElement('span');avatar.className='bn-header-avatar';avatar.hidden=true;username.before(avatar);
  const settings=document.createElement('button');settings.type='button';settings.className='bn-header-settings';settings.textContent='⚙ Profile';settings.hidden=true;logout.before(settings);
@@ -33,5 +45,5 @@ export function mountAccountHeader(db,getUser,opts={}){
   avatar.replaceChildren(avatarElement({...data,provider_avatar:data?.provider_avatar||meta.avatar_url||meta.picture},34));
   settings.hidden=false;username.hidden=false;avatar.hidden=false;
  }
- return {refresh};
+ const api={refresh};root.__bnAccountHeader=api;return api;
 }
