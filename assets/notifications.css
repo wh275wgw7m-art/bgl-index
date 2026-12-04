@@ -114,3 +114,23 @@
 @media(prefers-reduced-motion:reduce){
   .bn-notifications .bn-bell svg{animation:none!important}
 }
+
+/* Unread bell motion v3: explicit unread state, not :has() support. */
+@keyframes bn-bell-swing-v3{
+  0%,3%,6%,9%,12%,16%,100%{transform:rotate(0deg)}
+  1.5%{transform:rotate(19deg)}
+  4.5%{transform:rotate(-17deg)}
+  7.5%{transform:rotate(13deg)}
+  10.5%{transform:rotate(-9deg)}
+  14%{transform:rotate(4deg)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .bn-notifications.bn-has-unread .bn-bell svg{
+   transform-origin:50% 18%;
+   animation:bn-bell-swing-v3 5s ease-in-out infinite!important;
+   will-change:transform;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ .bn-notifications.bn-has-unread .bn-bell svg{animation:none!important;will-change:auto}
+}
