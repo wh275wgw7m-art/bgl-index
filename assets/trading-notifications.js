@@ -93,7 +93,38 @@ export function addTradingNotifications(db, { anchor, catalog, offerCard, loadOf
     const shell = element('div', '', 'bn-messages-shell');
     const inbox = element('div', '', 'bn-messages-inbox');
     const conversation = element('div', '', 'bn-messages-conversation');
-    shell.append(inbox, conversation);
+    const divider = element('div', '', 'bn-messages-divider');
+    divider.setAttribute('role', 'separator');
+    divider.setAttribute('aria-orientation', 'vertical');
+    divider.setAttribute('aria-label', 'Drag to resize inbox and conversation');
+    divider.tabIndex = 0;
+    const setSplit = value => {
+      const percent = Math.max(18, Math.min(60, value));
+      shell.style.setProperty('--bn-inbox-width', percent + '%');
+      try { localStorage.setItem('bn-trade-inbox-width', String(percent)); } catch {}
+    };
+    try { const saved = Number(localStorage.getItem('bn-trade-inbox-width')); if (saved >= 18 && saved <= 60) setSplit(saved); } catch {}
+    divider.addEventListener('pointerdown', event => {
+      if (window.matchMedia('(max-width:700px)').matches) return;
+      event.preventDefault();
+      divider.setPointerCapture(event.pointerId);
+      divider.classList.add('dragging');
+    });
+    divider.addEventListener('pointermove', event => {
+      if (!divider.hasPointerCapture(event.pointerId)) return;
+      const bounds = shell.getBoundingClientRect();
+      setSplit(((event.clientX - bounds.left) / bounds.width) * 100);
+    });
+    const finishDrag = () => divider.classList.remove('dragging');
+    divider.addEventListener('pointerup', finishDrag);
+    divider.addEventListener('pointercancel', finishDrag);
+    divider.addEventListener('keydown', event => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      const currentWidth = parseFloat(shell.style.getPropertyValue('--bn-inbox-width')) || 30;
+      setSplit(currentWidth + (event.key === 'ArrowRight' ? 5 : -5));
+    });
+    shell.append(inbox, divider, conversation);
     const entries = rows.map(row => {
       const entry = element('div', '', 'bn-message-entry');
       const incoming = row.owner_id === current;
