@@ -1,6 +1,9 @@
 name: Resolve missing item icons
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - 'items.json'
   schedule:
     - cron: '23 * * * *'
 permissions:
