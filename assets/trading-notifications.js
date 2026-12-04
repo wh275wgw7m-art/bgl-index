@@ -68,6 +68,15 @@ export function addTradingNotifications(db, { anchor, catalog, offerCard, loadOf
     if (!requestSummary.contains(minimize)) requestSummary.append(minimize);
   });
   restoreMinimize.observe(requestSummary, { childList: true });
+  // Dragging sets important inline coordinates on the <details> element.
+  // Remove them on minimize so the sidebar launcher returns to its normal place.
+  requests.addEventListener('toggle', () => {
+    if (requests.open) return;
+    for (const property of ['left','top','right','bottom']) requests.style.removeProperty(property);
+    requests.classList.remove('bn-message-dragging');
+    drag = null;
+    suppressClick = false;
+  });
   // Native <summary> toggling conflicts with pointer capture. Track drag on window,
   // and suppress the summary's click only after an actual drag.
   let drag = null;
