@@ -454,9 +454,15 @@ body:has(main#home) #bn-guide-launcher{width:44px!important;height:44px!importan
   const dates=[points[0].date,points[Math.floor((points.length-1)/2)].date,points[points.length-1].date];
   x.replaceChildren(...dates.map(d=>{const el=document.createElement('span');el.textContent=dateLabel(d);return el}));
  }
- document.addEventListener('neptune-market-updated',update);
- if(window.neptuneCatalogReady?.then)window.neptuneCatalogReady.then(update).catch(()=>{});
- const observer=new MutationObserver(update);
+ let updateQueued=false;
+ function scheduleUpdate(){
+  if(updateQueued)return;
+  updateQueued=true;
+  requestAnimationFrame(()=>{updateQueued=false;update()});
+ }
+ document.addEventListener('neptune-market-updated',scheduleUpdate);
+ if(window.neptuneCatalogReady?.then)window.neptuneCatalogReady.then(scheduleUpdate).catch(()=>{});
+ const observer=new MutationObserver(scheduleUpdate);
  observer.observe(svg,{childList:true,subtree:true});
  update();
 })();
