@@ -1,5 +1,5 @@
 {
-  "status": "Provisional Eldorado-only BPI — 2026-12-04T19:30:38.400Z; 5 sellers; G2G pending.",
+  "status": "Provisional Eldorado-only BPI — 2026-12-04T19:40:38.710Z; 5 sellers; G2G pending.",
   "observations": [
     {
       "date": "2026-02-01",
@@ -4444,10 +4444,50 @@
           "rating": 99.7
         }
       ]
+    },
+    {
+      "date": "2026-12-04T19:40:38.710Z",
+      "price": 6.825998,
+      "kind": "bpi",
+      "verified": false,
+      "source": "Eldorado",
+      "fee": 1.5,
+      "sellers": [
+        {
+          "name": "Komarshop",
+          "price": 8.2,
+          "reviews": 2521,
+          "rating": 98.2
+        },
+        {
+          "name": "FastLegit",
+          "price": 8.244,
+          "reviews": 13132,
+          "rating": 97.3
+        },
+        {
+          "name": "Zanomat",
+          "price": 8.386,
+          "reviews": 3078,
+          "rating": 100
+        },
+        {
+          "name": "RickkShop",
+          "price": 8.39999,
+          "reviews": 19479,
+          "rating": 99.5
+        },
+        {
+          "name": "BglsKING",
+          "price": 8.4,
+          "reviews": 7604,
+          "rating": 99.6
+        }
+      ]
     }
   ],
   "lastAttempt": {
-    "date": "2026-12-04T19:30:38.400Z",
+    "date": "2026-12-04T19:40:38.710Z",
     "success": true,
     "error": null
   }
