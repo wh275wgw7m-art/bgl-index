@@ -1,5 +1,5 @@
 {
-  "status": "Provisional Eldorado-only BPI — 2026-12-04T01:01:52.004Z; 5 sellers; G2G pending.",
+  "status": "Provisional Eldorado-only BPI — 2026-12-04T01:31:23.346Z; 5 sellers; G2G pending.",
   "observations": [
     {
       "date": "2026-02-01",
@@ -3004,10 +3004,50 @@
           "rating": 99.9
         }
       ]
+    },
+    {
+      "date": "2026-12-04T01:31:23.346Z",
+      "price": 5.993979999999999,
+      "kind": "bpi",
+      "verified": false,
+      "source": "Eldorado",
+      "fee": 1.5,
+      "sellers": [
+        {
+          "name": "Zanomat",
+          "price": 7.47,
+          "reviews": 3074,
+          "rating": 100
+        },
+        {
+          "name": "PaoPaoShop",
+          "price": 7.48,
+          "reviews": 87659,
+          "rating": 100
+        },
+        {
+          "name": "Levagt_ID",
+          "price": 7.48,
+          "reviews": 2526,
+          "rating": 99.7
+        },
+        {
+          "name": "RickkShop",
+          "price": 7.4899,
+          "reviews": 19455,
+          "rating": 99.5
+        },
+        {
+          "name": "LuckeStore",
+          "price": 7.55,
+          "reviews": 6409,
+          "rating": 99.9
+        }
+      ]
     }
   ],
   "lastAttempt": {
-    "date": "2026-12-04T01:01:52.004Z",
+    "date": "2026-12-04T01:31:23.346Z",
     "success": true,
     "error": null
   }
