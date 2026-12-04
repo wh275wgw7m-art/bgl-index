@@ -104,6 +104,37 @@ header.bn-header .bn-identity{position:relative;flex:0 0 auto!important;width:au
 .bn-thread-composer{padding:7px;gap:5px}
 .bn-thread-composer button{padding:8px!important}
 }
+</style><style id="bn-messages-fixes">
+/* Keep the two shortcuts visually balanced, even when Messages is expanded. */
+.bn-trade-tools{align-items:flex-start}
+.bn-trade-tools > #watch-offers,.bn-trade-tools > #trade-requests{margin:0!important;flex:0 0 auto!important;min-width:0}
+.bn-trade-tools > #watch-offers > summary,.bn-trade-tools > #trade-requests > summary{font:700 15px/1.3 system-ui!important;min-height:40px;display:flex;align-items:center;white-space:nowrap;padding:0 5px}
+.bn-trade-tools > #trade-requests[open]{flex:1 0 100%!important;width:100%;order:3}
+.bn-trade-tools > #watch-offers[open]{flex:1 0 100%!important;width:100%;order:3}
+.bn-trade-tools > #watch-offers[open] > summary,.bn-trade-tools > #trade-requests[open] > summary{min-height:30px}
+.bn-messages-shell{--bn-inbox-width:30%;grid-template-columns:minmax(0,var(--bn-inbox-width)) 9px minmax(0,1fr);gap:5px;min-width:0;overflow:hidden}
+.bn-messages-divider{cursor:col-resize;touch-action:none;border-radius:8px;position:relative;background:#123849;align-self:stretch;min-width:9px}
+.bn-messages-divider:after{content:"";position:absolute;top:50%;left:3px;width:3px;height:44px;transform:translateY(-50%);border-radius:4px;background:#dfbd6d}
+.bn-messages-divider:hover,.bn-messages-divider.dragging,.bn-messages-divider:focus-visible{background:#28647a;outline:1px solid #f1cb77}
+.bn-messages-inbox,.bn-messages-conversation,.bn-thread-header{min-width:0}
+.bn-thread-header{flex-direction:row!important;align-items:center!important;justify-content:space-between!important}
+.bn-thread-header > div:first-child{flex:1;min-width:0;overflow-wrap:break-word;word-break:normal}
+.bn-thread-header strong,.bn-thread-header small{display:block;overflow-wrap:anywhere;word-break:normal}
+.bn-thread-actions{flex:0 0 auto!important;position:relative!important;width:auto!important;max-width:170px;align-self:flex-start;padding:0!important;margin:0!important;background:transparent!important;border:0!important}
+.bn-thread-actions > summary{display:inline-flex!important;white-space:nowrap;min-height:36px;align-items:center}
+.bn-thread-actions[open] .bn-trade-actions{display:flex;position:absolute;right:0;top:calc(100% + 5px);z-index:30;width:max-content;min-width:125px;max-width:200px;box-shadow:0 8px 20px #0008}
+.bn-thread-actions .bn-trade-actions button{white-space:nowrap}
+.bn-messages-conversation{overflow:visible}
+.bn-message-active{min-width:0;overflow:visible}
+.bn-trade-thread-log{min-width:0}
+@media(max-width:700px){
+.bn-messages-shell{display:flex;flex-direction:column;overflow:visible}
+.bn-messages-divider{display:none}
+.bn-messages-inbox{width:100%}
+.bn-messages-conversation{width:100%;overflow:visible}
+.bn-thread-header{flex-direction:row!important}
+.bn-thread-actions[open] .bn-trade-actions{right:0}
+}
 </style></head><body><main><header class="bn-header"><a class="bn-back" href="/">‹ Main Site</a><div class="bn-brand"><img src="/assets/neptune-emblem.svg" alt=""><span><span class="bn-brand-name">BUY<b>NEPTUNE</b></span><small class="bn-subtitle">TRADING HUB</small></span></div><div class="bn-identity"><span class="bn-user" id="username" hidden></span><button class="bn-auth-btn" id="login">Continue with Discord</button><button class="bn-auth-btn" id="logout" hidden>Sign out</button></div></header><div class="hero"><h2 id="welcome">Welcome to Atlantis</h2><p>Trade, buy and sell Growtopia items with the BUYNEPTUNE community.</p><small>Complete trades in-game. No payments or escrow. Asking prices are not verified trades.</small></div><p id="message" role="status"></p><div id="chat-layout"><section id="chat-side"><h2>Channels</h2><nav id="chat-channels"></nav><h3>Trading rules</h3><p>Trade in-game only. No real money or escrow. Be respectful. Trade contact names are not verified in-game identities.</p><a href="/fair-play/">Full rules</a><p id="chat-online">Online count unavailable</p></section><section id="chat-main"><h2 id="chat-title">General Chat</h2><p id="chat-status" role="status">Connecting…</p><div id="chat-log" role="log" aria-live="polite"></div><form id="chat-form"><textarea id="chat-input" rows="1" maxlength="500" placeholder="Type a message…" aria-label="Message" disabled required></textarea><button id="chat-send" disabled>Send</button></form></section><div id="chat-right"></div></div><section id="profile" hidden><h2>Your player profile</h2><form id="profileForm"><label>GrowID<input id="growid" maxlength="24" required></label><button>Save profile</button></form></section><section id="post" hidden><h2>Post an offer</h2><form id="offerForm"><label>Item<input id="item" list="catalog" maxlength="120" required><datalist id="catalog"></datalist></label><label>Type<select id="type"><option value="buy">Buying</option><option value="sell">Selling</option></select></label><label>Price per item (BGL)<input id="price" type="number" min=".0001" step=".0001" required></label><label>Quantity<input id="qty" type="number" min="1" max="2147483647" value="1" required></label><label>Duration<select id="duration"><option value="1">24 hours</option><option value="3">3 days</option><option value="7">7 days</option><option value="30">30 days</option></select></label><label>Notes (optional in-game GrowID)<input id="notes" maxlength="300"></label><button>Publish offer</button></form><small>Choose your listing duration. Renew your offers anytime.</small></section><section id="market-panel" hidden><h2 hidden>Active offers</h2><div class="controls"><input id="search" placeholder="Search item, world or GrowID"><select id="filter"><option value="">All offers</option><option value="buy">Buying</option><option value="sell">Selling</option></select><select id="sort"><option value="new">Newest</option><option value="best">Best price</option><option value="low">Lowest price</option><option value="high">Highest price</option></select><button class="secondary" id="refresh">Refresh</button></div><div id="offers" aria-live="polite">Loading…</div></section><section id="mine" hidden><h2>My listings</h2><div id="myoffers"></div></section><footer><div class="legal-links"><a href="/terms/">Terms of Use</a><a href="/privacy/">Privacy Policy</a><a href="/fair-play/">Fair Play Policy</a><a href="https://discord.gg/JB4MdrtCdm" rel="noopener noreferrer">Contact &amp; Support</a></div></footer></main><script type="module">
 import { mountNotifications, disconnectPush } from '/assets/notifications.js';
 import { attachChatComposer } from '/assets/chat-composer.js';
