@@ -1,8 +1,10 @@
 const appId = '1578130345008824461';
 const token = process.env.NEPTUNE_DISCORD_BOT_TOKEN;
 const guild = process.env.NEPTUNE_TEST_GUILD_ID?.trim();
+const clearGuild = process.env.NEPTUNE_CLEAR_TEST_GUILD_ID?.trim();
 if (!token) throw new Error('Missing NEPTUNE_DISCORD_BOT_TOKEN');
 if (guild && !/^\d{17,22}$/.test(guild)) throw new Error('Invalid Discord server ID');
+if (clearGuild && !/^\d{17,22}$/.test(clearGuild)) throw new Error('Invalid cleanup server ID');
 const item = { type: 3, name: 'item', description: 'Growtopia item name', required: true, max_length: 100, autocomplete: true };
 const first = {...item,name:'first',description:'First item'};
 const second = {...item,name:'second',description:'Second item'};
@@ -32,4 +34,11 @@ for (const command of commands) {
   }
   console.log('Registered /' + command.name + (guild ? ' in the test server' : ' for server installs') +
     (command.options ? ' with item autocomplete' : ''));
+}
+
+if (clearGuild) {
+ const url='https://discord.com/api/v10/applications/'+appId+'/guilds/'+clearGuild+'/commands';
+ const response=await fetch(url,{method:'PUT',headers:{Authorization:'Bot '+token,'Content-Type':'application/json'},body:'[]',signal:AbortSignal.timeout(10000)});
+ if(!response.ok)throw new Error('Could not remove duplicated test-server commands (HTTP '+response.status+')');
+ console.log('Cleared test-server command overrides for '+clearGuild+'; global commands remain available.');
 }
