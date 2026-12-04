@@ -314,7 +314,7 @@ const accountHeader=mountAccountHeader(db,()=>user,{onSave:async()=>{await sync(
 const playerSettings=mountPlayerSettings(db,()=>user,{onSave:async()=>{await sync();await chatLoad()}});
 const settingsButton=document.createElement('button');settingsButton.type='button';settingsButton.textContent='⚙ Profile';settingsButton.className='bn-auth-btn';settingsButton.hidden=true;settingsButton.onclick=()=>playerSettings.open();document.querySelector('.bn-identity').insertBefore(settingsButton,$('logout'));
 document.addEventListener('bn-profile-updated',()=>chatLoad());
-$('login').onclick=async()=>{try{check(await (window.bnOpenSignIn ? (window.bnOpenSignIn(db,location.href),{error:null}) : await db.auth.signInWithOAuth({provider:'discord',options:{redirectTo:location.href}})))}catch(e){fail(e)}};$('logout').onclick=async()=>{try{await disconnectPush(db);check(await db.auth.signOut());await session()}catch(e){fail(e)}};
+$('login').onclick=async()=>{try{check(await (window.bnOpenSignIn ? (window.bnOpenSignIn(db,location.href),{error:null}) : await db.auth.signInWithOAuth({provider:'discord',options:{redirectTo:location.href}})))}catch(e){fail(e)}};$('logout').onclick=async()=>{try{try{await disconnectPush(db)}catch(pushError){console.warn('Push cleanup failed during sign out:',pushError)}check(await db.auth.signOut());await session()}catch(e){fail(e)}};
 const tradeNotifications = addTradingNotifications(db, {
   anchor: $('chat-layout'),
   catalog: () => catalog,
