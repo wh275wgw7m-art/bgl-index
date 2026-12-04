@@ -55,7 +55,14 @@ async function sprite(r){const id=number(r[13]);const ref=String(r[11]??'').trim
 for(const r of rows){const name=String(r[0]??'').trim(),key=norm(name),old=byName.get(key),price=number(r[1]),unit=String(r[2]??'').trim().toUpperCase(),factor={BGL:1,DL:.01,WL:.0001}[unit],qty=r[4]==null||r[4]===''?1:number(r[4]),bpi=r[5]==null||r[5]===''?6:number(r[5]),sens=number(r[7]);if(!name||name.length>160||counts.get(key)>1||!factor||!(price>0)||!(qty>0)||!(bpi>=1&&bpi<=30)){skipped++;continue}
 const sensitivity=Number.isFinite(sens)&&sens>=0&&sens<=1?sens:old?.sensitivity??1;const denom=1+sensitivity*(6/bpi-1);const base=Number((price*factor/qty/denom).toPrecision(10));if(!(base>=.00000001&&base<=10000)||old&&(base/old.base>3||base/old.base<1/3)){skipped++;continue}
 const s=slug(name);if(!old&&(!s||slugs.has(s))){skipped++;continue}
-const item=old||{name,slug:s,icon:'',category:String(r[3]||'—').slice(0,80),base,sensitivity};const before=JSON.stringify(item);item.base=base;item.sensitivity=sensitivity;if(!item.icon){item.icon=await sprite(r);if(item.icon)icons++;else missing.push(name)}if(!old){items.push(item);byName.set(key,item);slugs.add(s);added++}else if(JSON.stringify(item)!==before)changed++;
+const item=old||{name,slug:s,icon:'',category:String(r[3]||'—').slice(0,80),base,sensitivity};const before=JSON.stringify(item);item.base=base;item.sensitivity=sensitivity;
+const collection=String(r[10]??'').trim();
+if(collection)item.collection=collection;
+if(collection.toLowerCase()==='legendary'){
+ item.tradeable=false;
+ item.priceNote=norm(name)==='whip of truth'?'Untradable legendary item. Recipe cost depends on Legendary Clash medal pushing.':'Untradable legendary item. Displayed price estimates the recipe cost, not a tradable item.';
+}else if(item.priceNote&&item.tradeable===false){delete item.priceNote;delete item.tradeable}
+if(!item.icon){item.icon=await sprite(r);if(item.icon)icons++;else missing.push(name)}if(!old){items.push(item);byName.set(key,item);slugs.add(s);added++}else if(JSON.stringify(item)!==before)changed++;
 }
 for(const item of items){if(item.icon||missing.includes(item.name))continue;const icon=await discover(item.name);if(icon){item.icon=icon;icons++;changed++}else missing.push(item.name)}
 console.log(JSON.stringify({reviewed:rows.length,changed,added,skipped,icons,missing},null,2));if(changed||added)fs.writeFileSync('items.json',JSON.stringify(items,null,2)+'\n');
