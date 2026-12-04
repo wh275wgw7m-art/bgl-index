@@ -53,6 +53,52 @@ export function addTradingNotifications(db, { anchor, catalog, offerCard, loadOf
     channels.insertAdjacentElement('afterend', watch);
     watch.insertAdjacentElement('afterend', requests);
   } else tools.prepend(watch, requests);
+  // Independent floating window: drag its title bar, minimize without losing the thread.
+  const minimize = element('button', '−', 'bn-message-minimize');
+  minimize.type = 'button';
+  minimize.title = 'Minimize messages';
+  minimize.setAttribute('aria-label', 'Minimize messages');
+  minimize.onclick = event => {
+    event.preventDefault();
+    event.stopPropagation();
+    requests.open = false;
+  };
+  requestSummary.append(minimize);
+  const restoreMinimize = new MutationObserver(() => {
+    if (!requestSummary.contains(minimize)) requestSummary.append(minimize);
+  });
+  restoreMinimize.observe(requestSummary, { childList: true });
+  let drag = null;
+  requestSummary.addEventListener('pointerdown', event => {
+    if (!requests.open || event.button !== 0 || event.target.closest('button,a,input')) return;
+    if (matchMedia('(max-width:700px)').matches) return;
+    const rect = requests.getBoundingClientRect();
+    drag = { pointerId:event.pointerId, x:event.clientX, y:event.clientY, left:rect.left, top:rect.top };
+    requestSummary.setPointerCapture(event.pointerId);
+    requests.classList.add('bn-message-dragging');
+  });
+  requestSummary.addEventListener('pointermove', event => {
+    if (!drag || event.pointerId !== drag.pointerId) return;
+    const rect = requests.getBoundingClientRect();
+    const left = Math.max(0,Math.min(innerWidth-rect.width,drag.left+event.clientX-drag.x));
+    const top = Math.max(0,Math.min(innerHeight-rect.height,drag.top+event.clientY-drag.y));
+    requests.style.setProperty('left',left+'px','important');
+    requests.style.setProperty('top',top+'px','important');
+    requests.style.setProperty('right','auto','important');
+    requests.style.setProperty('bottom','auto','important');
+  });
+  const endDrag = () => { drag=null;requests.classList.remove('bn-message-dragging'); };
+  requestSummary.addEventListener('pointerup',endDrag);
+  requestSummary.addEventListener('pointercancel',endDrag);
+  requestSummary.addEventListener('lostpointercapture',endDrag);
+  window.addEventListener('resize', () => {
+    if (!requests.open || matchMedia('(max-width:700px)').matches) return;
+    const rect=requests.getBoundingClientRect();
+    if (rect.right>innerWidth || rect.bottom>innerHeight) {
+      requests.style.setProperty('left',Math.max(0,Math.min(rect.left,innerWidth-rect.width))+'px','important');
+      requests.style.setProperty('top',Math.max(0,Math.min(rect.top,innerHeight-rect.height))+'px','important');
+    }
+  });
   // A floating conversation window never changes the trading columns' dimensions.
   requests.addEventListener('keydown', event => {
     if (event.key === 'Escape' && requests.open) { requests.open = false; requestSummary.focus(); }
