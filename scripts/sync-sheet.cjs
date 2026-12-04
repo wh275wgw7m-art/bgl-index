@@ -56,6 +56,7 @@ for(const r of rows){const name=String(r[0]??'').trim(),key=norm(name),old=byNam
 const sensitivity=Number.isFinite(sens)&&sens>=0&&sens<=1?sens:old?.sensitivity??1;const denom=1+sensitivity*(6/bpi-1);const base=Number((price*factor/qty/denom).toPrecision(10));if(!(base>=.00000001&&base<=10000)||old&&(base/old.base>3||base/old.base<1/3)){skipped++;continue}
 const s=slug(name);if(!old&&(!s||slugs.has(s))){skipped++;continue}
 const item=old||{name,slug:s,icon:'',category:String(r[3]||'—').slice(0,80),base,sensitivity};const before=JSON.stringify(item);item.base=base;item.sensitivity=sensitivity;
+const gameItemId=number(r[13]);if(Number.isSafeInteger(gameItemId)&&gameItemId>0)item.gameItemId=gameItemId;
 const collection=String(r[10]??'').trim();
 if(collection)item.collection=collection;
 if(collection.toLowerCase()==='legendary'){
