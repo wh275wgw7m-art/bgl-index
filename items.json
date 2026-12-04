@@ -1270,5 +1270,21 @@
     "category": "Face",
     "base": 0.3,
     "sensitivity": 1
+  },
+  {
+    "name": "Jack's Hat",
+    "slug": "jack-s-hat",
+    "icon": "",
+    "category": "Hat",
+    "base": 2,
+    "sensitivity": 1
+  },
+  {
+    "name": "Rose Hairpin",
+    "slug": "rose-hairpin",
+    "icon": "",
+    "category": "Hat",
+    "base": 1,
+    "sensitivity": 1
   }
 ]
