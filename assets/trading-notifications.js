@@ -99,6 +99,8 @@ export function addTradingNotifications(db, { anchor, catalog, offerCard, loadOf
       const incoming = row.owner_id === current;
       const contact = contacts.get(incoming ? row.requester_id : row.owner_id);
       const info = element('div', '', 'bn-message-preview');
+      let actionsMenu = null;
+      let heading = null;
       entry.id = 'request-' + row.id;
       if (activeThread === row.id) entry.classList.add('selected');
       if (row.id === highlighted) entry.classList.add('bn-trade-highlighted');
@@ -113,11 +115,11 @@ export function addTradingNotifications(db, { anchor, catalog, offerCard, loadOf
       }));
       if (activeThread === row.id) {
         const thread = element('div', '', 'bn-trade-thread bn-message-active');
-        const heading = element('div', '', 'bn-thread-header');
+        heading = element('div', '', 'bn-thread-header');
         const headInfo = element('div');
         headInfo.append(element('strong', contact || (incoming ? 'Interested player' : 'Offer owner')), element('small', row.item_name + ' · ' + (row.asking_price == null ? 'Price unspecified' : row.asking_price + ' BGL') + ' · ' + row.state));
         heading.append(headInfo);
-        const actionsMenu = element('details', '', 'bn-thread-actions');
+        actionsMenu = element('details', '', 'bn-thread-actions');
         actionsMenu.append(element('summary', 'Actions'));
         thread.append(heading);
         const history = element('div', 'Loading messages…', 'bn-trade-thread-log');
@@ -166,8 +168,7 @@ export function addTradingNotifications(db, { anchor, catalog, offerCard, loadOf
             await loadRequests();
           }));
         }
-        actionsMenu.append(actions);
-        if (activeThread === row.id) heading.append(actionsMenu);
+        if (actionsMenu && heading) { actionsMenu.append(actions); heading.append(actionsMenu); }
       }
       return entry;
     });
