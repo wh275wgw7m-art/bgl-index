@@ -5,7 +5,8 @@
     "icon": "https://cdn.growtopiawiki.com/sprites/13566.png",
     "category": "Chest",
     "base": 220,
-    "sensitivity": 1
+    "sensitivity": 1,
+    "collection": "Neptune"
   },
   {
     "name": "Neptune's Chariot",
@@ -13,7 +14,8 @@
     "icon": "https://cdn.growtopiawiki.com/sprites/11012.png",
     "category": "Feet",
     "base": 220,
-    "sensitivity": 1
+    "sensitivity": 1,
+    "collection": "Neptune"
   },
   {
     "name": "Neptune's Crown",
@@ -21,7 +23,8 @@
     "icon": "https://cdn.growtopiawiki.com/sprites/12188.png",
     "category": "Hat",
     "base": 280,
-    "sensitivity": 1
+    "sensitivity": 1,
+    "collection": "Neptune"
   },
   {
     "name": "Neptune's Pendant",
@@ -29,7 +32,8 @@
     "icon": "https://cdn.growtopiawiki.com/sprites/15520.png",
     "category": "Neck",
     "base": 70,
-    "sensitivity": 1
+    "sensitivity": 1,
+    "collection": "Neptune"
   },
   {
     "name": "Neptune's Trident",
@@ -37,15 +41,17 @@
     "icon": "https://cdn.growtopiawiki.com/sprites/9758.png",
     "category": "Hand",
     "base": 600,
-    "sensitivity": 1
+    "sensitivity": 1,
+    "collection": "Neptune"
   },
   {
     "name": "Neptune's Gauntlet",
     "slug": "neptune-s-gauntlet",
     "icon": "https://cdn.growtopiawiki.com/sprites/16228.png",
-    "category": "—",
+    "category": "Hand",
     "base": 50,
-    "sensitivity": 1
+    "sensitivity": 1,
+    "collection": "Neptune"
   },
   {
     "name": "Phoenix Armor",
@@ -53,7 +59,8 @@
     "icon": "https://cdn.growtopiawiki.com/sprites/11008.png",
     "category": "Shirt",
     "base": 40,
-    "sensitivity": 1
+    "sensitivity": 1,
+    "collection": "Phoenix"
   },
   {
     "name": "Phoenix Crown",
@@ -61,7 +68,8 @@
     "icon": "https://cdn.growtopiawiki.com/sprites/4820.png",
     "category": "Hat",
     "base": 7,
-    "sensitivity": 1
+    "sensitivity": 1,
+    "collection": "Phoenix"
   },
   {
     "name": "Phoenix Feet",
@@ -69,7 +77,8 @@
     "icon": "https://cdn.growtopiawiki.com/sprites/12186.png",
     "category": "Feet",
     "base": 3,
-    "sensitivity": 1
+    "sensitivity": 1,
+    "collection": "Phoenix"
   },
   {
     "name": "Phoenix Hair",
@@ -77,7 +86,8 @@
     "icon": "https://cdn.growtopiawiki.com/sprites/8588.png",
     "category": "Hair",
     "base": 3,
-    "sensitivity": 1
+    "sensitivity": 1,
+    "collection": "Phoenix"
   },
   {
     "name": "Phoenix Mantle",
@@ -85,7 +95,8 @@
     "icon": "https://cdn.growtopiawiki.com/sprites/14600.png",
     "category": "Neck",
     "base": 2.5,
-    "sensitivity": 1
+    "sensitivity": 1,
+    "collection": "Phoenix"
   },
   {
     "name": "Phoenix Pacifier",
@@ -93,7 +104,8 @@
     "icon": "https://cdn.growtopiawiki.com/sprites/2854.png",
     "category": "Hand",
     "base": 2.5,
-    "sensitivity": 1
+    "sensitivity": 1,
+    "collection": "Phoenix"
   },
   {
     "name": "Phoenix Paraglider",
@@ -101,7 +113,8 @@
     "icon": "https://cdn.growtopiawiki.com/sprites/15524.png",
     "category": "—",
     "base": 1.5,
-    "sensitivity": 1
+    "sensitivity": 1,
+    "collection": "Phoenix"
   },
   {
     "name": "Phoenix Scarf",
@@ -109,15 +122,17 @@
     "icon": "https://cdn.growtopiawiki.com/sprites/9730.png",
     "category": "Chest",
     "base": 35,
-    "sensitivity": 1
+    "sensitivity": 1,
+    "collection": "Phoenix"
   },
   {
     "name": "Phoenix Sickles",
     "slug": "phoenix-sickles",
     "icon": "https://cdn.growtopiawiki.com/sprites/13572.png",
-    "category": "—",
+    "category": "Hand",
     "base": 3.5,
-    "sensitivity": 1
+    "sensitivity": 1,
+    "collection": "Phoenix"
   },
   {
     "name": "Phoenix Sword",
@@ -125,7 +140,8 @@
     "icon": "https://cdn.growtopiawiki.com/sprites/6312.png",
     "category": "Hand",
     "base": 3.5,
-    "sensitivity": 1
+    "sensitivity": 1,
+    "collection": "Phoenix"
   },
   {
     "name": "Phoenix Wings",
@@ -133,15 +149,17 @@
     "icon": "https://cdn.growtopiawiki.com/sprites/1674.png",
     "category": "Back",
     "base": 350,
-    "sensitivity": 1
+    "sensitivity": 1,
+    "collection": "Phoenix"
   },
   {
     "name": "Noble Phoenix",
     "slug": "noble-phoenix",
     "icon": "https://cdn.growtopiawiki.com/sprites/16230.png",
-    "category": "—",
+    "category": "Pants",
     "base": 13,
-    "sensitivity": 1
+    "sensitivity": 1,
+    "collection": "Phoenix"
   },
   {
     "name": "Golden Angel Wings",
@@ -149,7 +167,8 @@
     "icon": "https://cdn.growtopiawiki.com/sprites/1460.png",
     "category": "Back",
     "base": 12,
-    "sensitivity": 1
+    "sensitivity": 1,
+    "collection": "Golden"
   },
   {
     "name": "Teeny Golden Wings",
@@ -157,7 +176,8 @@
     "icon": "https://cdn.growtopiawiki.com/sprites/2392.png",
     "category": "Back",
     "base": 10,
-    "sensitivity": 1
+    "sensitivity": 1,
+    "collection": "Golden"
   },
   {
     "name": "Golden Silk Scarf",
@@ -165,7 +185,8 @@
     "icon": "https://cdn.growtopiawiki.com/sprites/10634.png",
     "category": "Chest",
     "base": 11,
-    "sensitivity": 1
+    "sensitivity": 1,
+    "collection": "Golden"
   },
   {
     "name": "Golden Heart Aura",
@@ -173,7 +194,8 @@
     "icon": "https://cdn.growtopiawiki.com/sprites/10644.png",
     "category": "Back",
     "base": 10.5,
-    "sensitivity": 1
+    "sensitivity": 1,
+    "collection": "Golden"
   },
   {
     "name": "Golden Heart Glasses",
@@ -181,7 +203,8 @@
     "icon": "https://cdn.growtopiawiki.com/sprites/4420.png",
     "category": "Face",
     "base": 10.5,
-    "sensitivity": 1
+    "sensitivity": 1,
+    "collection": "Golden"
   },
   {
     "name": "Golden Heart Shirt",
@@ -189,7 +212,8 @@
     "icon": "https://cdn.growtopiawiki.com/sprites/5646.png",
     "category": "Shirt",
     "base": 10,
-    "sensitivity": 1
+    "sensitivity": 1,
+    "collection": "Golden"
   },
   {
     "name": "Golden Heartthrob Helm",
@@ -197,7 +221,8 @@
     "icon": "https://cdn.growtopiawiki.com/sprites/9326.png",
     "category": "Hat",
     "base": 10,
-    "sensitivity": 1
+    "sensitivity": 1,
+    "collection": "Golden"
   },
   {
     "name": "Golden Diaper",
@@ -205,7 +230,8 @@
     "icon": "https://cdn.growtopiawiki.com/sprites/1462.png",
     "category": "Pants",
     "base": 11,
-    "sensitivity": 1
+    "sensitivity": 1,
+    "collection": "Golden"
   },
   {
     "name": "Golden Air Robinsons",
@@ -213,7 +239,8 @@
     "icon": "https://cdn.growtopiawiki.com/sprites/1822.png",
     "category": "Feet",
     "base": 11,
-    "sensitivity": 1
+    "sensitivity": 1,
+    "collection": "Golden"
   },
   {
     "name": "Golden Love Bug",
@@ -221,7 +248,8 @@
     "icon": "https://cdn.growtopiawiki.com/sprites/2394.png",
     "category": "Feet",
     "base": 10,
-    "sensitivity": 1
+    "sensitivity": 1,
+    "collection": "Golden"
   },
   {
     "name": "Golden Pegasus",
@@ -229,7 +257,8 @@
     "icon": "https://cdn.growtopiawiki.com/sprites/4414.png",
     "category": "Feet",
     "base": 10,
-    "sensitivity": 1
+    "sensitivity": 1,
+    "collection": "Golden"
   },
   {
     "name": "Golden Talaria",
@@ -237,7 +266,8 @@
     "icon": "https://cdn.growtopiawiki.com/sprites/5650.png",
     "category": "Feet",
     "base": 10,
-    "sensitivity": 1
+    "sensitivity": 1,
+    "collection": "Golden"
   },
   {
     "name": "Golden Heartbow",
@@ -245,7 +275,8 @@
     "icon": "https://cdn.growtopiawiki.com/sprites/1464.png",
     "category": "Hand",
     "base": 10,
-    "sensitivity": 1
+    "sensitivity": 1,
+    "collection": "Golden"
   },
   {
     "name": "Golden Heartstaff",
@@ -253,7 +284,8 @@
     "icon": "https://cdn.growtopiawiki.com/sprites/7828.png",
     "category": "Hand",
     "base": 9.8,
-    "sensitivity": 1
+    "sensitivity": 1,
+    "collection": "Golden"
   },
   {
     "name": "Golden Heartsword",
@@ -261,7 +293,8 @@
     "icon": "https://cdn.growtopiawiki.com/sprites/7832.png",
     "category": "Hand",
     "base": 9.8,
-    "sensitivity": 1
+    "sensitivity": 1,
+    "collection": "Golden"
   },
   {
     "name": "Golden Stained Glass Scepter",
@@ -269,7 +302,8 @@
     "icon": "https://cdn.growtopiawiki.com/sprites/13136.png",
     "category": "Hand",
     "base": 9.8,
-    "sensitivity": 1
+    "sensitivity": 1,
+    "collection": "Golden"
   },
   {
     "name": "Hovernator Drone - Golden",
@@ -277,7 +311,8 @@
     "icon": "https://cdn.growtopiawiki.com/sprites/7574.png",
     "category": "Hand",
     "base": 240,
-    "sensitivity": 1
+    "sensitivity": 1,
+    "collection": "Golden"
   },
   {
     "name": "Da Vinci Wings",
@@ -293,7 +328,8 @@
     "icon": "https://cdn.growtopiawiki.com/sprites/11666.png",
     "category": "Back",
     "base": 9.8,
-    "sensitivity": 1
+    "sensitivity": 1,
+    "collection": "Golden"
   },
   {
     "name": "Golden Sunset Cape",
@@ -301,7 +337,8 @@
     "icon": "https://cdn.growtopiawiki.com/sprites/9322.png",
     "category": "Back",
     "base": 10,
-    "sensitivity": 1
+    "sensitivity": 1,
+    "collection": "Golden"
   },
   {
     "name": "Nightmare Devil Wings",
@@ -317,7 +354,8 @@
     "icon": "https://cdn.growtopiawiki.com/sprites/1466.png",
     "category": "Chest",
     "base": 10.5,
-    "sensitivity": 1
+    "sensitivity": 1,
+    "collection": "Golden"
   },
   {
     "name": "Ultraviolet Aura",
@@ -325,7 +363,8 @@
     "icon": "https://cdn.growtopiawiki.com/sprites/11050.png",
     "category": "Back",
     "base": 2.5,
-    "sensitivity": 1
+    "sensitivity": 1,
+    "collection": "Ultraviolet"
   },
   {
     "name": "Ultraviolet Sword",
@@ -333,7 +372,8 @@
     "icon": "https://cdn.growtopiawiki.com/sprites/13606.png",
     "category": "—",
     "base": 3,
-    "sensitivity": 1
+    "sensitivity": 1,
+    "collection": "Ultraviolet"
   },
   {
     "name": "Draconic Wings",
@@ -341,7 +381,8 @@
     "icon": "https://cdn.growtopiawiki.com/sprites/5754.png",
     "category": "Back",
     "base": 28,
-    "sensitivity": 1
+    "sensitivity": 1,
+    "collection": "Draconic"
   },
   {
     "name": "Draconic Soul Aura",
@@ -349,7 +390,8 @@
     "icon": "https://cdn.growtopiawiki.com/sprites/10576.png",
     "category": "Chest",
     "base": 5,
-    "sensitivity": 1
+    "sensitivity": 1,
+    "collection": "Draconic"
   },
   {
     "name": "Dancemaster's Crown",
@@ -365,7 +407,8 @@
     "icon": "https://cdn.growtopiawiki.com/sprites/8012.png",
     "category": "Hat",
     "base": 480,
-    "sensitivity": 1
+    "sensitivity": 1,
+    "collection": "IOTM"
   },
   {
     "name": "Astro Shades - Red",
@@ -388,7 +431,7 @@
     "slug": "rayman-s-fist",
     "icon": "https://cdn.growtopiawiki.com/sprites/5480.png",
     "category": "Hand",
-    "base": 100,
+    "base": 95,
     "sensitivity": 1
   },
   {
@@ -405,7 +448,8 @@
     "icon": "https://cdn.growtopiawiki.com/sprites/4242.png",
     "category": "Weather Machine",
     "base": 8,
-    "sensitivity": 1
+    "sensitivity": 1,
+    "collection": "Weather Machines"
   },
   {
     "name": "Fishing Hat",
@@ -421,7 +465,8 @@
     "icon": "https://cdn.growtopiawiki.com/sprites/8006.png",
     "category": "Hat",
     "base": 11,
-    "sensitivity": 1
+    "sensitivity": 1,
+    "collection": "IOTM"
   },
   {
     "name": "Hellfire Horns - Blue",
@@ -429,7 +474,8 @@
     "icon": "https://cdn.growtopiawiki.com/sprites/8008.png",
     "category": "Hat",
     "base": 22,
-    "sensitivity": 1
+    "sensitivity": 1,
+    "collection": "IOTM"
   },
   {
     "name": "Hellfire Horns - Orange",
@@ -437,7 +483,8 @@
     "icon": "https://cdn.growtopiawiki.com/sprites/8010.png",
     "category": "Hat",
     "base": 9,
-    "sensitivity": 1
+    "sensitivity": 1,
+    "collection": "IOTM"
   },
   {
     "name": "Horns of Growganoth",
@@ -453,7 +500,8 @@
     "icon": "https://cdn.growtopiawiki.com/sprites/5088.png",
     "category": "Shirt",
     "base": 3.6,
-    "sensitivity": 1
+    "sensitivity": 1,
+    "collection": "IOTM"
   },
   {
     "name": "Dueling Star Fighter - Imperial Enforcer",
@@ -669,7 +717,10 @@
     "icon": "https://cdn.growtopiawiki.com/sprites/2592.png",
     "category": "Hand",
     "base": 75,
-    "sensitivity": 1
+    "sensitivity": 1,
+    "collection": "Legendary",
+    "tradeable": false,
+    "priceNote": "Untradable legendary item. Displayed price estimates the recipe cost, not a tradable item."
   },
   {
     "name": "Mini-Peng",
@@ -725,7 +776,10 @@
     "icon": "https://cdn.growtopiawiki.com/sprites/7734.png",
     "category": "Back",
     "base": 250,
-    "sensitivity": 1
+    "sensitivity": 0.75,
+    "collection": "Legendary",
+    "tradeable": false,
+    "priceNote": "Untradable legendary item. Displayed price estimates the recipe cost, not a tradable item."
   },
   {
     "name": "Money Aura",
@@ -893,7 +947,8 @@
     "icon": "https://cdn.growtopiawiki.com/sprites/16234.png",
     "category": "—",
     "base": 2,
-    "sensitivity": 1
+    "sensitivity": 1,
+    "collection": "Ultraviolet"
   },
   {
     "name": "Ultraviolet Wings",
@@ -901,7 +956,8 @@
     "icon": "https://cdn.growtopiawiki.com/sprites/14604.png",
     "category": "—",
     "base": 2,
-    "sensitivity": 1
+    "sensitivity": 1,
+    "collection": "Ultraviolet"
   },
   {
     "name": "Draconic Weather Machine - Dragon's Keep",
@@ -909,7 +965,8 @@
     "icon": "https://cdn.growtopiawiki.com/sprites/15150.png",
     "category": "Weather Machine",
     "base": 2,
-    "sensitivity": 1
+    "sensitivity": 1,
+    "collection": "Draconic"
   },
   {
     "name": "Epoch Machine",
@@ -917,7 +974,8 @@
     "icon": "https://cdn.growtopiawiki.com/sprites/5958.png",
     "category": "Weather Machine",
     "base": 2,
-    "sensitivity": 1
+    "sensitivity": 1,
+    "collection": "Weather Machines"
   },
   {
     "name": "Neptune's Weather Machine - Atlantis",
@@ -925,7 +983,8 @@
     "icon": "https://cdn.growtopiawiki.com/sprites/14598.png",
     "category": "Weather Machine",
     "base": 10,
-    "sensitivity": 1
+    "sensitivity": 1,
+    "collection": "Neptune"
   },
   {
     "name": "Weather Machine - Guild",
@@ -933,7 +992,8 @@
     "icon": "https://cdn.growtopiawiki.com/sprites/6280.png",
     "category": "Weather Machine",
     "base": 3,
-    "sensitivity": 1
+    "sensitivity": 1,
+    "collection": "Weather Machines"
   },
   {
     "name": "Alaskan King Crab Crown",
@@ -957,7 +1017,8 @@
     "icon": "https://cdn.growtopiawiki.com/sprites/10926.png",
     "category": "Hat",
     "base": 2.5,
-    "sensitivity": 1
+    "sensitivity": 1,
+    "collection": "Subscribers"
   },
   {
     "name": "Hotpants",
@@ -989,7 +1050,8 @@
     "icon": "https://cdn.growtopiawiki.com/sprites/15910.png",
     "category": "—",
     "base": 1.6,
-    "sensitivity": 1
+    "sensitivity": 1,
+    "collection": "Draconic"
   },
   {
     "name": "Immortal Da Vinci Wings",
@@ -997,7 +1059,8 @@
     "icon": "https://cdn.growtopiawiki.com/sprites/16262.png",
     "category": "Back",
     "base": 1.7,
-    "sensitivity": 0.9
+    "sensitivity": 0.9,
+    "collection": "Immortal"
   },
   {
     "name": "Immortal Swordfish Sword",
@@ -1005,7 +1068,8 @@
     "icon": "https://cdn.growtopiawiki.com/sprites/16258.png",
     "category": "Hand",
     "base": 0.9,
-    "sensitivity": 0.9
+    "sensitivity": 0.9,
+    "collection": "Immortal"
   },
   {
     "name": "Ultraviolet Charm",
@@ -1013,7 +1077,8 @@
     "icon": "https://cdn.growtopiawiki.com/sprites/12190.png",
     "category": "Chest",
     "base": 0.19,
-    "sensitivity": 1
+    "sensitivity": 1,
+    "collection": "Ultraviolet"
   },
   {
     "name": "Draconic Rocket Parasol",
@@ -1021,7 +1086,8 @@
     "icon": "https://cdn.growtopiawiki.com/sprites/7696.png",
     "category": "Hand",
     "base": 1,
-    "sensitivity": 1
+    "sensitivity": 1,
+    "collection": "Draconic"
   },
   {
     "name": "Draconic Soul Cannon",
@@ -1029,7 +1095,8 @@
     "icon": "https://cdn.growtopiawiki.com/sprites/11622.png",
     "category": "Hand",
     "base": 0.3,
-    "sensitivity": 1
+    "sensitivity": 1,
+    "collection": "Draconic"
   },
   {
     "name": "Magic Pearls",
@@ -1037,7 +1104,8 @@
     "icon": "https://cdn.growtopiawiki.com/sprites/16210.png",
     "category": "—",
     "base": 1.9,
-    "sensitivity": 1
+    "sensitivity": 1,
+    "collection": "Pearl"
   },
   {
     "name": "Weather Machine - Balloon Warz",
@@ -1045,7 +1113,8 @@
     "icon": "/assets/item-icons/weather-machine-balloon-warz.png",
     "category": "Weather Machine",
     "base": 1.2,
-    "sensitivity": 0.85
+    "sensitivity": 0.85,
+    "collection": "Weather Machines"
   },
   {
     "name": "Weather Machine - Black Hole",
@@ -1053,7 +1122,8 @@
     "icon": "/assets/item-icons/weather-machine-black-hole.png",
     "category": "Weather Machine",
     "base": 0.45,
-    "sensitivity": 1
+    "sensitivity": 1,
+    "collection": "Weather Machines"
   },
   {
     "name": "Weather Machine - Comet",
@@ -1061,7 +1131,8 @@
     "icon": "/assets/item-icons/weather-machine-comet.png",
     "category": "Weather Machine",
     "base": 0.58,
-    "sensitivity": 1
+    "sensitivity": 1,
+    "collection": "Weather Machines"
   },
   {
     "name": "Weather Machine - Nebula",
@@ -1069,7 +1140,8 @@
     "icon": "/assets/item-icons/weather-machine-nebula.png",
     "category": "Weather Machine",
     "base": 1.4,
-    "sensitivity": 0.9
+    "sensitivity": 0.9,
+    "collection": "Weather Machines"
   },
   {
     "name": "Altair's Hood",
@@ -1093,7 +1165,8 @@
     "icon": "https://cdn.growtopiawiki.com/sprites/11116.png",
     "category": "Hat",
     "base": 0.19,
-    "sensitivity": 1
+    "sensitivity": 1,
+    "collection": "IOTM"
   },
   {
     "name": "Draconic Crown",
@@ -1101,7 +1174,8 @@
     "icon": "https://cdn.growtopiawiki.com/sprites/13068.png",
     "category": "Hat",
     "base": 0.63,
-    "sensitivity": 1
+    "sensitivity": 1,
+    "collection": "Draconic"
   },
   {
     "name": "Haunted Jack O' Lantern",
@@ -1165,7 +1239,10 @@
     "icon": "https://cdn.growtopiawiki.com/sprites/1780.png",
     "category": "Shirt",
     "base": 30,
-    "sensitivity": 1
+    "sensitivity": 1,
+    "collection": "Legendary",
+    "tradeable": false,
+    "priceNote": "Untradable legendary item. Displayed price estimates the recipe cost, not a tradable item."
   },
   {
     "name": "Uranium Necklace",
@@ -1189,7 +1266,8 @@
     "icon": "/assets/item-icons/blades-of-athena.png",
     "category": "Hand",
     "base": 1.3,
-    "sensitivity": 1
+    "sensitivity": 1,
+    "collection": "Halloween 2026"
   },
   {
     "name": "Golden Heart Crystal",
@@ -1197,7 +1275,8 @@
     "icon": "/assets/item-icons/golden-heart-crystal.png",
     "category": "Consumable",
     "base": 11,
-    "sensitivity": 1
+    "sensitivity": 1,
+    "collection": "Golden"
   },
   {
     "name": "Plasma Heart",
@@ -1253,7 +1332,8 @@
     "icon": "https://cdn.growtopiawiki.com/sprites/3696.png",
     "category": "Feet",
     "base": 2.5,
-    "sensitivity": 1
+    "sensitivity": 1,
+    "collection": "Phoenix"
   },
   {
     "name": "Cyber Punk Mask",
@@ -1285,6 +1365,268 @@
     "icon": "https://cdn.growtopiawiki.com/sprites/9642.png",
     "category": "Hat",
     "base": 1,
+    "sensitivity": 1
+  },
+  {
+    "name": "Darkening Hood",
+    "slug": "darkening-hood",
+    "icon": "",
+    "category": "Hat",
+    "base": 0.22,
+    "sensitivity": 0.7,
+    "collection": "Subscribers"
+  },
+  {
+    "name": "Dashing Dolphin Hat",
+    "slug": "dashing-dolphin-hat",
+    "icon": "",
+    "category": "Hat",
+    "base": 0.53,
+    "sensitivity": 0.7,
+    "collection": "Subscribers"
+  },
+  {
+    "name": "Diamond Horn",
+    "slug": "diamond-horn",
+    "icon": "",
+    "category": "Hat",
+    "base": 0.63,
+    "sensitivity": 0.8,
+    "collection": "IOTM"
+  },
+  {
+    "name": "Floatie Crown",
+    "slug": "floatie-crown",
+    "icon": "",
+    "category": "Hat",
+    "base": 0.09,
+    "sensitivity": 0.6
+  },
+  {
+    "name": "Foppy 4.0",
+    "slug": "foppy-4-0",
+    "icon": "",
+    "category": "Hat",
+    "base": 0.056,
+    "sensitivity": 0.6
+  },
+  {
+    "name": "Frangipani",
+    "slug": "frangipani",
+    "icon": "",
+    "category": "Hat",
+    "base": 0.07,
+    "sensitivity": 0.6
+  },
+  {
+    "name": "Medusa's Crown",
+    "slug": "medusa-s-crown",
+    "icon": "",
+    "category": "Hat",
+    "base": 62,
+    "sensitivity": 0.7,
+    "collection": "IOTM"
+  },
+  {
+    "name": "Nocturnal Crown",
+    "slug": "nocturnal-crown",
+    "icon": "",
+    "category": "Hat",
+    "base": 0.155,
+    "sensitivity": 0.65
+  },
+  {
+    "name": "Raccoon Hat",
+    "slug": "raccoon-hat",
+    "icon": "",
+    "category": "Hat",
+    "base": 1.4,
+    "sensitivity": 0.7,
+    "collection": "Subscribers"
+  },
+  {
+    "name": "Royal Nocturnal Crown",
+    "slug": "royal-nocturnal-crown",
+    "icon": "",
+    "category": "Hat",
+    "base": 0.54,
+    "sensitivity": 0.75
+  },
+  {
+    "name": "Shadow Crown",
+    "slug": "shadow-crown",
+    "icon": "",
+    "category": "Hat",
+    "base": 0.3,
+    "sensitivity": 0.8
+  },
+  {
+    "name": "Gross Golden Holiday Sweater",
+    "slug": "gross-golden-holiday-sweater",
+    "icon": "",
+    "category": "Shirt",
+    "base": 0.3,
+    "sensitivity": 0.66
+  },
+  {
+    "name": "Legendary Destroyer",
+    "slug": "legendary-destroyer",
+    "icon": "",
+    "category": "Feet",
+    "base": 60,
+    "sensitivity": 1,
+    "collection": "Legendary",
+    "tradeable": false,
+    "priceNote": "Untradable legendary item. Displayed price estimates the recipe cost, not a tradable item."
+  },
+  {
+    "name": "Legendary Owl",
+    "slug": "legendary-owl",
+    "icon": "",
+    "category": "Face",
+    "base": 170,
+    "sensitivity": 0.75,
+    "collection": "Legendary",
+    "tradeable": false,
+    "priceNote": "Untradable legendary item. Displayed price estimates the recipe cost, not a tradable item."
+  },
+  {
+    "name": "Blue Laser Scimitar",
+    "slug": "blue-laser-scimitar",
+    "icon": "",
+    "category": "Hand",
+    "base": 2.5,
+    "sensitivity": 1
+  },
+  {
+    "name": "Cursed Katana",
+    "slug": "cursed-katana",
+    "icon": "",
+    "category": "Hand",
+    "base": 0.015,
+    "sensitivity": 0.55
+  },
+  {
+    "name": "Green Laser Scimitar",
+    "slug": "green-laser-scimitar",
+    "icon": "",
+    "category": "Hand",
+    "base": 0.8,
+    "sensitivity": 0.7
+  },
+  {
+    "name": "Playful Pitchfork",
+    "slug": "playful-pitchfork",
+    "icon": "",
+    "category": "Hand",
+    "base": 1.3,
+    "sensitivity": 0.82
+  },
+  {
+    "name": "Purple Laser Scimitar",
+    "slug": "purple-laser-scimitar",
+    "icon": "",
+    "category": "Hand",
+    "base": 1.2,
+    "sensitivity": 0.7
+  },
+  {
+    "name": "Red Laser Scimitar",
+    "slug": "red-laser-scimitar",
+    "icon": "",
+    "category": "Hand",
+    "base": 1.2,
+    "sensitivity": 0.7
+  },
+  {
+    "name": "Rok's Fists",
+    "slug": "rok-s-fists",
+    "icon": "",
+    "category": "Hand",
+    "base": 1.2,
+    "sensitivity": 0.6
+  },
+  {
+    "name": "Swordfish Sword",
+    "slug": "swordfish-sword",
+    "icon": "",
+    "category": "Hand",
+    "base": 1.55,
+    "sensitivity": 0.8
+  },
+  {
+    "name": "The Gungnir",
+    "slug": "the-gungnir",
+    "icon": "",
+    "category": "Hand",
+    "base": 0.055,
+    "sensitivity": 1
+  },
+  {
+    "name": "Walking Cane",
+    "slug": "walking-cane",
+    "icon": "",
+    "category": "Hand",
+    "base": 0.4487179487,
+    "sensitivity": 1
+  },
+  {
+    "name": "Worn Obsidian Pickaxe",
+    "slug": "worn-obsidian-pickaxe",
+    "icon": "",
+    "category": "Hand",
+    "base": 0.2571428571,
+    "sensitivity": 1
+  },
+  {
+    "name": "Cloak of Hoveration",
+    "slug": "cloak-of-hoveration",
+    "icon": "",
+    "category": "Back",
+    "base": 0.4857142857,
+    "sensitivity": 1
+  },
+  {
+    "name": "Cursed Heartbreak Wings",
+    "slug": "cursed-heartbreak-wings",
+    "icon": "",
+    "category": "Back",
+    "base": 1.125,
+    "sensitivity": 1
+  },
+  {
+    "name": "Dark Doctor's Cloak",
+    "slug": "dark-doctor-s-cloak",
+    "icon": "",
+    "category": "Back",
+    "base": 1.9,
+    "sensitivity": 1
+  },
+  {
+    "name": "Legendary Wings",
+    "slug": "legendary-wings",
+    "icon": "",
+    "category": "Back",
+    "base": 400,
+    "sensitivity": 0.75,
+    "collection": "Legendary",
+    "tradeable": false,
+    "priceNote": "Untradable legendary item. Displayed price estimates the recipe cost, not a tradable item."
+  },
+  {
+    "name": "Intergalactic Warrior Hair",
+    "slug": "intergalactic-warrior-hair",
+    "icon": "",
+    "category": "Hair",
+    "base": 0.425,
+    "sensitivity": 1
+  },
+  {
+    "name": "Seafoam Hair",
+    "slug": "seafoam-hair",
+    "icon": "",
+    "category": "Hair",
+    "base": 0.39,
     "sensitivity": 1
   }
 ]
