@@ -66,6 +66,44 @@ header.bn-header .bn-identity{position:relative;flex:0 0 auto!important;width:au
 #trade-mobile-nav svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 #bn-guide-launcher{bottom:calc(70px + env(safe-area-inset-bottom,0px))!important;width:44px!important;height:44px!important}
 }
+</style><style id="bn-messages-redesign">
+#trade-requests{margin-top:10px}
+#trade-requests>summary{font-size:17px;font-weight:750;color:#ffda83;cursor:pointer}
+.bn-messages-shell{display:grid;grid-template-columns:minmax(210px,30%) minmax(0,1fr);gap:12px;margin-top:12px;min-height:310px;max-height:610px}
+.bn-messages-inbox{overflow-y:auto;border:1px solid #31596b;background:#082536;border-radius:12px;padding:7px}
+.bn-message-entry{display:flex;align-items:center;gap:7px;padding:10px 7px;border-bottom:1px solid #26495a;border-radius:8px;margin:0}
+.bn-message-entry.selected{background:#173f50;border:1px solid #ba9651}
+.bn-message-preview{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;overflow-wrap:anywhere}
+.bn-message-preview strong{font-size:14px;color:#f2f8fc}
+.bn-message-preview a{font-size:12px;color:#74e1e7}
+.bn-message-preview small,.bn-message-preview div{font-size:11px;color:#b3cbd7}
+.bn-message-entry button{font-size:11px!important;padding:6px 8px!important;min-height:34px!important}
+.bn-messages-conversation{min-width:0;border:1px solid #31596b;background:#082536;border-radius:12px;display:flex;flex-direction:column;overflow:hidden}
+.bn-messages-conversation>p{margin:auto;padding:30px 12px;color:#a9c5d2;text-align:center}
+.bn-message-active{display:flex;flex-direction:column;flex:1;min-height:0;padding:0!important;border:0!important;background:transparent!important}
+.bn-thread-header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px;border-bottom:1px solid #31596b}
+.bn-thread-header>div:first-child{display:flex;flex-direction:column;gap:3px;min-width:0;overflow-wrap:anywhere}
+.bn-thread-header strong{font-size:15px;color:#ffda83}.bn-thread-header small{font-size:11px;color:#afcad5}
+.bn-thread-actions{position:relative;flex:none}.bn-thread-actions summary{cursor:pointer;font-size:12px;color:#ffda83;border:1px solid #527d8c;border-radius:8px;padding:7px 9px}
+.bn-thread-actions .bn-trade-actions{position:absolute;right:0;top:100%;background:#0b2b3b;border:1px solid #527d8c;padding:8px;z-index:4;border-radius:9px;min-width:120px}
+.bn-trade-thread-log{display:flex;flex-direction:column;gap:9px;overflow-y:auto;flex:1;min-height:140px;padding:13px!important;max-height:none!important}
+.bn-message-bubble{align-self:flex-start;max-width:78%;background:#173a4a;border:1px solid #31596b;border-radius:13px 13px 13px 4px;padding:9px 12px;overflow-wrap:anywhere}
+.bn-message-bubble.self{align-self:flex-end;background:#205268;border-color:#387d8e;border-radius:13px 13px 4px 13px}
+.bn-message-bubble strong{font-size:11px;color:#ffda83}.bn-message-bubble small{font-size:10px;color:#a9cbd9}.bn-message-bubble div{margin-top:4px;white-space:pre-wrap;font-size:13px}
+.bn-thread-composer{display:flex;align-items:end;gap:8px;padding:10px;border-top:1px solid #31596b;margin:0!important}
+.bn-thread-composer textarea{flex:1;min-width:0;resize:vertical;max-height:130px;font-size:16px!important}
+.bn-thread-composer button{flex:none;min-height:44px!important}
+@media(max-width:700px){
+.bn-messages-shell{display:flex;flex-direction:column;max-height:none;min-height:0}
+.bn-messages-inbox{display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;min-height:72px}
+.bn-message-entry{flex:0 0 185px;border:1px solid #31596b;padding:7px}
+.bn-messages-conversation{min-height:300px;max-height:calc(100dvh - 180px)}
+.bn-trade-thread-log{min-height:190px}
+.bn-message-bubble{max-width:90%}
+.bn-thread-header{padding:9px}
+.bn-thread-composer{padding:7px;gap:5px}
+.bn-thread-composer button{padding:8px!important}
+}
 </style></head><body><main><header class="bn-header"><a class="bn-back" href="/">‹ Main Site</a><div class="bn-brand"><img src="/assets/neptune-emblem.svg" alt=""><span><span class="bn-brand-name">BUY<b>NEPTUNE</b></span><small class="bn-subtitle">TRADING HUB</small></span></div><div class="bn-identity"><span class="bn-user" id="username" hidden></span><button class="bn-auth-btn" id="login">Continue with Discord</button><button class="bn-auth-btn" id="logout" hidden>Sign out</button></div></header><div class="hero"><h2 id="welcome">Welcome to Atlantis</h2><p>Trade, buy and sell Growtopia items with the BUYNEPTUNE community.</p><small>Complete trades in-game. No payments or escrow. Asking prices are not verified trades.</small></div><p id="message" role="status"></p><div id="chat-layout"><section id="chat-side"><h2>Channels</h2><nav id="chat-channels"></nav><h3>Trading rules</h3><p>Trade in-game only. No real money or escrow. Be respectful. Trade contact names are not verified in-game identities.</p><a href="/fair-play/">Full rules</a><p id="chat-online">Online count unavailable</p></section><section id="chat-main"><h2 id="chat-title">General Chat</h2><p id="chat-status" role="status">Connecting…</p><div id="chat-log" role="log" aria-live="polite"></div><form id="chat-form"><textarea id="chat-input" rows="1" maxlength="500" placeholder="Type a message…" aria-label="Message" disabled required></textarea><button id="chat-send" disabled>Send</button></form></section><div id="chat-right"></div></div><section id="profile" hidden><h2>Your player profile</h2><form id="profileForm"><label>GrowID<input id="growid" maxlength="24" required></label><button>Save profile</button></form></section><section id="post" hidden><h2>Post an offer</h2><form id="offerForm"><label>Item<input id="item" list="catalog" maxlength="120" required><datalist id="catalog"></datalist></label><label>Type<select id="type"><option value="buy">Buying</option><option value="sell">Selling</option></select></label><label>Price per item (BGL)<input id="price" type="number" min=".0001" step=".0001" required></label><label>Quantity<input id="qty" type="number" min="1" max="2147483647" value="1" required></label><label>Duration<select id="duration"><option value="1">24 hours</option><option value="3">3 days</option><option value="7">7 days</option><option value="30">30 days</option></select></label><label>Notes (optional in-game GrowID)<input id="notes" maxlength="300"></label><button>Publish offer</button></form><small>Choose your listing duration. Renew your offers anytime.</small></section><section id="market-panel" hidden><h2 hidden>Active offers</h2><div class="controls"><input id="search" placeholder="Search item, world or GrowID"><select id="filter"><option value="">All offers</option><option value="buy">Buying</option><option value="sell">Selling</option></select><select id="sort"><option value="new">Newest</option><option value="best">Best price</option><option value="low">Lowest price</option><option value="high">Highest price</option></select><button class="secondary" id="refresh">Refresh</button></div><div id="offers" aria-live="polite">Loading…</div></section><section id="mine" hidden><h2>My listings</h2><div id="myoffers"></div></section><footer><div class="legal-links"><a href="/terms/">Terms of Use</a><a href="/privacy/">Privacy Policy</a><a href="/fair-play/">Fair Play Policy</a><a href="https://discord.gg/JB4MdrtCdm" rel="noopener noreferrer">Contact &amp; Support</a></div></footer></main><script type="module">
 import { mountNotifications, disconnectPush } from '/assets/notifications.js';
 import { attachChatComposer } from '/assets/chat-composer.js';
