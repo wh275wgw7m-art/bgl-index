@@ -14,7 +14,7 @@ function total(){return currency()+num(balances?.worlds_bgl||0)+itemValue()}
 function el(tag,text='',className=''){const n=document.createElement(tag);n.textContent=text;if(className)n.className=className;return n}
 function validate(values){if(!values.every(safe))throw Error('Enter valid nonnegative values (up to 100,000,000).')}
 const accountHeader=mountAccountHeader(db,()=>user);
-function showUser(){accountHeader.refresh();const logged=!!user;$('gate').hidden=logged;$('vault').hidden=!logged;$('login').hidden=logged;$('logout').hidden=!logged;$('username').hidden=!logged;$('username').textContent=user?(user.user_metadata?.custom_claims?.global_name||user.user_metadata?.full_name||user.user_metadata?.name||'My Portfolio'):'My Portfolio';}
+function showUser(){accountHeader.refresh();const logged=!!user;$('gate').hidden=logged;$('vault').hidden=!logged;$('login').hidden=logged;$('logout').hidden=!logged;$('username').hidden=!logged;if(!logged)$('username').textContent='My Portfolio';}
 async function signIn(){check(await db.auth.signInWithOAuth({provider:'discord',options:{redirectTo:location.origin+'/vault/'}}))}
 $('login').onclick=$('gate-login').onclick=()=>signIn().catch(err);
 $('logout').onclick=async()=>{try{await disconnectPush(db);check(await db.auth.signOut());user=null;holdings=[];goals=[];balances=null;snapshots=[];showUser();note('Signed out. Your saved portfolio remains private in your account.')}catch(e){err(e)}};
