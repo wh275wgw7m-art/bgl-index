@@ -1,6 +1,8 @@
 name: 30-minute Eldorado BPI
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '*/30 * * * *'
   push:
     paths:
       - '.github/workflows/bpi.yml'
@@ -67,8 +69,17 @@ jobs:
                 const pages=Math.ceil(total/8);
                 if(i>=pages) break;
                 if(i===10) throw Error('Pagination limit');
-                const next=page.getByText(String(i+1),{exact:true});
-                if(await next.count()!==1) throw Error('Ambiguous next page '+(i+1));
+                const candidates=page.getByRole('button',{name:String(i+1),exact:true});
+                const links=page.getByRole('link',{name:String(i+1),exact:true});
+                let next=null;
+                for(const group of [candidates,links]){
+                  for(let n=0;n<await group.count();n++){
+                    const el=group.nth(n);
+                    if(await el.isVisible() && await el.isEnabled()){next=el;break}
+                  }
+                  if(next)break;
+                }
+                if(!next) throw Error('Pagination button unavailable for page '+(i+1));
                 await next.click({timeout:10000});
                 await page.waitForTimeout(3000);
               }
