@@ -1,5 +1,55 @@
 /* BUYNEPTUNE universal page guide: navigation and truthful feature tips, not an AI chatbot. */
 (()=>{'use strict';
+
+// Unified compact footer across BUYNEPTUNE pages.
+function installFooter(){
+  const footers=[...document.querySelectorAll('footer')].filter(f=>f.querySelector('.legal-links'));
+  if(!footers.length)return;
+  if(!document.getElementById('bn-unified-footer-style')){
+    const style=document.createElement('style');style.id='bn-unified-footer-style';
+    style.textContent=`
+      footer.bn-unified-footer{box-sizing:border-box!important;margin:18px 0 12px!important;padding:16px 18px!important;border:1px solid #36596b!important;border-top:2px solid #b9964d!important;border-radius:14px!important;background:linear-gradient(125deg,rgba(5,25,39,.96),rgba(8,35,51,.94))!important;color:#d7e5ee!important;box-shadow:0 8px 22px #00152255!important;text-align:left!important;max-width:100%!important}
+      .bn-unified-footer .bn-footer-head,.bn-unified-footer .bn-footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+      .bn-unified-footer .bn-footer-brand{display:flex;align-items:center;gap:10px}
+      .bn-unified-footer .bn-footer-mark{width:38px;height:38px;border:1px solid #b9964d;border-radius:10px;display:grid;place-items:center;color:#f1c976;background:#12394a;font-size:23px}
+      .bn-unified-footer .bn-footer-brand strong{display:block;font-size:14px;letter-spacing:.06em;color:#f3ce82}
+      .bn-unified-footer .bn-footer-brand small,.bn-unified-footer .bn-footer-tag,.bn-unified-footer .bn-footer-bottom{font-size:11px;color:#9bb6c7}
+      .bn-unified-footer .bn-footer-divider{height:1px;background:#315166;margin:12px 0}
+      .bn-unified-footer .legal-links{display:flex!important;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 22px;margin:0!important;padding:0!important}
+      .bn-unified-footer .legal-links a{display:inline-flex;align-items:center;gap:7px;color:#d7e5ee!important;font-size:12px;text-decoration:none!important;white-space:nowrap;padding:5px 2px}
+      .bn-unified-footer .legal-links a:hover,.bn-unified-footer .legal-links a:focus-visible{color:#ffda83!important;text-decoration:underline!important}
+      .bn-unified-footer .bn-footer-link-icon{color:#e9c374;font-size:15px}
+      .bn-unified-footer .bn-footer-bottom{line-height:1.5}
+      @media(max-width:600px){footer.bn-unified-footer{padding:13px 12px!important;margin:12px 0 84px!important}.bn-unified-footer .bn-footer-tag{display:none}.bn-unified-footer .legal-links{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 9px}.bn-unified-footer .legal-links a{white-space:normal;font-size:11px}.bn-unified-footer .bn-footer-bottom{font-size:10px;gap:5px}}
+    `;
+    document.head.append(style);
+  }
+  const icons=['▤','♙','♢','✉'];
+  for(const footer of footers){
+    if(footer.classList.contains('bn-unified-footer'))continue;
+    const existing=footer.querySelector('.legal-links');
+    const links=[...existing.querySelectorAll('a')].map((a,i)=>({href:a.getAttribute('href'),label:a.textContent.trim(),target:a.getAttribute('target'),rel:a.getAttribute('rel'),icon:icons[i]||'•'}));
+    footer.classList.add('bn-unified-footer');
+    footer.replaceChildren();
+    const head=document.createElement('div');head.className='bn-footer-head';
+    const brand=document.createElement('div');brand.className='bn-footer-brand';
+    const mark=document.createElement('span');mark.className='bn-footer-mark';mark.textContent='♆';mark.setAttribute('aria-hidden','true');
+    const brandText=document.createElement('span');brandText.innerHTML='<strong>BUYNEPTUNE</strong><small>Growtopia Market Tracker</small>';
+    brand.append(mark,brandText);
+    const tag=document.createElement('span');tag.className='bn-footer-tag';tag.textContent='Independent fan-made platform';
+    head.append(brand,tag);
+    const nav=document.createElement('nav');nav.className='legal-links';nav.setAttribute('aria-label','Legal and support');
+    for(const item of links){const a=document.createElement('a');a.href=item.href;a.textContent=item.label;if(item.target)a.target=item.target;if(item.rel)a.rel=item.rel;const icon=document.createElement('span');icon.className='bn-footer-link-icon';icon.setAttribute('aria-hidden','true');icon.textContent=item.icon;a.prepend(icon);nav.append(a)}
+    const bottom=document.createElement('div');bottom.className='bn-footer-bottom';
+    const copy=document.createElement('span');copy.textContent='© '+new Date().getFullYear()+' BUYNEPTUNE · All rights reserved';
+    const disclaimer=document.createElement('span');disclaimer.textContent='Not affiliated with Ubisoft or Growtopia';
+    bottom.append(copy,disclaimer);
+    const rule=()=>{const d=document.createElement('div');d.className='bn-footer-divider';return d};
+    footer.append(head,rule(),nav,rule(),bottom);
+  }
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',installFooter,{once:true});else installFooter();
+
 if(document.getElementById('bn-guide'))return;
 const path=location.pathname;
 const section=path.startsWith('/vault/')?'vault':path.startsWith('/trading/')?'trading':path.startsWith('/alerts/')?'alerts':path.startsWith('/items/')?'item':path.startsWith('/terms/')||path.startsWith('/privacy/')||path.startsWith('/fair-play/')?'legal':'market';
