@@ -1497,7 +1497,7 @@
   {
     "name": "Darkening Hood",
     "slug": "darkening-hood",
-    "icon": "",
+    "icon": "/assets/item-icons/darkening-hood.png",
     "category": "Hat",
     "base": 0.22,
     "sensitivity": 0.7,
@@ -1507,7 +1507,7 @@
   {
     "name": "Dashing Dolphin Hat",
     "slug": "dashing-dolphin-hat",
-    "icon": "",
+    "icon": "/assets/item-icons/dashing-dolphin-hat.png",
     "category": "Hat",
     "base": 0.53,
     "sensitivity": 0.7,
@@ -1517,7 +1517,7 @@
   {
     "name": "Diamond Horn",
     "slug": "diamond-horn",
-    "icon": "",
+    "icon": "/assets/item-icons/diamond-horn.png",
     "category": "Hat",
     "base": 0.63,
     "sensitivity": 0.8,
@@ -1527,7 +1527,7 @@
   {
     "name": "Floatie Crown",
     "slug": "floatie-crown",
-    "icon": "",
+    "icon": "/assets/item-icons/floatie-crown.png",
     "category": "Hat",
     "base": 0.09,
     "sensitivity": 0.6,
@@ -1536,7 +1536,7 @@
   {
     "name": "Foppy 4.0",
     "slug": "foppy-4-0",
-    "icon": "",
+    "icon": "/assets/item-icons/foppy-4-0.png",
     "category": "Hat",
     "base": 0.056,
     "sensitivity": 0.6,
@@ -1545,7 +1545,7 @@
   {
     "name": "Frangipani",
     "slug": "frangipani",
-    "icon": "",
+    "icon": "/assets/item-icons/frangipani.png",
     "category": "Hat",
     "base": 0.07,
     "sensitivity": 0.6,
@@ -1554,7 +1554,7 @@
   {
     "name": "Medusa's Crown",
     "slug": "medusa-s-crown",
-    "icon": "",
+    "icon": "/assets/item-icons/medusa-s-crown.png",
     "category": "Hat",
     "base": 62,
     "sensitivity": 0.7,
@@ -1564,7 +1564,7 @@
   {
     "name": "Nocturnal Crown",
     "slug": "nocturnal-crown",
-    "icon": "",
+    "icon": "/assets/item-icons/nocturnal-crown.png",
     "category": "Hat",
     "base": 0.155,
     "sensitivity": 0.65,
@@ -1573,7 +1573,7 @@
   {
     "name": "Raccoon Hat",
     "slug": "raccoon-hat",
-    "icon": "",
+    "icon": "/assets/item-icons/raccoon-hat.png",
     "category": "Hat",
     "base": 1.4,
     "sensitivity": 0.7,
@@ -1583,7 +1583,7 @@
   {
     "name": "Royal Nocturnal Crown",
     "slug": "royal-nocturnal-crown",
-    "icon": "",
+    "icon": "/assets/item-icons/royal-nocturnal-crown.png",
     "category": "Hat",
     "base": 0.54,
     "sensitivity": 0.75,
@@ -1592,7 +1592,7 @@
   {
     "name": "Shadow Crown",
     "slug": "shadow-crown",
-    "icon": "",
+    "icon": "/assets/item-icons/shadow-crown.png",
     "category": "Hat",
     "base": 0.3,
     "sensitivity": 0.8,
@@ -1601,7 +1601,7 @@
   {
     "name": "Gross Golden Holiday Sweater",
     "slug": "gross-golden-holiday-sweater",
-    "icon": "",
+    "icon": "/assets/item-icons/gross-golden-holiday-sweater.png",
     "category": "Shirt",
     "base": 0.3,
     "sensitivity": 0.66,
@@ -1610,7 +1610,7 @@
   {
     "name": "Legendary Destroyer",
     "slug": "legendary-destroyer",
-    "icon": "",
+    "icon": "/assets/item-icons/legendary-destroyer.png",
     "category": "Feet",
     "base": 60,
     "sensitivity": 1,
@@ -1622,7 +1622,7 @@
   {
     "name": "Legendary Owl",
     "slug": "legendary-owl",
-    "icon": "",
+    "icon": "/assets/item-icons/legendary-owl.png",
     "category": "Face",
     "base": 170,
     "sensitivity": 0.75,
@@ -1634,7 +1634,7 @@
   {
     "name": "Blue Laser Scimitar",
     "slug": "blue-laser-scimitar",
-    "icon": "",
+    "icon": "/assets/item-icons/blue-laser-scimitar.png",
     "category": "Hand",
     "base": 2.5,
     "sensitivity": 1,
@@ -1643,7 +1643,7 @@
   {
     "name": "Cursed Katana",
     "slug": "cursed-katana",
-    "icon": "",
+    "icon": "/assets/item-icons/cursed-katana.png",
     "category": "Hand",
     "base": 0.015,
     "sensitivity": 0.55,
@@ -1652,7 +1652,7 @@
   {
     "name": "Green Laser Scimitar",
     "slug": "green-laser-scimitar",
-    "icon": "",
+    "icon": "/assets/item-icons/green-laser-scimitar.png",
     "category": "Hand",
     "base": 0.8,
     "sensitivity": 0.7,
@@ -1661,7 +1661,7 @@
   {
     "name": "Playful Pitchfork",
     "slug": "playful-pitchfork",
-    "icon": "",
+    "icon": "/assets/item-icons/playful-pitchfork.png",
     "category": "Hand",
     "base": 1.3,
     "sensitivity": 0.82,
@@ -1670,7 +1670,7 @@
   {
     "name": "Purple Laser Scimitar",
     "slug": "purple-laser-scimitar",
-    "icon": "",
+    "icon": "/assets/item-icons/purple-laser-scimitar.png",
     "category": "Hand",
     "base": 1.2,
     "sensitivity": 0.7,
@@ -1679,7 +1679,7 @@
   {
     "name": "Red Laser Scimitar",
     "slug": "red-laser-scimitar",
-    "icon": "",
+    "icon": "/assets/item-icons/red-laser-scimitar.png",
     "category": "Hand",
     "base": 1.2,
     "sensitivity": 0.7,
@@ -1688,7 +1688,7 @@
   {
     "name": "Rok's Fists",
     "slug": "rok-s-fists",
-    "icon": "",
+    "icon": "/assets/item-icons/rok-s-fists.png",
     "category": "Hand",
     "base": 1.2,
     "sensitivity": 0.6,
@@ -1697,7 +1697,7 @@
   {
     "name": "Swordfish Sword",
     "slug": "swordfish-sword",
-    "icon": "",
+    "icon": "/assets/item-icons/swordfish-sword.png",
     "category": "Hand",
     "base": 1.55,
     "sensitivity": 0.8,
@@ -1706,7 +1706,7 @@
   {
     "name": "The Gungnir",
     "slug": "the-gungnir",
-    "icon": "",
+    "icon": "/assets/item-icons/the-gungnir.png",
     "category": "Hand",
     "base": 0.055,
     "sensitivity": 1,
@@ -1715,7 +1715,7 @@
   {
     "name": "Walking Cane",
     "slug": "walking-cane",
-    "icon": "",
+    "icon": "/assets/item-icons/walking-cane.png",
     "category": "Hand",
     "base": 0.4487179487,
     "sensitivity": 1,
@@ -1724,7 +1724,7 @@
   {
     "name": "Worn Obsidian Pickaxe",
     "slug": "worn-obsidian-pickaxe",
-    "icon": "",
+    "icon": "/assets/item-icons/worn-obsidian-pickaxe.png",
     "category": "Hand",
     "base": 0.2571428571,
     "sensitivity": 1,
@@ -1733,7 +1733,7 @@
   {
     "name": "Cloak of Hoveration",
     "slug": "cloak-of-hoveration",
-    "icon": "",
+    "icon": "/assets/item-icons/cloak-of-hoveration.png",
     "category": "Back",
     "base": 0.4857142857,
     "sensitivity": 1,
@@ -1742,7 +1742,7 @@
   {
     "name": "Cursed Heartbreak Wings",
     "slug": "cursed-heartbreak-wings",
-    "icon": "",
+    "icon": "/assets/item-icons/cursed-heartbreak-wings.png",
     "category": "Back",
     "base": 1.125,
     "sensitivity": 1,
@@ -1751,7 +1751,7 @@
   {
     "name": "Dark Doctor's Cloak",
     "slug": "dark-doctor-s-cloak",
-    "icon": "",
+    "icon": "/assets/item-icons/dark-doctor-s-cloak.png",
     "category": "Back",
     "base": 1.9,
     "sensitivity": 1,
@@ -1760,7 +1760,7 @@
   {
     "name": "Legendary Wings",
     "slug": "legendary-wings",
-    "icon": "",
+    "icon": "/assets/item-icons/legendary-wings.png",
     "category": "Back",
     "base": 400,
     "sensitivity": 0.75,
@@ -1772,7 +1772,7 @@
   {
     "name": "Intergalactic Warrior Hair",
     "slug": "intergalactic-warrior-hair",
-    "icon": "",
+    "icon": "/assets/item-icons/intergalactic-warrior-hair.png",
     "category": "Hair",
     "base": 0.425,
     "sensitivity": 1,
@@ -1781,7 +1781,7 @@
   {
     "name": "Seafoam Hair",
     "slug": "seafoam-hair",
-    "icon": "",
+    "icon": "/assets/item-icons/seafoam-hair.png",
     "category": "Hair",
     "base": 0.39,
     "sensitivity": 1,
