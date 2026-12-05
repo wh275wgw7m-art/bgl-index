@@ -268,3 +268,50 @@ body #bn-guide #bn-guide-launcher,body:has(.vault-shell) #bn-guide-launcher,body
 #items .item-table tbody tr{height:auto!important}
 #items .item-table tbody td{padding-block:8px!important}
 }
+
+/* Native mobile presentation: shared DOM, mobile-only styling. */
+@media(max-width:700px){
+#home .top-panels{display:flex!important;flex-direction:column!important;gap:12px!important}
+#home .feature-panel,#home .market-panel,#home .bn-community-row>.feed-panel,#home .bn-community-row>.bn-home-chat,#home #items,#view-overview .bn-wealth-card,#view-overview .action-strip,#view-overview .vault-history,#chat-layout #chat-side,#trade-market,#market-panel{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:8px 0!important;min-height:0!important;height:auto!important;max-height:none!important;margin:0!important}
+#home .feature-panel,#home .market-panel,#home .bn-community-row,#home #items{border-top:1px solid #345260!important}
+#home .bn-community-row{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;margin:8px 0!important}
+#home .bn-community-row>section{flex:0 0 auto!important;align-self:stretch!important;min-height:0!important;height:auto!important}
+#home .bn-community-row>.bn-home-chat{border-top:1px solid #345260!important}
+body .bn-compact-panel.bn-compact-closed{display:block!important;min-height:0!important;height:auto!important;max-height:none!important;padding-block:0!important;overflow:hidden!important;flex:0 0 auto!important}
+body .bn-compact-panel.bn-compact-closed>:not(.bn-compact-toggle){display:none!important}
+body #home .bn-compact-panel.bn-compact-closed>:not(.bn-compact-toggle){display:none!important}
+body .bn-compact-panel>.bn-compact-toggle{min-height:48px!important;margin:0!important;padding:4px 0!important;font-size:15px!important}
+#home .bn-item-shortcuts{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important;padding:4px 0!important}
+#home .bn-item-shortcuts>a{flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:4px 0!important;gap:5px!important;text-align:center!important}
+#home .bn-item-shortcuts .bn-icon-tile{width:40px!important;height:40px!important;flex:0 0 40px!important;border-radius:50%!important}
+#home .bn-item-shortcuts .bn-tile-copy strong{font-size:11px!important;text-align:center!important}
+#home .feature-panel .panel-title{margin:0 0 6px!important;gap:6px!important}
+#home .feature-panel .panel-title h2{font-size:18px!important}
+#home .feature-panel .featured-more{margin-left:auto!important}
+#home .feature-panel .bn-feature-controls{margin-left:0!important}
+#home .feature-panel .bn-feature-controls button{width:36px!important;min-width:36px!important;height:44px!important;background:transparent!important;border:0!important;box-shadow:none!important}
+#home .bn-feature-item-wrap{display:block!important;touch-action:pan-y}
+#home #featured{display:block!important;min-height:56px!important}
+#home #featured .feature:not([hidden]){display:flex!important;min-height:56px!important;align-items:center!important;border:0!important;background:#103141!important;border-radius:10px!important}
+#home #featured.bn-native-loading:empty:before{content:'Loading featured item…';display:block;padding:16px;color:#abc4d1;background:#103141;border-radius:10px;font-size:13px}
+#home .feature-panel:has(#featured.bn-native-loading) .feature-links{visibility:hidden!important}
+#home .market-numbers{gap:0!important;margin:4px 0!important}
+#home .market-numbers>div{border:0!important;background:transparent!important;box-shadow:none!important;padding:8px!important;min-height:0!important}
+#home .market-numbers>div svg{display:none!important}
+#home .market-numbers>div strong{font-size:24px!important}
+#home .bn-market-links{gap:0!important}
+#home .bn-market-links>section,#home .bn-market-links>a{border:0!important;border-top:1px solid #345260!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:6px 0!important}
+#home .bn-home-chat-message:not(:last-child){display:none!important}
+#home .bn-home-chat-messages{min-height:0!important;max-height:100px!important;margin:6px 0!important}
+#home .bn-home-chat-body{display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#home .bn-home-chat-footer{padding:6px 0!important}
+#items .bn-mobile-catalog-controls{gap:8px!important}
+#items .bn-mobile-catalog-controls button{border:0!important;border-bottom:1px solid #345260!important;border-radius:0!important;background:transparent!important}
+#items .bn-mobile-catalog-controls~.bn-app-filter{display:none!important}
+#items .item-table td{padding-block:8px!important}
+#chat-channels button,#offer-tabs button,.vault-tabs button{border:0!important;border-bottom:2px solid transparent!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+#chat-channels button:is(.active,[aria-selected=true],[aria-pressed=true]),#offer-tabs button:is(.active,[aria-selected=true],[aria-pressed=true]),.vault-tabs button:is(.active,[aria-selected=true],[aria-pressed=true]){border-bottom-color:#efc36b!important;color:#efc36b!important}
+#chat-layout #chat-side,.vault-tabs{border:0!important;background:transparent!important;box-shadow:none!important}
+#view-overview .stats{border:0!important;border-radius:12px!important}
+#view-overview .bn-wealth-donut{width:min(100%,160px)!important}
+}
