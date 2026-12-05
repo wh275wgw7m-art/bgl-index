@@ -207,3 +207,8 @@
 #bn-notification-popover > a{display:block;flex:none;text-align:center;padding:10px 4px 3px;border-top:1px solid #315365;margin-top:4px;}
 #bn-notification-popover :is(a,button):focus-visible{outline:2px solid #ffda83;outline-offset:2px;}
 #bn-notification-popover .bn-notification-status{font:12px/1.4 system-ui;color:#ffda83;margin:4px 6px;}
+
+/* Notification rows are also rendered in the full history page. */
+.bn-notification-row{position:relative;padding-left:32px;}
+.bn-notification-row > svg.bn-notification-icon{position:absolute;left:9px;top:11px;width:15px!important;height:15px!important;max-width:15px;max-height:15px;display:block;color:#8eaebb;pointer-events:none;}
+.bn-notification-row[data-unread="true"] > svg.bn-notification-icon{color:#ffda83;}
