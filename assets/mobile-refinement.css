@@ -91,3 +91,62 @@ body:has(.vault-tabs) section.hero p{font-size:12px!important;margin:4px 0!impor
 .bn-mobile-menu[hidden]{display:none!important}
 }
 @media(min-width:701px){.bn-mobile-extra,.bn-mobile-menu{display:none!important}}
+
+/* Second pass: consistent spacing, compact controls, safe navigation. */
+@media(max-width:700px){
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
+main,#home{box-sizing:border-box!important;max-width:100%!important;min-width:0!important}
+header.bn-header,#home .site-nav,.bn-catalog-topbar{box-sizing:border-box!important;border-radius:12px!important;min-height:56px!important;padding:7px!important;gap:6px!important;align-items:center!important}
+header.bn-header .bn-brand>span{min-width:0!important;overflow:hidden!important}
+header.bn-header .bn-brand-name{white-space:nowrap!important;font:800 clamp(11px,3.5vw,16px)/1.2 system-ui!important}
+header.bn-header .bn-subtitle{display:none!important}
+header.bn-header .bn-identity:not(.bn-mobile-open):not(.account-open) #username,header.bn-header .bn-identity:not(.bn-mobile-open):not(.account-open) #logout,header.bn-header .bn-identity:not(.bn-mobile-open):not(.account-open) .bn-auth-btn:not(#login){display:none!important}
+header.bn-header .bn-identity.account-open #username,header.bn-header .bn-identity.account-open #logout,header.bn-header .bn-identity.account-open .bn-auth-btn:not(#login):not([hidden]){display:flex!important}
+#trade-account-toggle{width:44px!important;height:44px!important;padding:3px!important;flex:none!important}
+.bn-catalog-topbar{flex-wrap:nowrap!important}
+.bn-catalog-brand{font:800 clamp(11px,3.5vw,16px)/1.2 system-ui!important;min-width:0!important;flex:1 1 0!important;gap:5px!important}
+.bn-catalog-actions{flex:none!important;gap:5px!important}
+.bn-catalog-actions .bn-catalog-return{font-size:0!important;width:44px!important;height:44px!important;display:grid!important;place-items:center!important;padding:0!important}
+.bn-catalog-actions .bn-catalog-return:before{content:'‹';font-size:28px}
+.bn-catalog-actions #bn-catalog-signout{font-size:11px!important;max-width:60px!important;white-space:normal!important}
+#items{padding:12px!important}
+#items #family-tabs{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;max-width:100%!important;gap:6px!important;padding:2px 0!important;scrollbar-width:none}
+#items #family-tabs button{flex:0 0 auto!important;min-height:44px!important;padding:7px 10px!important;font-size:12px!important}
+#items #family-tabs .bn-more-families{margin:0!important}
+#items .toolbar:has(#category){grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;margin:8px 0!important}
+#items .toolbar:has(#category)>*{margin:0!important}
+#items .toolbar:has(#category)>select{padding:6px!important}
+#items .bn-catalog-status{padding:7px!important;gap:6px!important;font-size:11px!important;flex-wrap:wrap!important}
+#items .item-table td{padding:9px 4px!important}
+#items .item-table th{padding:8px 4px!important}
+#items .item-name{gap:6px!important;min-width:0!important}
+#items .item-name img{width:30px!important;height:30px!important}
+#items .bn-item-subtitle{font-size:10px!important}
+#chat-channels{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important}
+#chat-channels button{min-width:0!important;white-space:normal!important;font-size:11px!important;line-height:1.2!important;padding:5px!important}
+#chat-side>#watch-offers:not([open]),#chat-side>#trade-requests:not([open]){flex:1 1 0!important;min-width:0!important}
+#trade-market{padding:10px!important}
+#trade-market .market-head{gap:8px!important;align-items:center!important}
+#trade-market .market-head h2{font-size:19px!important;margin:0!important}
+#desktop-post{font-size:13px!important;min-height:44px!important;padding:8px!important}
+#offer-tabs{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}
+#offer-tabs button{min-width:0!important;font-size:12px!important;min-height:44px!important;padding:6px!important}
+body:has(.vault-tabs) section.hero{background:transparent!important;border:0!important;padding:5px 2px!important;margin:0 0 8px!important;min-height:0!important}
+body:has(.vault-tabs) section.hero .eyebrow,body:has(.vault-tabs) section.hero .hero-mark{display:none!important}
+body:has(.vault-tabs) section.hero h1{font-size:25px!important}
+body:has(.vault-tabs) .vault-tabs{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important}
+body:has(.vault-tabs) .vault-tabs button{min-width:0!important;min-height:44px!important;padding:5px 2px!important;font-size:11px!important}
+#view-overview .stats .stat:not(.primary){padding:10px 5px!important;text-align:center!important;border-right:1px solid #36596b!important}
+#view-overview .stats .stat:last-child{border-right:0!important}
+#view-overview .stats .stat:not(.primary) small{min-height:26px!important;display:block!important}
+#advisorLauncher:not([hidden]){position:fixed!important;bottom:calc(78px + env(safe-area-inset-bottom,0px))!important;right:12px!important;left:auto!important;width:48px!important;height:48px!important;min-width:48px!important;padding:0!important;border-radius:50%!important;display:flex!important;align-items:center!important;justify-content:center!important}
+#advisorLauncher>span:last-child{display:none!important}
+#bn-guide-launcher{display:none!important}
+#bn-guide-panel{bottom:calc(72px + env(safe-area-inset-bottom,0px))!important}
+.bn-mobile-extra{background:#061e2d!important;z-index:990!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;padding:3px 5px calc(3px + env(safe-area-inset-bottom,0px))!important}
+.bn-mobile-extra a,.bn-mobile-extra button{min-width:0!important;min-height:48px!important;margin:0!important;padding:3px!important;box-sizing:border-box!important;font-size:11px!important}
+.bn-mobile-menu button{min-height:44px;text-align:left;background:transparent;border:0;color:#f4d58c;font:600 14px system-ui;padding:12px}
+#home header.hero .hero-copy{padding:10px!important;min-height:0!important}
+#home header.hero .hero-copy h1{font-size:clamp(22px,6vw,29px)!important}
+#home .market-numbers>*{min-width:0!important}
+}
