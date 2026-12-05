@@ -455,7 +455,7 @@ header.bn-header .bn-brand .bn-subtitle{display:block!important;letter-spacing:.
 #bn-mod-history-list{max-height:180px;overflow:auto;margin-top:8px}
 .bn-mod-log-entry{padding:5px 0;border-bottom:1px solid #315064;color:#c5d6dd}
 #bn-mod-delete{border-color:#b66b63!important;color:#ffd2cb!important}
-</style></head><body><style>#bn-launch{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 0%,#14586b,#061c2b 65%,#04131e);color:#f5ce80;text-align:center;font-family:system-ui}
+</style><style>@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:150ms}@media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}</style><script src="/assets/navigation-performance.js?v=1" defer></script></head><body><style>#bn-launch{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 0%,#14586b,#061c2b 65%,#04131e);color:#f5ce80;text-align:center;font-family:system-ui}
 #bn-launch .bn-loader-emblem{position:relative;width:104px;height:104px;margin:0 auto 18px;display:grid;place-items:center}
 #bn-launch .bn-loader-emblem:before{content:'';position:absolute;inset:0;border:1px solid #b9954b55;border-top:2px solid #f6ce7a;border-radius:50%;animation:bn-load-spin 2s linear infinite}
 #bn-launch img{width:76px;height:76px;object-fit:contain}
