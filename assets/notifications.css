@@ -187,3 +187,23 @@
 }
 .bn-notification-row[data-unread="true"]{border-left:2px solid #ffda83}
 .bn-notification-popover [hidden]{display:none!important}
+
+/* Shared dropdown: isolate controls from page-wide link/button styling. */
+#bn-notification-popover {display:flex;flex-direction:column;overflow:hidden;gap:0;padding:10px;box-sizing:border-box;}
+#bn-notification-popover[hidden]{display:none!important}
+#bn-notification-popover .bn-notification-header{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:none;padding:4px 6px 10px;border-bottom:1px solid #315365;}
+#bn-notification-popover .bn-notification-header strong{font:750 16px/1.3 system-ui;color:#e9f8ff;}
+#bn-notification-popover .bn-notification-list{overflow:auto;min-height:0;overscroll-behavior:contain;flex:1 1 auto;}
+#bn-notification-popover .bn-notification-row{position:relative;padding:10px 10px 10px 32px;border-radius:7px;border:0;border-bottom:1px solid #294a59;margin:3px 0 0;background:transparent;}
+#bn-notification-popover .bn-notification-row[data-unread="true"]{background:#103547;border-left:2px solid #ffda83;}
+#bn-notification-popover .bn-notification-row[data-unread="true"]::after{content:"";position:absolute;right:9px;top:13px;width:6px;height:6px;border-radius:50%;background:#ffda83;}
+#bn-notification-popover .bn-notification-row > a,#bn-notification-popover > a,#bn-notification-popover .bn-mark-all{all:unset;box-sizing:border-box;cursor:pointer;}
+#bn-notification-popover .bn-notification-row > a{display:block;padding-right:9px;color:#d8f4fb;font:13px/1.4 system-ui;}
+#bn-notification-popover .bn-notification-row > a:hover strong{text-decoration:underline;}
+#bn-notification-popover .bn-notification-icon{position:absolute;left:9px;top:11px;width:15px;height:15px;color:#8eaebb;}
+#bn-notification-popover [data-unread="true"] .bn-notification-icon{color:#ffda83;}
+#bn-notification-popover .bn-mark-all,#bn-notification-popover > a{color:#ffda83;font:650 12px/1.4 system-ui;}
+#bn-notification-popover .bn-mark-all:disabled{opacity:.45;cursor:default;}
+#bn-notification-popover > a{display:block;flex:none;text-align:center;padding:10px 4px 3px;border-top:1px solid #315365;margin-top:4px;}
+#bn-notification-popover :is(a,button):focus-visible{outline:2px solid #ffda83;outline-offset:2px;}
+#bn-notification-popover .bn-notification-status{font:12px/1.4 system-ui;color:#ffda83;margin:4px 6px;}
