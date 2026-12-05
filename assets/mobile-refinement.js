@@ -23,15 +23,54 @@ if(mq.matches){
 
 document.addEventListener('click',e=>{if(!nav.contains(e.target)&&!menu.contains(e.target)&&!e.target.closest('.bn-app-account'))close();const root=document.querySelector('header.bn-header .bn-identity');if(root&&!root.contains(e.target)){root.classList.remove('bn-mobile-open');root.querySelector('.bn-header-avatar')?.setAttribute('aria-expanded','false')}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){close();document.querySelector('.bn-mobile-open')?.classList.remove('bn-mobile-open')}});
+function compactPanel(panel,key,title,summary){
+ if(!panel)return;
+ let button=panel.querySelector(':scope > .bn-compact-toggle');
+ if(!button){
+  button=document.createElement('button');button.type='button';button.className='bn-compact-toggle';
+  button.innerHTML='<span class="bn-compact-title"></span><span class="bn-compact-summary"></span><span class="bn-compact-arrow" aria-hidden="true">⌄</span>';
+  button.firstChild.textContent=title;
+  let open=false;try{open=localStorage.getItem('bn-compact:'+key)==='1'}catch{}
+  const apply=()=>{panel.classList.toggle('bn-compact-closed',!open);button.setAttribute('aria-expanded',String(open))};
+  button.onclick=()=>{open=!open;apply();try{localStorage.setItem('bn-compact:'+key,open?'1':'0')}catch{}};
+  panel.classList.add('bn-compact-panel');panel.prepend(button);apply();
+ }
+ const label=button.querySelector('.bn-compact-summary'),value=summary();
+ if(label.textContent!==value)label.textContent=value;
+}
+function compact(){
+ const val=id=>document.getElementById(id)?.textContent.trim()||'—';
+ if(location.pathname==='/'){
+ compactPanel(document.querySelector('.market-panel'),'market','Market activity',()=>val('tracked-count')+' items · '+val('bn-home-offers')+' offers');
+ compactPanel(document.querySelector('.bn-sentiment'),'direction','Market direction',()=> '24h estimates');
+ compactPanel(document.querySelector('.feed-panel'),'offers','Latest offers',()=>val('active-count')+' active');
+ }
+ if(location.pathname.startsWith('/vault/')){
+ compactPanel(document.querySelector('.bn-wealth-card'),'wealth','Wealth allocation',()=> 'View breakdown');
+ compactPanel(document.querySelector('.action-strip'),'steps','Your next steps',()=> 'Portfolio guidance');
+ compactPanel(document.querySelector('.vault-history'),'insights','Portfolio insights',()=> 'View details');
+ }
+ const group=document.querySelector('.bn-mobile-catalog-controls');
+ if(group)document.querySelectorAll('#items .bn-app-filter:not(.bn-v4-collection)').forEach(b=>{if(!group.contains(b))b.remove()});
+ const featured=document.querySelector('#featured');
+ if(featured&&location.pathname==='/')for(const f of featured.children){
+  const name=f.querySelector('strong')?.textContent.trim(),img=f.querySelector('img');
+  if(!name||!img||img.complete&&img.naturalWidth>0)continue;
+  const row=[...document.querySelectorAll('#items tbody tr')].find(r=>r.querySelector('.item-name span')?.textContent.trim()===name);
+  const src=row?.querySelector('.item-name img')?.getAttribute('src');
+  if(src&&img.getAttribute('src')!==src)img.src=src;
+ }
+}
 function bind(){
 if(mq.matches){
+compact();
 const hero=document.querySelector('body:has(.vault-tabs) section.hero');
 if(hero&&!hero.querySelector('.bn-app-ai')){const b=document.createElement('button');b.type='button';b.className='bn-app-ai';b.textContent='Neptune AI';b.onclick=()=>document.getElementById('advisorLauncher')?.click();hero.append(b)}
 const notice=document.getElementById('notice');if(notice)notice.classList.toggle('bn-app-ready',/^Private Vault ready/i.test(notice.textContent.trim()));
 const actions=document.querySelector('#bn-catalog-return .bn-catalog-actions');
 if(actions&&!actions.querySelector('.bn-app-account')){const b=document.createElement('button');b.type='button';b.className='bn-app-account';b.setAttribute('aria-label','Account');b.textContent='♙';b.onclick=()=>{const logout=document.getElementById('bn-catalog-signout');const login=document.getElementById('home-login');if(logout&&!logout.hidden){const entry=menu.querySelector('[data-account-action]')||document.createElement('button');entry.type='button';entry.dataset.accountAction='1';entry.textContent='Sign out';entry.onclick=()=>{close();logout.click()};if(!entry.parentNode)menu.append(entry);menu.hidden=false;more.setAttribute('aria-expanded','true')}else login?.click()};actions.append(b)}
 const filter=document.querySelector('#items .toolbar:has(#category)');
-if(filter&&!filter.previousElementSibling?.classList.contains('bn-app-filter')){const b=document.createElement('button');b.type='button';b.className='bn-app-filter';b.textContent='Filters · Sort · Watchlist  ⌄';b.setAttribute('aria-expanded','false');b.onclick=()=>{const open=filter.classList.toggle('bn-app-filters-open');b.setAttribute('aria-expanded',String(open))};filter.before(b)}
+if(filter&&!document.querySelector('#items .bn-app-filter:not(.bn-v4-collection)')){const b=document.createElement('button');b.type='button';b.className='bn-app-filter';b.textContent='Filters · Sort · Watchlist  ⌄';b.setAttribute('aria-expanded','false');b.onclick=()=>{const open=filter.classList.toggle('bn-app-filters-open');b.setAttribute('aria-expanded',String(open))};filter.before(b)}
 for(const id of ['catalog-search','item-search','search']){const el=document.getElementById(id);if(el){if(!el.dataset.originalPlaceholder)el.dataset.originalPlaceholder=el.placeholder;el.placeholder=id==='search'?'Search offers…':'Search any item…'}}
 const toolbar=document.querySelector('#items .toolbar:has(#category)');
 if(toolbar&&!toolbar.dataset.mobileImport){const imp=[...toolbar.querySelectorAll('button')].find(b=>/import browser watchlist/i.test(b.textContent));if(imp){toolbar.dataset.mobileImport='1';const entry=document.createElement('button');entry.type='button';entry.textContent='Import browser watchlist';entry.onclick=()=>{close();imp.click()};menu.append(entry);imp.classList.add('bn-mobile-import-source')}}
