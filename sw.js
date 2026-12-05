@@ -1,6 +1,7 @@
 const offlineCache = 'buyneptune-offline-v1';
-const appCache = 'buyneptune-mobile-shell-v1';
-const routes = new Set(['/','/items/','/trading/','/vault/']);
+const appCache = 'buyneptune-mobile-shell-v2';
+const routes = new Set(['/','/items/','/trading/','/vault/','/alerts/','/notifications/','/install/']);
+const assetCache='buyneptune-static-v2';
 const offlinePage = '/offline.html';
 
 self.addEventListener('install', event => {
@@ -12,13 +13,20 @@ self.addEventListener('activate', event => {
     await Promise.all(keys.filter(key => key.startsWith('buyneptune-offline-') && key !== offlineCache)
       .map(key => caches.delete(key)));
     await Promise.all(keys.filter(key=>key.startsWith('buyneptune-mobile-shell-')&&key!==appCache).map(key=>caches.delete(key)));
+    await Promise.all(keys.filter(k=>k.startsWith('buyneptune-static-')&&k!==assetCache).map(k=>caches.delete(k)));
     await self.clients.claim();
   })());
 });
 self.addEventListener('fetch', event => {
-  if (event.request.mode !== 'navigate' || event.request.method !== 'GET') return;
+  if(event.request.method!=='GET')return;
+  const assetURL=new URL(event.request.url);
+  if(assetURL.origin===self.location.origin && /^\/assets\/[^?]+\.(webp|png|svg|jpg|jpeg|woff2)$/i.test(assetURL.pathname)){
+    const fresh=fetch(event.request).then(async r=>{if(r.ok){try{await (await caches.open(assetCache)).put(event.request,r.clone())}catch{}}return r});
+    event.waitUntil(fresh.catch(()=>{}));event.respondWith(caches.open(assetCache).then(async c=>(await c.match(event.request))||fresh));return;
+  }
+  if (event.request.mode !== 'navigate') return;
   const url=new URL(event.request.url);
-  if(url.origin!==self.location.origin||url.search||!routes.has(url.pathname)||! /Mobile|Android|iPhone|iPad/i.test(event.request.headers.get('user-agent')||'')){
+  if(url.origin!==self.location.origin||url.search||!routes.has(url.pathname)){
     event.respondWith(fetch(event.request).catch(async () => (await caches.match(offlinePage)) || Response.error()));return;
   }
   const fresh=fetch(event.request).then(async response=>{
