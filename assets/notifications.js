@@ -64,6 +64,8 @@ export function notificationRow(row) {
   const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   icon.setAttribute('class', 'bn-notification-icon');
   icon.setAttribute('viewBox', '0 0 24 24');
+  icon.setAttribute('width', '15');
+  icon.setAttribute('height', '15');
   icon.setAttribute('fill', 'none');
   icon.setAttribute('stroke', 'currentColor');
   icon.setAttribute('stroke-width', '1.8');
@@ -96,10 +98,10 @@ export async function markDeepLinkRead(db) {
 export function mountNotifications(db, container) {
   const registration = installPwa();
   if (!container || document.querySelector('.bn-notifications')) return registration;
-  if (!document.querySelector('link[href="/assets/notifications.css?v=unified-20261205"]')) {
+  if (!document.querySelector('link[href="/assets/notifications.css?v=unified-20261205-2"]')) {
     const css = element('link');
     css.rel = 'stylesheet';
-    css.href = '/assets/notifications.css?v=unified-20261205';
+    css.href = '/assets/notifications.css?v=unified-20261205-2';
     document.head.append(css);
   }
 
