@@ -80,3 +80,14 @@ body:has(.vault-tabs) section.hero p{font-size:12px!important;margin:4px 0!impor
 .bn-mobile-menu:not([hidden]){display:grid!important;position:fixed;bottom:calc(64px + env(safe-area-inset-bottom,0px));right:8px;left:8px;z-index:991;background:#092a3b;border:1px solid #b99147;border-radius:12px;padding:8px;gap:4px}
 .bn-mobile-menu a{padding:12px;color:#f4d58c;text-decoration:none;font:600 14px system-ui}
 }
+
+@media(max-width:700px){
+#items .toolbar:has(#category)>button:not([id]){grid-column:1/-1!important;min-height:44px!important}
+#items .toolbar:has(#category)>button[hidden]{display:none!important}
+#home .site-nav>.home-auth:has(#home-login:not([hidden])){width:44px!important}
+#home .home-auth #home-login:not([hidden]){font-size:10px!important;width:44px!important;padding:2px!important}
+#home .site-nav .brand .site-beta{display:none!important}
+#home .site-nav .brand{justify-content:flex-start!important}
+.bn-mobile-menu[hidden]{display:none!important}
+}
+@media(min-width:701px){.bn-mobile-extra,.bn-mobile-menu{display:none!important}}
