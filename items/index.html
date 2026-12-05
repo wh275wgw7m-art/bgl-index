@@ -723,7 +723,7 @@ async function refresh(){if(!user){count.textContent='Sign in to create alerts';
 db.auth.onAuthStateChange((_event,session)=>{user=session?.user||null;sync();setTimeout(()=>refresh().catch(()=>{}),0)});
 try{const response=await fetch('/items.json');if(!response.ok)throw Error('Catalog unavailable');catalog=await response.json();for(const i of catalog){const o=document.createElement('option');o.value=i.slug;o.textContent=i.name;item.append(o)}select($('analytics-search').value);sync()}catch(e){message(e.message)}
 $('bn-quick-alert-form').addEventListener('submit',async e=>{e.preventDefault();if(!user||busy)return;const target=Number($('bn-alert-target').value);if(!catalog.some(i=>i.slug===item.value)||!Number.isFinite(target)||target<=0)return;busy=true;sync();message('');try{const r=await db.from('price_alerts').insert({item_slug:item.value,direction:$('bn-alert-direction').value,target});if(r.error)throw r.error;message('Price alert saved.');$('bn-alert-target').value='';await refresh()}catch(e){message(e.message||'Unable to save alert.')}finally{busy=false;sync()}});
-</script><link rel="stylesheet" href="/assets/mobile-refinement.css?v=compact-5"><script src="/assets/mobile-refinement.js?v=compact-5" defer></script>
+</script><link rel="stylesheet" href="/assets/mobile-refinement.css?v=native-6"><script src="/assets/mobile-refinement.js?v=native-6" defer></script>
 <style id="bn-mobile-home-catalog-v4">
 @media(max-width:700px){
 #home .site-nav{display:grid!important;grid-template-columns:minmax(0,1fr) 44px 44px!important;grid-template-rows:44px!important;justify-content:stretch!important;align-items:center!important;gap:4px!important;position:relative!important;z-index:30!important}
