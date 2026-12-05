@@ -178,14 +178,31 @@ buttonAction('discord-toggle', async () => {
   notice(discordEnabled ? 'Discord DMs disabled.' : 'Discord DMs enabled.');
   await loadSettings();
 });
+const testStatuses = {};
+async function refreshTestStatus(channel) {
+  const owner = user?.id;
+  if (!owner) return;
+  const result = await db.rpc('latest_notification_test_status', {p_channel:channel});
+  if (user?.id !== owner || result.error) return;
+  const data = result.data;
+  const node = testStatuses[channel];
+  node.textContent = data ? data.status + ' — ' + data.detail + ' (attempts: ' + data.attempts + ')' : '';
+  node.style.color = data?.status === 'Delivered' ? '#65d6a0' : data?.status === 'Failed' ? '#ff9292' : '#e2c57a';
+}
 for (const channel of ['push', 'discord']) {
+  const status = element('p', '', 'bn-test-status');
+  status.setAttribute('role','status');
+  $(channel + '-test').after(status);
+  testStatuses[channel] = status;
   buttonAction(channel + '-test', async () => {
     dataOrThrow(await db.rpc('test_notification', { p_channel: channel }));
-    notice('Test queued. Delivery can take several minutes.');
+    notice('Test queued. Expected delivery within 1–2 minutes.');
+    await refreshTestStatus(channel);
     await loadHistory();
     notifyChanged();
   });
 }
+setInterval(() => { if(user) for(const channel of ['push','discord']) refreshTestStatus(channel); }, 10000);
 buttonAction('more', () => loadHistory(true));
 buttonAction('clear-read', async () => {
   if (!user || !confirm('Permanently delete all read notifications?')) return;
@@ -222,7 +239,9 @@ db.auth.onAuthStateChange((_event, session) => {
   $('delivery').hidden = !user;
   $('notification-list').replaceChildren();
   notice(user ? '' : 'Sign in with Discord to see your notification history and manage delivery.');
+  for(const node of Object.values(testStatuses)) node.textContent = '';
   if (!user) return;
+  for(const channel of ['push','discord']) refreshTestStatus(channel);
   setTimeout(() => {
     Promise.all([markDeepLinkRead(db).then(() => loadHistory()), loadSettings()])
       .catch(error => notice(error.message || 'Notification settings are unavailable.'));
