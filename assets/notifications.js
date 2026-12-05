@@ -134,7 +134,12 @@ export function mountNotifications(db, container) {
   const items = element('div', '', 'bn-notification-list');
   const historyLink = element('a', 'View notification history');
   historyLink.href = '/notifications/';
-  panel.append(header, status, items, historyLink);
+  const setup=element('div','','bn-notification-setup');setup.hidden=true;panel.append(header,status,setup,items,historyLink);
+  const style=element('style');style.textContent='.bn-notification-setup{padding:12px;margin:8px 0;border:1px solid #345563;border-radius:9px;background:#123443;display:grid;gap:7px}.bn-notification-setup[hidden],.bn-notification-header [hidden],.bn-notification-popover [hidden]{display:none!important}.bn-notification-setup small{color:#b9d3df}.bn-notification-setup a,.bn-notification-setup button{color:#ffda83;border:1px solid #b69550;border-radius:7px;padding:8px;text-align:center;background:#102f40;font:inherit;cursor:pointer}.bn-notifications.bn-needs-setup .bn-bell:after{content:"";position:absolute;right:5px;top:5px;width:7px;height:7px;border-radius:50%;background:#ffda83}.bn-notifications.bn-has-unread .bn-bell:after{display:none}.bn-notifications .bn-bell{position:relative}';document.head.append(style);
+  let delivery=null,deliveryEpoch=0;
+  async function checkDelivery(){const token=++deliveryEpoch;if(!userId)return;let push=false,discord=false,known=false;try{const reg=await navigator.serviceWorker?.getRegistration('/');const sub=await reg?.pushManager?.getSubscription();if(sub){const r=await db.rpc('has_notification_device',{p_endpoint:sub.endpoint});if(!r.error)push=!!r.data}}catch{}try{const r=await db.from('notification_preferences').select('user_id').eq('user_id',userId).maybeSingle();if(!r.error){discord=!!r.data;known=true}}catch{}if(token!==deliveryEpoch)return;delivery=push||discord?true:known?false:null;renderSetup()}
+  function renderSetup(){setup.replaceChildren();setup.hidden=false;root.classList.toggle('bn-needs-setup',!!userId&&delivery===false);if(!userId){setup.append(element('strong','Never miss a trade or price alert'),element('small','Sign in to receive personalized notifications.'));const b=element('button','Sign in / Register');b.type='button';b.onclick=()=>{setOpen(false);const login=document.querySelector('#home-login,#login,#gate-login');if(login&&!login.hidden)login.click();else location.href='/notifications/'};setup.append(b)}else if(delivery===false){setup.append(element('strong','Enable notifications'),element('small','Receive trade and price alerts.'));const a=element('a','Enable');a.href='/notifications/#delivery';setup.append(a)}else if(delivery===true){const t=element('small','✓ Notifications enabled');t.style.color='#59d99b';setup.append(t)}else setup.hidden=true}
+
   root.append(bell, panel);
   container.append(root);
   if (!topLayer) document.body.append(panel);
@@ -150,9 +155,10 @@ export function mountNotifications(db, container) {
       markAll.disabled = true;
       root.classList.remove('bn-has-unread');
       bell.setAttribute('aria-label', 'Notifications');
-      items.replaceChildren(element('p', 'Sign in to view your notifications.'));
+      markAll.hidden=true;historyLink.hidden=true;items.replaceChildren();renderSetup();
       return;
     }
+    markAll.hidden=false;historyLink.hidden=false;renderSetup();
     const unread = db.from('notifications').select('id', { count: 'exact', head: true }).is('read_at', null);
     const [badge, recent] = await Promise.all([unread, panel.hidden ? null : notificationsQuery(db).limit(5)]);
     if (current !== epoch) return;
@@ -164,7 +170,7 @@ export function mountNotifications(db, container) {
     bell.setAttribute('aria-label', total ? `Notifications, ${total} unread` : 'Notifications');
     if (recent) {
       items.replaceChildren(...(recent.data?.length ? recent.data.map(notificationRow) :
-        [element('p', recent.error ? 'Notification history is unavailable.' : 'You have no notifications yet.')]));
+        [element('p', recent.error ? 'Notification history is unavailable.' : 'You’re all caught up. No new notifications.')]));
     }
   }
 
@@ -214,7 +220,7 @@ export function mountNotifications(db, container) {
     if (!open) return;
     positionPanel();
     if (topLayer) panel.showPopover();
-    refresh().catch(() => {});
+    refresh().catch(() => {});checkDelivery().catch(()=>{});
   }
 
   bell.addEventListener('click', () => setOpen(panel.hidden));
@@ -242,10 +248,10 @@ export function mountNotifications(db, container) {
       root.classList.remove('bn-has-unread');
       epoch++;
     }
-    userId = next;
+    userId = next;if(changed){delivery=null;deliveryEpoch++;renderSetup();}
     setTimeout(() => {
       if (changed && next) markDeepLinkRead(db).catch(() => {});
-      update();
+      update();if(changed&&next)checkDelivery().catch(()=>{});
     }, 0);
   });
   return registration;
