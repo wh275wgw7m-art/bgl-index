@@ -152,3 +152,85 @@ body:has(.vault-tabs) .vault-tabs button{min-width:0!important;min-height:44px!i
 }
 
 @media(max-width:700px){#items .toolbar .bn-mobile-import-source{display:none!important} #items .toolbar:has(#category)>span{font-size:11px!important} }
+
+/* Mobile app presentation v3. No desktop overrides. */
+@media(max-width:700px){
+body{--bn-mobile-surface:#0d2937;--bn-mobile-line:#294653;--bn-mobile-gold:#f0c66e;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))!important}
+main,#home{padding-inline:12px!important}
+#home .site-nav,header.bn-header,#bn-catalog-return.bn-catalog-topbar{display:flex!important;align-items:center!important;flex-wrap:nowrap!important;gap:8px!important;min-height:56px!important;height:56px!important;padding:6px 8px!important;border:0!important;border-radius:10px!important;background:#071e2b!important;box-shadow:none!important;overflow:visible!important}
+#home .site-nav>.brand,header.bn-header .bn-brand,#bn-catalog-return .bn-catalog-brand{flex:1 1 0!important;min-width:0!important;font:800 clamp(12px,3.7vw,16px)/1.2 system-ui!important;white-space:nowrap!important;gap:5px!important}
+#home .site-nav .brand small,header.bn-header .bn-brand small,#bn-catalog-return .bn-catalog-brand span{display:none!important}
+#home .site-nav .brand img,header.bn-header .bn-brand img,#bn-catalog-return .bn-catalog-brand img{width:28px!important;height:28px!important}
+#home .site-nav>.home-auth{order:4!important;flex:0 0 44px!important;width:44px!important;max-width:44px!important;margin:0!important}
+#home .site-nav>.bn-notifications{order:3!important;flex:0 0 44px!important}
+#home .site-nav .mobile-menu-toggle,header.bn-header .bn-back,#bn-catalog-return .bn-catalog-return{display:none!important}
+#home .site-nav .brand{order:1!important}
+#home .site-nav .bn-bell,header.bn-header .bn-bell,#bn-catalog-return .bn-bell,#mobile-profile-toggle,#trade-account-toggle,header.bn-header .bn-header-avatar{width:44px!important;height:44px!important;min-width:44px!important;max-width:44px!important;padding:4px!important;border:0!important;background:transparent!important;box-shadow:none!important;border-radius:50%!important}
+#mobile-profile-toggle::after,#mobile-profile-toggle::before{display:none!important;content:none!important}
+#mobile-profile-toggle img,#trade-account-toggle img{width:34px!important;height:34px!important;object-fit:cover!important;border-radius:50%!important}
+#home #home-login:not([hidden]){font-size:0!important;width:44px!important;height:44px!important;border:0!important;background:transparent!important;position:relative!important}
+#home #home-login:not([hidden])::after{content:'♙';font-size:25px;color:#f0c66e}
+#bn-catalog-return .bn-catalog-actions{width:auto!important;flex:0 0 auto!important}
+#bn-catalog-return #bn-catalog-signout{display:none!important}
+.bn-app-account{display:grid!important;place-items:center;width:44px;height:44px;padding:0!important;border:0!important;background:transparent!important;color:#f0c66e!important;font-size:24px!important}
+#home header.hero{padding:0!important;border:0!important;min-height:0!important}
+#home header.hero .hero-copy{padding:14px!important;border:0!important;min-height:0!important}
+#home header.hero .hero-copy>small,#home header.hero .hero-copy>p,#home header.hero .hero-actions{display:none!important}
+#home header.hero .hero-copy h1{font-size:25px!important;margin:0 0 12px!important}
+#home .bn-item-shortcuts{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important;padding:6px!important;border:0!important;background:transparent!important}
+#home .bn-item-shortcuts>a{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;min-width:0!important;padding:6px 2px!important;gap:5px!important;border:0!important;background:transparent!important;box-shadow:none!important;text-align:center!important}
+#home .bn-item-shortcuts .bn-tile-copy small{display:none!important}
+#home .bn-item-shortcuts .bn-tile-copy strong{font-size:11px!important;white-space:normal!important}
+#home .bn-item-shortcuts .bn-icon-tile{width:40px!important;height:40px!important}
+#home .feature-panel,#home .market-panel,#items,#market-panel,#chat-side,.vault-view>section,.bn-wealth-card{border:1px solid var(--bn-mobile-line)!important;border-radius:12px!important;background:var(--bn-mobile-surface)!important;box-shadow:none!important;padding:12px!important}
+#home .feature-panel .bn-feature-history{display:none!important}
+#home .feature-panel .panel-title{display:flex!important;flex-wrap:wrap!important;gap:6px!important;align-items:center!important}
+#home .feature-panel .panel-title h2{font-size:18px!important}
+#home .feature-panel .bn-feature-controls{margin-left:auto!important}
+#home .market-panel .market-mini-frame{max-height:110px!important;overflow:hidden!important}
+#home .market-panel .market-numbers{margin:6px 0!important}
+#items .bn-catalog-status{border:0!important;background:transparent!important;padding:0!important;margin:4px 0 10px!important}
+#items #family-tabs{margin:8px 0!important}
+#items #family-tabs button{border-radius:20px!important;min-height:36px!important;padding:5px 10px!important}
+#items .toolbar:has(#category){display:none!important}
+#items .toolbar.bn-app-filters-open:has(#category){display:grid!important}
+#items .bn-app-filter{display:flex!important;align-items:center;justify-content:space-between;width:100%;min-height:44px;padding:6px 10px!important;background:transparent!important;border:1px solid var(--bn-mobile-line)!important;color:#d5e6ed!important;border-radius:9px!important;font-size:13px!important}
+#items table td{padding-block:9px!important}
+#items table th{font-size:11px!important}
+#chat-layout #chat-side{display:grid!important;grid-template-columns:1fr 1fr!important;gap:6px!important}
+#chat-side>*{min-width:0!important;max-width:100%!important}
+#chat-side>#chat-channels{grid-column:1/-1!important}
+#chat-side>#watch-offers,#chat-side>#trade-requests{width:100%!important;min-width:0!important;margin:0!important}
+#chat-side>#watch-offers[open]{grid-column:1/-1!important}
+#chat-side>details:not(#watch-offers):not(#trade-requests){grid-column:1/-1!important}
+#chat-side>#watch-offers>summary,#chat-side>#trade-requests>summary{display:flex!important;justify-content:center!important;align-items:center!important;gap:4px!important;font-size:12px!important;white-space:normal!important;min-height:44px!important;padding:6px!important}
+#chat-channels button{border-radius:8px!important;font-size:11px!important;justify-content:center!important;text-align:center!important;gap:4px!important}
+#market-panel .controls{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;gap:6px!important}
+#market-panel .controls #search{grid-column:1/-1!important;width:100%!important}
+#market-panel .controls #sort{width:100%!important}
+#market-panel .controls #refresh{width:auto!important}
+#offers>*,#myoffers>*{max-width:100%!important;box-sizing:border-box!important}
+body:has(.vault-tabs) section.hero{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important}
+body:has(.vault-tabs) section.hero p{display:none!important}
+body:has(.vault-tabs) #notice.bn-app-ready{display:none!important}
+#view-overview{display:flex!important;flex-direction:column!important;gap:12px!important}
+#view-overview[hidden]{display:none!important}
+#view-overview>.stats{order:0!important;margin:0!important}
+#view-overview>.bn-wealth-wide{order:1!important}
+#view-overview>.action-strip{order:2!important}
+#view-overview>.vault-history{order:3!important}
+#view-overview .stats .primary{padding:14px!important}
+#view-overview .stats .primary strong{font-size:clamp(25px,8vw,34px)!important}
+#view-overview .stats .stat:not(.primary) small{font-size:10px!important;min-height:24px!important}
+#view-overview .stats .stat:not(.primary) strong{font-size:clamp(12px,3.7vw,17px)!important}
+body:has(.vault-tabs) #mobile-assistant-dock{display:none!important}
+body #bn-guide #bn-guide-launcher,body:has(.vault-shell) #bn-guide-launcher,body #bn-guide-launcher,#advisorLauncher{display:none!important}
+.bn-app-ai{display:inline-flex!important;align-items:center;justify-content:center;min-height:44px;padding:8px 12px!important;border:0!important;border-radius:9px!important;background:#edc46c!important;color:#092333!important;font:700 12px system-ui!important;white-space:nowrap!important}
+.bn-mobile-extra{height:auto!important;background:#071e2b!important;border-top:1px solid #294653!important;box-shadow:none!important}
+.bn-mobile-extra a,.bn-mobile-extra button{border:0!important;background:transparent!important;border-radius:8px!important}
+.bn-mobile-extra [aria-current],.bn-mobile-extra button[aria-expanded=true]{background:#edc46c16!important;color:#edc46c!important}
+.bn-mobile-menu:not([hidden]){display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;padding:12px!important;border:1px solid #294653!important;border-radius:16px!important;background:#0b2634!important}
+.bn-mobile-menu>a,.bn-mobile-menu>button{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:6px!important;text-align:center!important;min-height:66px!important;padding:8px 3px!important;font-size:11px!important;border:0!important;border-radius:9px!important;background:#153746!important;white-space:normal!important}
+.bn-mobile-menu svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8}
+}
+@media(min-width:701px){.bn-app-account,.bn-app-ai,.bn-app-filter{display:none!important}}
