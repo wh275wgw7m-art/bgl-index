@@ -59,9 +59,18 @@ export function notificationRow(row) {
   const link = element('a');
   link.href = notificationLink(row);
   link.append(element('strong', row.title), element('div', row.body));
-  const time = element('time', new Date(row.created_at).toLocaleString());
+  const time = element('time', new Date(row.created_at).toLocaleString(undefined, { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' }));
   time.dateTime = row.created_at;
-  wrapper.append(link, time);
+  const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  icon.setAttribute('class', 'bn-notification-icon');
+  icon.setAttribute('viewBox', '0 0 24 24');
+  icon.setAttribute('fill', 'none');
+  icon.setAttribute('stroke', 'currentColor');
+  icon.setAttribute('stroke-width', '1.8');
+  icon.setAttribute('aria-hidden', 'true');
+  const kind = String(row.kind || '');
+  icon.innerHTML = /price|alert/i.test(kind) ? '<path d="M3 17l6-6 4 4 8-9m-6 0h6v6"/>' : /trad|message|offer/i.test(kind) ? '<path d="M3 4h18v13H9l-6 4z"/>' : '<circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/>';
+  wrapper.append(icon, link, time);
   return wrapper;
 }
 
@@ -87,10 +96,10 @@ export async function markDeepLinkRead(db) {
 export function mountNotifications(db, container) {
   const registration = installPwa();
   if (!container || document.querySelector('.bn-notifications')) return registration;
-  if (!document.querySelector('link[href="/assets/notifications.css"]')) {
+  if (!document.querySelector('link[href="/assets/notifications.css?v=unified-20261205"]')) {
     const css = element('link');
     css.rel = 'stylesheet';
-    css.href = '/assets/notifications.css';
+    css.href = '/assets/notifications.css?v=unified-20261205';
     document.head.append(css);
   }
 
@@ -112,21 +121,31 @@ export function mountNotifications(db, container) {
   const topLayer = typeof panel.showPopover === 'function';
   if (topLayer) panel.setAttribute('popover', 'manual');
   const title = element('strong', 'Notifications');
-  const items = element('div');
-  const historyLink = element('a', 'Open notification center');
+  const header = element('div', '', 'bn-notification-header');
+  const markAll = element('button', 'Mark all as read', 'bn-mark-all');
+  markAll.type = 'button';
+  markAll.disabled = true;
+  header.append(title, markAll);
+  const status = element('p', '', 'bn-notification-status');
+  status.setAttribute('role', 'status');
+  status.hidden = true;
+  const items = element('div', '', 'bn-notification-list');
+  const historyLink = element('a', 'View notification history');
   historyLink.href = '/notifications/';
-  panel.append(title, items, historyLink);
+  panel.append(header, status, items, historyLink);
   root.append(bell, panel);
   container.append(root);
   if (!topLayer) document.body.append(panel);
 
   let userId;
   let epoch = 0;
+  let marking = false;
 
   async function refresh() {
     const current = ++epoch;
     if (!userId) {
       count.hidden = true;
+      markAll.disabled = true;
       root.classList.remove('bn-has-unread');
       bell.setAttribute('aria-label', 'Notifications');
       items.replaceChildren(element('p', 'Sign in to view your notifications.'));
@@ -137,6 +156,7 @@ export function mountNotifications(db, container) {
     if (current !== epoch) return;
     const total = badge.count || 0;
     count.hidden = !total;
+    markAll.disabled = !total || marking;
     root.classList.toggle('bn-has-unread', total > 0);
     count.textContent = total > 99 ? '99+' : String(total);
     bell.setAttribute('aria-label', total ? `Notifications, ${total} unread` : 'Notifications');
@@ -145,6 +165,24 @@ export function mountNotifications(db, container) {
         [element('p', recent.error ? 'Notification history is unavailable.' : 'You have no notifications yet.')]));
     }
   }
+
+  markAll.addEventListener('click', async () => {
+    if (!userId || marking) return;
+    marking = true;
+    markAll.disabled = true;
+    status.hidden = true;
+    try {
+      const result = await db.rpc('read_notifications', { p_through: new Date().toISOString(), p_id: null });
+      if (result.error) throw result.error;
+      notifyChanged();
+    } catch {
+      status.textContent = 'Could not mark notifications as read. Please try again.';
+      status.hidden = false;
+    } finally {
+      marking = false;
+      refresh().catch(() => {});
+    }
+  });
 
   function positionPanel() {
     if (panel.hidden) return;
