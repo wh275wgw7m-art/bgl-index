@@ -1,4 +1,6 @@
 const offlineCache = 'buyneptune-offline-v1';
+const appCache = 'buyneptune-mobile-shell-v1';
+const routes = new Set(['/','/items/','/trading/','/vault/']);
 const offlinePage = '/offline.html';
 
 self.addEventListener('install', event => {
@@ -9,12 +11,26 @@ self.addEventListener('activate', event => {
     const keys = await caches.keys();
     await Promise.all(keys.filter(key => key.startsWith('buyneptune-offline-') && key !== offlineCache)
       .map(key => caches.delete(key)));
+    await Promise.all(keys.filter(key=>key.startsWith('buyneptune-mobile-shell-')&&key!==appCache).map(key=>caches.delete(key)));
     await self.clients.claim();
   })());
 });
 self.addEventListener('fetch', event => {
   if (event.request.mode !== 'navigate' || event.request.method !== 'GET') return;
-  event.respondWith(fetch(event.request).catch(async () => (await caches.match(offlinePage)) || Response.error()));
+  const url=new URL(event.request.url);
+  if(url.origin!==self.location.origin||url.search||!routes.has(url.pathname)||! /Mobile|Android|iPhone|iPad/i.test(event.request.headers.get('user-agent')||'')){
+    event.respondWith(fetch(event.request).catch(async () => (await caches.match(offlinePage)) || Response.error()));return;
+  }
+  const fresh=fetch(event.request).then(async response=>{
+    if(response.ok&&response.headers.get('content-type')?.includes('text/html')&&!response.redirected){
+      try{await (await caches.open(appCache)).put(url.pathname,response.clone())}catch{}
+    }return response;
+  });
+  event.waitUntil(fresh.then(()=>{},()=>{}));
+  event.respondWith((async()=>{
+    const cached=await (await caches.open(appCache)).match(url.pathname);
+    return cached||fresh.catch(async()=> (await caches.match(offlinePage))||Response.error());
+  })());
 });
 
 function notificationPath(value) {
@@ -59,4 +75,15 @@ self.addEventListener('notificationclick', event => {
     }
     return self.clients.openWindow(url.href);
   })());
+});
+
+self.addEventListener('message',event=>{
+ if(event.data?.type!=='BN_WARM_SHELLS')return;
+ event.waitUntil((async()=>{
+  const cache=await caches.open(appCache);
+  for(const path of routes){
+   if(await cache.match(path))continue;
+   try{const r=await fetch(path,{credentials:'omit'});if(r.ok&&!r.redirected&&r.headers.get('content-type')?.includes('text/html'))await cache.put(path,r)}catch{}
+  }
+ })());
 });
