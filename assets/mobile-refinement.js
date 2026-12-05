@@ -9,14 +9,23 @@ const more=document.createElement('button');more.type='button';more.innerHTML=sv
 const menu=document.createElement('div');menu.className='bn-mobile-menu';menu.hidden=true;
 for(const [label,url] of [['Price alerts','/alerts/'],['Notifications','/notifications/'],['Market trends','/#history'],['Fair Play','/fair-play/']]){const a=document.createElement('a');a.textContent=label;a.href=url;menu.append(a)}
 const guide=document.createElement('button');guide.type='button';guide.textContent='Quick Guide';guide.onclick=()=>{close();document.getElementById('bn-guide-launcher')?.click()};menu.append(guide);
+const menuIcons=['M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9 M10 21h4','M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18 M10 21h4','M3 17l6-6 4 4 8-10','M12 3l8 4v6c0 4-8 8-8 8s-8-4-8-8V7z','M3 5h8v15H3z M13 5h8v15h-8z'];
+[...menu.children].forEach((el,i)=>{const label=el.textContent;el.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+menuIcons[i]+'"/></svg><span></span>';el.lastChild.textContent=label});
 const close=()=>{menu.hidden=true;more.setAttribute('aria-expanded','false')};
 more.onclick=()=>{menu.hidden=!menu.hidden;more.setAttribute('aria-expanded',String(!menu.hidden))};
 document.body.append(nav,menu);
-document.addEventListener('click',e=>{if(!nav.contains(e.target)&&!menu.contains(e.target))close();const root=document.querySelector('header.bn-header .bn-identity');if(root&&!root.contains(e.target)){root.classList.remove('bn-mobile-open');root.querySelector('.bn-header-avatar')?.setAttribute('aria-expanded','false')}});
+document.addEventListener('click',e=>{if(!nav.contains(e.target)&&!menu.contains(e.target)&&!e.target.closest('.bn-app-account'))close();const root=document.querySelector('header.bn-header .bn-identity');if(root&&!root.contains(e.target)){root.classList.remove('bn-mobile-open');root.querySelector('.bn-header-avatar')?.setAttribute('aria-expanded','false')}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){close();document.querySelector('.bn-mobile-open')?.classList.remove('bn-mobile-open')}});
 function bind(){
 if(mq.matches){
-for(const id of ['catalog-search','item-search']){const el=document.getElementById(id);if(el){if(!el.dataset.originalPlaceholder)el.dataset.originalPlaceholder=el.placeholder;el.placeholder='Search any item…'}}
+const hero=document.querySelector('body:has(.vault-tabs) section.hero');
+if(hero&&!hero.querySelector('.bn-app-ai')){const b=document.createElement('button');b.type='button';b.className='bn-app-ai';b.textContent='Neptune AI';b.onclick=()=>document.getElementById('advisorLauncher')?.click();hero.append(b)}
+const notice=document.getElementById('notice');if(notice)notice.classList.toggle('bn-app-ready',/^Private Vault ready/i.test(notice.textContent.trim()));
+const actions=document.querySelector('#bn-catalog-return .bn-catalog-actions');
+if(actions&&!actions.querySelector('.bn-app-account')){const b=document.createElement('button');b.type='button';b.className='bn-app-account';b.setAttribute('aria-label','Account');b.textContent='♙';b.onclick=()=>{const logout=document.getElementById('bn-catalog-signout');const login=document.getElementById('home-login');if(logout&&!logout.hidden){const entry=menu.querySelector('[data-account-action]')||document.createElement('button');entry.type='button';entry.dataset.accountAction='1';entry.textContent='Sign out';entry.onclick=()=>{close();logout.click()};if(!entry.parentNode)menu.append(entry);menu.hidden=false;more.setAttribute('aria-expanded','true')}else login?.click()};actions.append(b)}
+const filter=document.querySelector('#items .toolbar:has(#category)');
+if(filter&&!filter.previousElementSibling?.classList.contains('bn-app-filter')){const b=document.createElement('button');b.type='button';b.className='bn-app-filter';b.textContent='Filters · Sort · Watchlist  ⌄';b.setAttribute('aria-expanded','false');b.onclick=()=>{const open=filter.classList.toggle('bn-app-filters-open');b.setAttribute('aria-expanded',String(open))};filter.before(b)}
+for(const id of ['catalog-search','item-search','search']){const el=document.getElementById(id);if(el){if(!el.dataset.originalPlaceholder)el.dataset.originalPlaceholder=el.placeholder;el.placeholder=id==='search'?'Search offers…':'Search any item…'}}
 const toolbar=document.querySelector('#items .toolbar:has(#category)');
 if(toolbar&&!toolbar.dataset.mobileImport){const imp=[...toolbar.querySelectorAll('button')].find(b=>/import browser watchlist/i.test(b.textContent));if(imp){toolbar.dataset.mobileImport='1';const entry=document.createElement('button');entry.type='button';entry.textContent='Import browser watchlist';entry.onclick=()=>{close();imp.click()};menu.append(entry);imp.classList.add('bn-mobile-import-source')}}
 
