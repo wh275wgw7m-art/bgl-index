@@ -7,7 +7,7 @@ import {
 const db = createClient(dbUrl, dbPublicKey);
 const $ = id => document.getElementById(id);
 const notice = value => { $('notice').textContent = value; };
-const pageSize = 30;
+const pageSize = 20;
 const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
 const appleMobile = /iPad|iPhone|iPod/.test(navigator.userAgent)
   || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -40,6 +40,23 @@ let mentionPush = false;
 let discordEnabled = false;
 let latest;
 
+function historyRow(row) {
+  const wrapper = notificationRow(row);
+  const remove = element('button', 'Delete', 'bn-history-delete');
+  remove.type = 'button';
+  remove.setAttribute('aria-label', 'Delete notification: ' + row.title);
+  remove.onclick = async () => {
+    if (!user || !confirm('Delete this notification?')) return;
+    remove.disabled = true;
+    try {
+      dataOrThrow(await db.from('notifications').delete().eq('id', row.id).eq('user_id', user.id));
+      notifyChanged();
+      await loadHistory();
+    } catch (error) { notice(error.message); remove.disabled = false; }
+  };
+  wrapper.append(remove);
+  return wrapper;
+}
 async function loadHistory(append = false) {
   const epoch = ++listEpoch;
   if (!user) return;
@@ -63,7 +80,7 @@ async function loadHistory(append = false) {
   }
   const page = rows.slice(0, pageSize);
   cursor = page.at(-1);
-  if (page.length) $('notification-list').append(...page.map(notificationRow));
+  if (page.length) $('notification-list').append(...page.map(historyRow));
   else if (!append) $('notification-list').append(element('p', 'No notifications in this view.'));
   $('more').hidden = rows.length <= pageSize;
 }
@@ -170,6 +187,13 @@ for (const channel of ['push', 'discord']) {
   });
 }
 buttonAction('more', () => loadHistory(true));
+buttonAction('clear-read', async () => {
+  if (!user || !confirm('Permanently delete all read notifications?')) return;
+  dataOrThrow(await db.from('notifications').delete().eq('user_id', user.id).not('read_at', 'is', null));
+  notifyChanged();
+  await loadHistory();
+  notice('Read notifications cleared.');
+});
 buttonAction('read-all', async () => {
   if (!latest) return;
   dataOrThrow(await db.rpc('read_notifications', { p_through: latest }));
