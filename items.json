@@ -33,7 +33,7 @@
     "slug": "neptune-s-pendant",
     "icon": "https://cdn.growtopiawiki.com/sprites/15520.png",
     "category": "Neck",
-    "base": 70,
+    "base": 75,
     "sensitivity": 1,
     "collection": "Neptune"
   },
