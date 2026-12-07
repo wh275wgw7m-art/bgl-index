@@ -338,3 +338,45 @@ body #items #catalog-search-wrap{background:#061722!important}
 body #items .item-search-line input,body #home .hero input{background:#102b3a!important}
 body .bn-mobile-extra [aria-current]{border-radius:0!important;box-shadow:inset 0 2px #f0c66e!important;background:transparent!important}
 }
+
+@media(max-width:700px){
+html body header.bn-header{min-height:52px!important;padding:4px 10px!important;gap:4px!important}
+html body header.bn-header .bn-brand-name{font-size:15px!important;letter-spacing:.3px!important;color:#f0c66e!important}
+html body header.bn-header .bn-subtitle{display:none!important}
+html body header.bn-header .bn-identity #login:not([hidden]){font-size:0!important;width:44px!important;height:44px!important;min-height:44px!important;border:0!important;background:transparent!important;box-shadow:none!important;color:#f0c66e!important;padding:10px!important}
+html body header.bn-header .bn-identity #login svg{width:24px;height:24px;stroke:currentColor;fill:none}
+html body #gate:not([hidden]){min-height:0!important;height:auto!important;padding:24px 16px!important;margin:12px 0!important;border:0!important;background:transparent!important;box-shadow:none!important;text-align:center}
+html body #gate h2{font-size:23px!important;line-height:1.25!important;margin:12px 0!important}
+html body #gate p{font-size:13px!important;line-height:1.5!important;margin:10px 0!important}
+html body #gate-login{background:#f0c66e!important;color:#061722!important;border:0!important;width:100%!important;max-width:320px!important;min-height:44px!important}
+.bn-mobile-gate-icon{display:grid;place-items:center;margin:auto;width:56px;height:56px;border-radius:50%;background:#102b3a;color:#f0c66e}
+.bn-mobile-gate-icon svg{width:30px;height:30px;stroke:currentColor;fill:none}
+html body #home .top-panels .market-panel{order:0!important}
+html body #home .top-panels .bn-item-shortcuts{order:-1!important}
+html body #home .top-panels .feature-panel{order:1!important}
+html body #home .market-numbers{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+html body #home .market-numbers>div:first-child{display:block!important}
+html body #home .market-numbers>div{border:0!important;padding:4px!important}
+html body #home .market-numbers strong{font-size:20px!important}
+html body #home .market-numbers small{font-size:10px!important}
+html body #home .bn-highlights a{border:0!important;background:transparent!important;box-shadow:none!important}
+html body #home .bn-community-row{border:0!important;background:transparent!important;padding:0!important}
+html body #home .bn-mobile-catalog-link{display:flex!important;align-items:center;justify-content:space-between;padding:12px 0;color:#f0c66e;text-decoration:none;border-top:1px solid #24404e}
+html body #items .item-table thead th{background:#102b3a!important}
+html body #items .item-table tbody tr{border-color:#24404e!important}
+html body #items .item-table tbody tr:hover{background:transparent!important}
+html body #items .item-table tbody td{padding-block:3px!important}
+html body #items .item-search-line input{min-height:44px!important;padding-block:8px!important}
+html body #chat-layout{gap:8px!important}
+html body #chat-channels button,html body #offer-tabs button{min-height:44px!important;padding:5px!important;font-size:11px!important}
+html body #chat-side>#watch-offers>summary,html body #chat-side>#trade-requests>summary{border:0!important;background:transparent!important;box-shadow:none!important}
+html body #desktop-post{min-height:44px!important;padding:6px 10px!important;font-size:12px!important}
+html body #market-panel .controls #sort,html body #market-panel .controls #refresh{min-height:44px!important;font-size:12px!important}
+html body #offers>p:only-child{text-align:center;padding:18px 8px!important}
+html body.bn-mobile-legal-ready footer.bn-unified-footer{display:none!important}
+html body .bn-mobile-menu:not([hidden]){max-height:65vh;overflow-y:auto}
+html body .bn-mobile-extra a:active,html body .bn-mobile-extra button:active{background:#102b3a!important}
+}
+@media(min-width:701px){.bn-mobile-gate-icon,.bn-mobile-catalog-link,.bn-mobile-login-icon{display:none!important}}
+@media(prefers-reduced-motion:reduce){.bn-mobile-extra *{transition:none!important}}
+@media(max-width:700px){body #home>.bn-mobile-home-catalog{display:none!important}}
