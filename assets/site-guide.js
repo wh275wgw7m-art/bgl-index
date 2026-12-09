@@ -102,6 +102,7 @@ const panel=root.querySelector('#bn-guide-panel'),launcher=root.querySelector('#
 const style=document.createElement('style');style.textContent=`
 #bn-guide #bn-guide-panel{width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 90px);padding:18px;overflow:auto;box-sizing:border-box;background:#082432;border:1px solid #a98b50;border-radius:16px;box-shadow:0 12px 40px #0008;color:#e5f2f6}
 #bn-guide #bn-guide-launcher{border-radius:10px;box-shadow:none}
+#bn-guide #bn-guide-launcher{width:46px;height:46px;min-width:46px;padding:0!important;border-radius:50%!important;display:grid;place-items:center}#bn-guide #bn-guide-launcher .bn-guide-label{display:none!important}
 #bn-guide .bn-guide-head strong{font-size:clamp(17px,3vw,24px);line-height:1.2}
 #bn-guide .bn-guide-head small{font-size:12px;line-height:1.4}
 #bn-guide .bn-guide-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:14px 0}
