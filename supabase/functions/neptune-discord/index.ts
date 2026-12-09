@@ -24,7 +24,7 @@ async function verified(request: Request, body: string) {
   return crypto.subtle.verify('Ed25519', key, hex(signature), encoder.encode(timestamp + body));
 }
 
-type Item = { name: string; slug: string; base: number; sensitivity?: number; icon?: string; category?:string };
+type Item = { name: string; slug: string; base: number; referenceBpi?: number; sensitivity?: number; icon?: string; category?:string };
 type Observation = { kind: string; date: string; price: number };
 type Listing = { offer_type: string; price_bgl: number; quantity: number };
 
@@ -142,7 +142,7 @@ async function answer(command: string, term: string, second=''): Promise<Reply> 
   if (command === 'price') {
     const [quote] = await marketQuotes();
     if (!quote) return message('An item estimate is unavailable until the BGL Index updates.');
-    const estimate = Math.max(0, Number(item.base) * (1 + Number(item.sensitivity ?? 1) * (6 / Number(quote.price) - 1)));
+    const estimate = Math.max(0, Number(item.base) * (1 + Number(item.sensitivity ?? 1) * ((item.referenceBpi ?? 6) / Number(quote.price) - 1)));
     if (!Number.isFinite(estimate)) return message('This item does not have a price estimate yet.');
     return card(title, '**' + number.format(estimate) + ' BGL**\nEstimated item price · Index observed ' + stamp(quote.date),
       'View price history', site + '/items/' + encodeURIComponent(item.slug) + '/', item.icon);
@@ -169,7 +169,7 @@ async function answer(command: string, term: string, second=''): Promise<Reply> 
 
 const cyan=0x25cce4;
 const itemLink=(x:Item)=>site+'/items/'+encodeURIComponent(x.slug)+'/';
-const priceOf=(x:Item,bpi:number)=>Math.max(0,x.base*(1+(x.sensitivity??1)*(6/bpi-1)));
+const priceOf=(x:Item,bpi:number)=>Math.max(0,x.base*(1+(x.sensitivity??1)*((x.referenceBpi??6)/bpi-1)));
 const percent=(n:number)=>(n>0?'+':'')+n.toFixed(2)+'%';
 const trend=(n:number|null)=>n===null?'⚪ Movement unavailable':(n>0?'🟢 ':n<0?'🔴 ':'⚪ ')+percent(n)+' since previous observation';
 function embed(title:string,description:string,fields:{name:string;value:string;inline?:boolean}[]=[],links:{label:string;url:string}[]=[],thumbnail?:string):Reply {
