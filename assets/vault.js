@@ -7,7 +7,7 @@ const $=id=>document.getElementById(id),format=n=>Number(n||0).toLocaleString('e
 let user=null,catalog=[],bySlug=new Map(),balances=null,holdings=[],goals=[],snapshots=[],bpi=6;
 const note=s=>$('notice').textContent=s||'',check=r=>{if(r.error)throw r.error;return r.data},safe=v=>Number.isFinite(v)&&v>=0&&v<=100000000;
 function err(e){const m=e?.message||String(e);note(/relation .* does not exist|schema cache|Could not find the table/i.test(m)?'Vault database is not set up yet. The site owner must run supabase/neptune-vault.sql in the Supabase SQL Editor.':m)}
-function value(i){return i?Math.max(0,num(i.base)*(1+num(i.sensitivity)*(6/bpi-1))):0}
+function value(i){return i?Math.max(0,num(i.base)*(1+num(i.sensitivity)*(Number(i.referenceBpi??6)/bpi-1))):0}
 const currency=()=>num(balances?.bgl||0)+num(balances?.dl||0)/100+num(balances?.wl||0)/10000;
 function itemValue(){return holdings.reduce((s,h)=>s+num(h.quantity)*value(bySlug.get(h.item_slug)),0)}
 function total(){return currency()+num(balances?.worlds_bgl||0)+itemValue()}
