@@ -24,7 +24,8 @@ export function addTradingNotifications(db, { anchor, catalog, offerCard, loadOf
   const linkedOffer = element('div', '', 'bn-linked-offer');
   linkedOffer.hidden = true;
   const watches = element('div');
-  const requestList = element('div');
+  const requestList = element('div', '', 'bn-message-content');
+  requestList.append(element('p','Open Messages to load conversations.'));
   const form = element('form');
   const itemInput = element('input');
   itemInput.setAttribute('list', 'catalog');
@@ -173,7 +174,7 @@ export function addTradingNotifications(db, { anchor, catalog, offerCard, loadOf
     const contactResult = rows.length
       ? await db.rpc('trade_request_contacts', { p_ids: rows.map(row => row.id) }) : { data: [] };
     if (run !== epoch || current !== user?.id) return;
-    const contacts = new Map((contactResult.data || []).map(entry => [entry.user_id, entry.contact]));
+    const contacts = new Map((Array.isArray(contactResult.data) ? contactResult.data : []).map(entry => [entry.user_id, entry.contact]));
     const shell = element('div', '', 'bn-messages-shell');
     const inbox = element('div', '', 'bn-messages-inbox');
     const conversation = element('div', '', 'bn-messages-conversation');
@@ -390,7 +391,7 @@ export function addTradingNotifications(db, { anchor, catalog, offerCard, loadOf
   }
 
   setInterval(() => run(refreshRequests(),'messages'), 45000);
-  requests.ontoggle = () => { if (requests.open) run(loadRequests(),'messages'); };
+  requests.addEventListener('toggle', () => { if (requests.open) run(loadRequests(),'messages'); });
   watch.ontoggle = () => { if (watch.open) run(loadWatches()); };
 
   return {
@@ -440,7 +441,7 @@ export function addTradingNotifications(db, { anchor, catalog, offerCard, loadOf
         if (!existing) { composeTrade(row); return; }
         activeThread = existing.id;
         requests.open = true;
-        await loadRequests();
+        await loadRequests().catch(error => run(Promise.reject(error),'messages'));
         document.getElementById('request-' + existing.id)?.scrollIntoView({block:'nearest'});
       });
     }
