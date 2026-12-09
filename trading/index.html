@@ -468,7 +468,7 @@ import {mountPlayerSettings,avatarElement} from '/assets/player-profiles.js';
 import {mountAccountHeader} from '/assets/account-header.js';
 import { mountNotifications, disconnectPush } from '/assets/notifications.js?v=bell-swing-3';
 import { attachChatComposer } from '/assets/chat-composer.js';
-import { addTradingNotifications } from '/assets/trading-notifications.js';
+import { addTradingNotifications } from '/assets/trading-notifications.js?v=pm-inbox-fix-1';
 import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 const db=createClient('https://vdwgozdsywisxewkbsgz.supabase.co','sb_publishable_KnYWXBsmhPyo7PtS_MMNnw_vhC_Zhiv');const $=id=>document.getElementById(id);let discordMode=false,user=null,profile=null,isOwnerModerator=false,rows=[],catalog=[],icons=new Map(),estimates=new Map(),bpi=null,ownRows=[],page=1;const msg=s=>$('message').textContent=s;const fail=e=>msg(e.message||String(e));const node=(tag,t,cls)=>{const n=document.createElement(tag);n.textContent=t;if(cls)n.className=cls;return n};const btn=(t,fn)=>{const b=node('button',t,'secondary');b.onclick=async()=>{try{await fn()}catch(e){fail(e)}};return b};function check(r){if(r.error)throw r.error;return r.data}
 mountNotifications(db, document.querySelector('.bn-identity'));
