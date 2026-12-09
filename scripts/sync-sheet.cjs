@@ -1,20 +1,43 @@
 const fs=require('node:fs');
 const {LEGACY_REFERENCE,latestBaselineObservation,updateBaseline}=require('./item-baselines.cjs');
-const url='https://docs.google.com/spreadsheets/d/1BqX3JgF_tqZXv0YXSUKZj7vXZIL8MO1VeHlFqAcUpCU/gviz/tq?tqx=out:json&sheet=Items&headers=1';
+const url=new URL('https://sheets.googleapis.com/v4/spreadsheets/1BqX3JgF_tqZXv0YXSUKZj7vXZIL8MO1VeHlFqAcUpCU/values/Items!A1:N');
+url.search=new URLSearchParams({majorDimension:'ROWS',valueRenderOption:'UNFORMATTED_VALUE'});
 const norm=s=>String(s??'').trim().toLowerCase().replace(/[’]/g,"'");
 const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const number=v=>typeof v==='number'?v:typeof v==='string'&&/^\d+(\.\d+)?$/.test(v.trim())?Number(v):NaN;
+async function readSheet(token) {
+  if (!token?.trim()) throw Error('Missing Sheets access token');
+  let response;
+  try {
+    response=await fetch(url,{
+      headers:{Authorization:'Bearer '+token},
+      redirect:'error',
+      signal:AbortSignal.timeout(30000)
+    });
+  } catch {
+    throw Error('Sheets request failed');
+  }
+  if (!response.ok) throw Error('Sheets HTTP '+response.status);
+  let values;
+  try { ({values}=await response.json()); }
+  catch { throw Error('Invalid Sheets response'); }
+  if (!Array.isArray(values)||!values.every(Array.isArray)) throw Error('Invalid Sheets rows');
+  const [labels,...rows]=values;
+  if (!labels||!/item name/i.test(labels[0])||!/^price/i.test(labels[1])||!/^unit/i.test(labels[2])||!/game item id/i.test(labels[13])) {
+    throw Error('Unexpected sheet headers');
+  }
+  return rows;
+}
 async function main(){
-const res=await fetch(url,{signal:AbortSignal.timeout(30000)});if(!res.ok)throw Error('Sheet HTTP '+res.status);
-const raw=await res.text(),start=raw.indexOf('({'),end=raw.lastIndexOf('})');if(start<0||end<0)throw Error('Unexpected sheet response');
-const payload=JSON.parse(raw.slice(start+1,end+1));if(payload.status!=='ok'||!payload.table)throw Error('Sheet query failed');
-const labels=payload.table.cols.map(c=>c.label);if(!/item name/i.test(labels[0])||!/^price/i.test(labels[1])||!/^unit/i.test(labels[2])||!/game item id/i.test(labels[13]))throw Error('Unexpected sheet headers');
-const rows=payload.table.rows.map(r=>r.c.map(c=>c?.v??null));
+const args=process.argv.slice(2);
+if (args.some(arg=>arg!=='--dry-run')) throw Error('Usage: node scripts/sync-sheet.cjs [--dry-run]');
+const dryRun=args.includes('--dry-run');
+const rows=await readSheet(process.env.SHEET_TOKEN);
 const items=JSON.parse(fs.readFileSync('items.json','utf8')),byName=new Map(items.map(i=>[norm(i.name),i])),slugs=new Set(items.map(i=>i.slug)),counts=new Map();for(const r of rows){const k=norm(r[0]);counts.set(k,(counts.get(k)||0)+1)}
 let market;
 try { market=JSON.parse(fs.readFileSync('data.json','utf8')); }
 catch (error) { console.warn('Market data unavailable:',error.code??error.name); }
-let changed=0,added=0,skipped=0,deferred=0,icons=0;const missing=[];
+let changed=0,added=0,skipped=0,deferred=0,icons=0,baselineResets=0,unchangedPrices=0;const missing=[];
 async function verified(candidate){try{const p=await fetch(candidate,{signal:AbortSignal.timeout(8000),redirect:'error'});const type=p.headers.get('content-type')||'';await p.body?.cancel();return p.ok&&type.startsWith('image/')?candidate:''}catch{return ''}}
 let lookups=0;
 const decode=s=>s.replace(/&(?:amp|quot|apos|#39|#x27|nbsp|lt|gt);/gi,x=>({'&amp;':'&','&quot;':'"','&apos;':"'",'&#39;':"'",'&#x27;':"'",'&nbsp;':' ','&lt;':'<','&gt;':'>'}[x.toLowerCase()]||x));
@@ -64,7 +87,10 @@ const item=old||{name,slug:s,icon:'',category:String(r[3]||'—').slice(0,80),ba
 const now=Date.now();
 const observation=latestBaselineObservation(market,now);
 if ((!old||Number(old.base)!==base)&&!observation) { deferred++;continue; }
+const priceChanged=old&&Number(old.base)!==base;
 Object.assign(item,updateBaseline(old,{...item,base,sensitivity},observation,now));
+if (priceChanged) baselineResets++;
+else if (old) unchangedPrices++;
 const gameItemId=number(r[13]);if(Number.isSafeInteger(gameItemId)&&gameItemId>0)item.gameItemId=gameItemId;
 const collection=String(r[10]??'').trim();
 if(collection)item.collection=collection;
@@ -75,6 +101,6 @@ if(collection.toLowerCase()==='legendary'){
 if(!item.icon){item.icon=await sprite(r);if(item.icon)icons++;else missing.push(name)}if(!old){items.push(item);byName.set(key,item);slugs.add(s);added++}else if(JSON.stringify(item)!==before)changed++;
 }
 for(const item of items){if(item.icon||missing.includes(item.name))continue;const icon=await discover(item.name);if(icon){item.icon=icon;icons++;changed++}else missing.push(item.name)}
-console.log(JSON.stringify({reviewed:rows.length,changed,added,skipped,deferred,icons,missing},null,2));if(changed||added)fs.writeFileSync('items.json',JSON.stringify(items,null,2)+'\n');
+console.log(JSON.stringify({dryRun,reviewed:rows.length,changed,added,skipped,deferred,baselineResets,unchangedPrices,icons,missing},null,2));if(!dryRun&&(changed||added))fs.writeFileSync('items.json',JSON.stringify(items,null,2)+'\n');
 }
-main().catch(e=>{console.error(e);process.exitCode=1});
+main().catch(e=>{console.error(e.message);process.exitCode=1});

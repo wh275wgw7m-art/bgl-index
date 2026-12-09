@@ -18,7 +18,7 @@ console.log('Baseline tests passed');
 
 const fs = require('node:fs');
 const path = require('node:path');
-const { execFileSync } = require('node:child_process');
+const { execFileSync, spawnSync } = require('node:child_process');
 const { itemValue, historicalItemValue } = require('../assets/item-valuation.js');
 const { latestBaselineObservation } = require('./item-baselines.cjs');
 
@@ -33,21 +33,60 @@ assert.equal(latestBaselineObservation({observations:[stale]},now),null);
 const dir = fs.mkdtempSync(path.resolve('.baseline-test-'));
 const unchanged = {name:'Flat',slug:'flat',category:'Hat',icon:'/flat.png',base:40,sensitivity:.5};
 const changing = {name:'Changed',slug:'changed',category:'Hat',icon:'/changed.png',base:100,sensitivity:.75};
-const rows = [['Flat',4000,'DL'],['Changed',120,'BGL'],['New',30,'BGL'],['Invalid',-1,'BGL']];
+const rows = [['Flat',4000,'DL'],['Changed',120,'BGL'],['New',30,'BGL','Hat','','','','','','','Legendary','','',1234],['Invalid',-1,'BGL']];
 const labels = ['Item Name','Price','Unit',...Array(10).fill(''),'Game Item ID'];
-const sheet = {status:'ok',table:{cols:labels.map(label=>({label})),rows:rows.map(row=>({c:row.map(v=>({v}))}))}};
+const sheet = {majorDimension:'ROWS',values:[labels,...rows]};
+const sheetPath = path.join(dir,'sheet-response.json');
 const fixture = path.join(dir,'fixture.cjs');
 const getItems = () => JSON.parse(fs.readFileSync(path.join(dir,'items.json')));
-function sync(observations) {
+const env = {...process.env,SHEET_TOKEN:'fixture-token'};
+const syncCommand = ['--require',fixture,path.join(__dirname,'sync-sheet.cjs')];
+function sync(observations,...args) {
   fs.writeFileSync(path.join(dir,'data.json'),JSON.stringify({observations}));
-  execFileSync(process.execPath,['--require',fixture,path.join(__dirname,'sync-sheet.cjs')],{cwd:dir});
+  return JSON.parse(execFileSync(process.execPath,[...syncCommand,...args],{cwd:dir,env,encoding:'utf8'}));
 }
 try {
   fs.writeFileSync(path.join(dir,'items.json'),JSON.stringify([unchanged,changing]));
-  fs.writeFileSync(fixture,
-    "global.fetch = async url => String(url).startsWith('https://docs.google.com/') ? " +
-    "new Response('callback(' + JSON.stringify(" + JSON.stringify(sheet) + ") + ')') : " +
-    "new Response('',{status:404});");
+  fs.writeFileSync(sheetPath,JSON.stringify(sheet));
+  fs.writeFileSync(fixture,`
+    const assert = require('node:assert/strict');
+    const fs = require('node:fs');
+    global.fetch = async (url,options) => {
+      if (String(url).startsWith('https://cdn.growtopiawiki.com/sprites/1234.png')) {
+        assert.equal(options.headers,undefined);
+        return new Response('',{headers:{'Content-Type':'image/png'}});
+      }
+      if (!String(url).startsWith('https://sheets.googleapis.com/')) return new Response('',{status:404});
+      const endpoint = new URL(url);
+      assert.ok(endpoint.pathname.endsWith('/values/Items!A1:N'));
+      assert.equal(endpoint.searchParams.get('majorDimension'),'ROWS');
+      assert.equal(endpoint.searchParams.get('valueRenderOption'),'UNFORMATTED_VALUE');
+      assert.equal(options.headers.Authorization,'Bearer fixture-token');
+      assert.equal(options.redirect,'error');
+      if (process.env.FIXTURE_HTTP_FAILURE) return new Response('fixture-token',{status:401});
+      return new Response(fs.readFileSync('sheet-response.json','utf8'));
+    };
+  `);
+  for (const [override,response,error] of [
+    [{SHEET_TOKEN:''},sheet,/Missing Sheets access token/],
+    [{FIXTURE_HTTP_FAILURE:'1'},sheet,/Sheets HTTP 401/],
+    [{},{values:[labels.slice(0,13),...rows]},/Unexpected sheet headers/],
+    [{},{values:[labels,42]},/Invalid Sheets rows/]
+  ]) {
+    fs.writeFileSync(sheetPath,JSON.stringify(response));
+    const run = spawnSync(process.execPath,syncCommand,{cwd:dir,env:{...env,...override},encoding:'utf8'});
+    assert.equal(run.status,1);
+    assert.match(run.stderr,error);
+    assert.doesNotMatch(run.stderr,/fixture-token/);
+    assert.deepEqual(getItems(),[unchanged,changing]);
+  }
+  fs.writeFileSync(sheetPath,JSON.stringify(sheet));
+  const preview = sync(recent,'--dry-run');
+  assert.equal(preview.dryRun,true);
+  assert.equal(preview.baselineResets,1);
+  assert.equal(preview.added,1);
+  assert.equal(preview.unchangedPrices,1);
+  assert.deepEqual(getItems(),[unchanged,changing]);
   sync([stale]);
   assert.deepEqual(getItems(),[unchanged,changing]);
   sync(recent);
@@ -60,11 +99,29 @@ try {
   assert.equal(historicalItemValue(changed,older),itemValue(changing,7));
   assert.equal(historicalItemValue(changed,{...fresh,date:changed.baselineUpdatedAt}),120);
   assert.equal(added.referenceBpi,8);
+  assert.equal(added.gameItemId,1234);
+  assert.equal(added.tradeable,false);
+  assert.equal(added.icon,'https://cdn.growtopiawiki.com/sprites/1234.png');
   assert.equal(itemValue(added,8),30);
   assert.ok(Number.isNaN(historicalItemValue(added,older)));
   sync([]);
   assert.deepEqual(getItems(),[flat,changed,added]);
 
+  const catalog = require('../items.json');
+  fs.writeFileSync(path.join(dir,'items.json'),JSON.stringify(catalog));
+  fs.writeFileSync(sheetPath,JSON.stringify({values:[labels,...catalog.map(item=>[item.name,item.base,'BGL'])]}));
+  const same = sync(recent);
+  assert.equal(same.unchangedPrices,catalog.length);
+  assert.equal(same.baselineResets,0);
+  assert.equal(same.added,0);
+  const imported = getItems();
+  for (const [index,item] of catalog.entries()) {
+    assert.equal(itemValue(imported[index],8),itemValue(item,8),item.slug);
+    assert.equal(imported[index].referenceBpi,item.referenceBpi,item.slug);
+  }
+  console.log(catalog.length+' catalog valuations unchanged after authenticated import');
+
+  fs.writeFileSync(path.join(dir,'items.json'),JSON.stringify([flat,changed,added]));
   fs.writeFileSync(path.join(dir,'data.json'),JSON.stringify({lastAttempt:{success:true,date:fresh.date},observations:[fresh]}));
   fs.appendFileSync(fixture,
     "global.fetch = async (url,options) => {require('node:fs').writeFileSync('alert-request.json',options.body);return Response.json(0);};");
