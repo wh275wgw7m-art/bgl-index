@@ -1,0 +1,12 @@
+const assert=require('node:assert/strict');const {updateBaseline}=require('./item-baselines.cjs');
+const obs={kind:'bpi',price:6.4,date:new Date().toISOString()};
+const old={base:200,referenceBpi:6,sensitivity:1};
+assert.equal(updateBaseline(old,{base:200},obs).referenceBpi,6);
+assert.equal(updateBaseline(old,{base:230},obs).referenceBpi,6.4);
+assert.equal(updateBaseline(null,{base:50},obs).referenceBpi,6.4);
+assert.throws(()=>updateBaseline(old,{base:230},null));
+assert.throws(()=>updateBaseline(old,{base:0},obs));
+assert.throws(()=>updateBaseline(old,{base:230},{...obs,date:'2000-01-01'}));
+const val=(i,p)=>Math.max(0,i.base*(1+i.sensitivity*((i.referenceBpi??6)/p-1)));
+assert.equal(val(updateBaseline(old,{base:230},obs),6.4),230);
+console.log('Baseline tests passed');
