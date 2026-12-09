@@ -125,8 +125,8 @@ async function answer(command: string, term: string, second=''): Promise<Reply> 
     const change = previous ? (Number(quote.price) / Number(previous.price) - 1) * 100 : undefined;
     const direction = change === 0 ? '•' : (change ?? 0) > 0 ? '▲' : '▼';
     const movement = change == null ? '' : '\n' + direction + ' ' + Math.abs(change).toFixed(2) + '% since previous';
-    return card('BGL Index', '**$' + Number(quote.price).toFixed(2) + ' USD / BGL**' + movement +
-      '\nLast observed ' + stamp(quote.date), 'View index chart', site + '/#history');
+    return card('Market Reference Index', '**' + (Number(quote.price)/6*100).toFixed(2) + ' points** · baseline 100' + movement +
+      '\nLast observed ' + stamp(quote.date), 'Browse items', site + '/items/');
   }
   const name = normalize(term);
   if (!name) return message('Enter an item name.');
@@ -194,9 +194,9 @@ async function enhanced(command:string,term:string,second:string):Promise<Reply>
   const items=await get<Item[]>(site+'/items.json');
   const stale=Date.now()-Date.parse(latest.date)>65*60000;
   const status={name:'Status',value:stale?'🟠 Delayed':'🟢 Recent',inline:true};
-  if(command==='index')return embed('External BGL Price Index','**$'+latest.price.toFixed(2)+' USD / BGL**\n'+(change===null?'Movement unavailable':percent(change)+' since previous observation'),[
+  if(command==='index')return embed('Market Reference Index','**'+(latest.price/6*100).toFixed(2)+' points** · baseline 100\n'+(change===null?'Movement unavailable':percent(change)+' since previous observation'),[
    {name:'Observed',value:stamp(latest.date),inline:true},status,
-   {name:'Informational purposes only',value:'Unofficial third-party monetary prices. BUYNEPTUNE does not endorse, facilitate or encourage real-money trading, which may violate Growtopia rules. Independent analytics; not affiliated with Ubisoft.'}
+   {name:'Informational purposes only',value:'Unitless index derived from unofficial external monetary observations, normalized to a fixed reference baseline of 100. Not a verified in-game price or a currency quote. BUYNEPTUNE does not endorse, facilitate or encourage real-money trading, which may violate Growtopia rules. Independent analytics; not affiliated with Ubisoft.'}
   ],[{label:'Browse items',url:site+'/items/'}]);
   const moves=previous?items.map(x=>{const now=priceOf(x,latest.price),before=priceOf(x,previous.price);return {x,change:before>0?(now/before-1)*100:0}}).filter(x=>Number.isFinite(x.change)):[];
   const lines=(positive:boolean)=>moves.filter(x=>positive?x.change>0:x.change<0).sort((a,b)=>positive?b.change-a.change:a.change-b.change).slice(0,3).map(x=>plain(x.x.name)+' · '+percent(x.change)).join('\n')||'No estimated '+(positive?'gains':'declines');
