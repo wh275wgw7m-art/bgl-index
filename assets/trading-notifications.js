@@ -45,6 +45,12 @@ export function addTradingNotifications(db, { anchor, catalog, offerCard, loadOf
   form.append(itemLabel, typeLabel, submit);
   watch.append(element('summary', 'Watch offers'), form, watches);
   requests.append(requestSummary, element('p', 'Private conversations about in-game trades.'), requestList);
+  const grip=element('div','','bn-pm-resize');grip.title='Drag to resize messages';grip.setAttribute('aria-label','Resize messages');requests.append(grip);
+  let resizing=null;
+  grip.addEventListener('pointerdown',e=>{if(e.button!==0||matchMedia('(max-width:700px)').matches)return;e.preventDefault();e.stopPropagation();const b=requests.getBoundingClientRect();resizing={x:e.clientX,y:e.clientY,w:b.width,h:b.height,left:b.left,top:b.top};requests.style.setProperty('left',b.left+'px','important');requests.style.setProperty('top',b.top+'px','important');requests.style.setProperty('right','auto','important');requests.style.setProperty('bottom','auto','important');grip.setPointerCapture(e.pointerId)});
+  grip.addEventListener('pointermove',e=>{if(!resizing)return;const b=resizing;const maxW=innerWidth-b.left,maxH=innerHeight-b.top;requests.style.setProperty('width',Math.min(maxW,Math.max(Math.min(520,maxW),b.w+e.clientX-b.x))+'px','important');requests.style.setProperty('height',Math.min(maxH,Math.max(Math.min(340,maxH),b.h+e.clientY-b.y))+'px','important')});
+  for(const event of ['pointerup','pointercancel','lostpointercapture'])grip.addEventListener(event,()=>{resizing=null});
+  window.addEventListener('resize',()=>{if(matchMedia('(max-width:700px)').matches){requests.style.removeProperty('width');requests.style.removeProperty('height')}else if(requests.open){const b=requests.getBoundingClientRect();if(b.width>innerWidth-16)requests.style.setProperty('width',Math.max(0,innerWidth-16)+'px','important');if(b.height>innerHeight-16)requests.style.setProperty('height',Math.max(0,innerHeight-16)+'px','important')}});
   tools.append(status, linkedOffer);
   anchor.before(tools);
   // Keep watch settings and the private-message launcher inside the Channels sidebar.
@@ -73,7 +79,7 @@ export function addTradingNotifications(db, { anchor, catalog, offerCard, loadOf
   // Remove them on minimize so the sidebar launcher returns to its normal place.
   requests.addEventListener('toggle', () => {
     if (requests.open) return;
-    for (const property of ['left','top','right','bottom']) requests.style.removeProperty(property);
+    for (const property of ['left','top','right','bottom','width','height']) requests.style.removeProperty(property);
     requests.classList.remove('bn-message-dragging');
     drag = null;
     suppressClick = false;
