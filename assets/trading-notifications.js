@@ -156,7 +156,7 @@ export function addTradingNotifications(db, { anchor, catalog, offerCard, loadOf
     const run = ++epoch;
     if (!current) { requestList.replaceChildren(element('p','Sign in to view your conversations.')); return; }
     if (requests.open && !requestList.querySelector('.bn-messages-shell')) requestList.replaceChildren(element('p','Loading conversations…'));
-    const highlighted = params.get('request');
+    const highlighted = activeThread || params.get('request');
     const [result, direct] = await Promise.all([
       db.from('trade_requests').select('*').order('created_at', { ascending: false }).limit(100),
       /^[0-9a-f-]{36}$/i.test(highlighted || '')
@@ -169,6 +169,7 @@ export function addTradingNotifications(db, { anchor, catalog, offerCard, loadOf
     requestSummary.replaceChildren(titleText,minimize);
     if (!requests.open) return;
     if (direct.data && !rows.some(row => row.id === direct.data.id)) rows.unshift(direct.data);
+    if (!activeThread && rows.length) activeThread = rows[0].id;
     const contactResult = rows.length
       ? await db.rpc('trade_request_contacts', { p_ids: rows.map(row => row.id) }) : { data: [] };
     if (run !== epoch || current !== user?.id) return;
@@ -339,10 +340,11 @@ export function addTradingNotifications(db, { anchor, catalog, offerCard, loadOf
       if (!account || user?.id !== account) { dialog.close(); return; }
       send.disabled = true;
       try {
-        activeThread = dataOrThrow(await db.rpc('open_trade_conversation', { p_listing: String(row.id), p_body: input.value }));
+        const opened = dataOrThrow(await db.rpc('open_trade_conversation', { p_listing: String(row.id), p_body: input.value }));
+        activeThread = typeof opened === 'string' ? opened : (opened?.id || opened?.request_id || null);
         dialog.close();
         requests.open = true;
-        await loadRequests();
+        await loadRequests().catch(error => { run(Promise.reject(error),'messages'); });
         document.getElementById('request-' + activeThread)?.scrollIntoView({block:'nearest'});
         notifyChanged();
       } catch (error) {
@@ -387,7 +389,7 @@ export function addTradingNotifications(db, { anchor, catalog, offerCard, loadOf
     });
   }
 
-  setInterval(() => run(refreshRequests()), 45000);
+  setInterval(() => run(refreshRequests(),'messages'), 45000);
   requests.ontoggle = () => { if (requests.open) run(loadRequests(),'messages'); };
   watch.ontoggle = () => { if (watch.open) run(loadWatches()); };
 
@@ -401,7 +403,7 @@ export function addTradingNotifications(db, { anchor, catalog, offerCard, loadOf
       }
       user = account;
       form.hidden = !user;
-      requestList.replaceChildren();
+      if (!account || !requestList.querySelector('.bn-messages-shell')) requestList.replaceChildren(element('p', account ? 'Loading conversations…' : 'Sign in to view your conversations.'));
       watches.replaceChildren();
       status.textContent = '';
       if (!user) {
