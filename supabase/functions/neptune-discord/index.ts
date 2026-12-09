@@ -24,7 +24,8 @@ async function verified(request: Request, body: string) {
   return crypto.subtle.verify('Ed25519', key, hex(signature), encoder.encode(timestamp + body));
 }
 
-type Item = { name: string; slug: string; base: number; referenceBpi?: number; sensitivity?: number; icon?: string; category?:string };
+type Valuation = { base: number; referenceBpi?: number; sensitivity?: number };
+type Item = Valuation & { baselineCreatedAt?: string; baselineHistory?: (Valuation & {from: string | null; until: string})[]; name: string; slug: string; icon?: string; category?:string };
 type Observation = { kind: string; date: string; price: number };
 type Listing = { offer_type: string; price_bgl: number; quantity: number };
 
@@ -169,7 +170,14 @@ async function answer(command: string, term: string, second=''): Promise<Reply> 
 
 const cyan=0x25cce4;
 const itemLink=(x:Item)=>site+'/items/'+encodeURIComponent(x.slug)+'/';
-const priceOf=(x:Item,bpi:number)=>Math.max(0,x.base*(1+(x.sensitivity??1)*((x.referenceBpi??6)/bpi-1)));
+const priceOf=(x:Valuation,bpi:number)=>Math.max(0,x.base*(1+(x.sensitivity??1)*((x.referenceBpi??6)/bpi-1)));
+function historicalPrice(item: Item, observation: Observation) {
+  const at = Date.parse(observation.date);
+  if (!Number.isFinite(at) || (item.baselineCreatedAt && at < Date.parse(item.baselineCreatedAt))) return NaN;
+  const revision = item.baselineHistory?.find(entry =>
+    (!entry.from || at >= Date.parse(entry.from)) && at < Date.parse(entry.until));
+  return priceOf(revision ?? item, observation.price);
+}
 const percent=(n:number)=>(n>0?'+':'')+n.toFixed(2)+'%';
 const trend=(n:number|null)=>n===null?'⚪ Movement unavailable':(n>0?'🟢 ':n<0?'🔴 ':'⚪ ')+percent(n)+' since previous observation';
 function embed(title:string,description:string,fields:{name:string;value:string;inline?:boolean}[]=[],links:{label:string;url:string}[]=[],thumbnail?:string):Reply {
@@ -198,7 +206,7 @@ async function enhanced(command:string,term:string,second:string):Promise<Reply>
    {name:'Observed',value:stamp(latest.date),inline:true},status,
    {name:'Informational purposes only',value:'Unitless index derived from unofficial external monetary observations, normalized to a fixed reference baseline of 100. Not a verified in-game price or a currency quote. BUYNEPTUNE does not endorse, facilitate or encourage real-money trading, which may violate Growtopia rules. Independent analytics; not affiliated with Ubisoft.'}
   ],[{label:'Browse items',url:site+'/items/'}]);
-  const moves=previous?items.map(x=>{const now=priceOf(x,latest.price),before=priceOf(x,previous.price);return {x,change:before>0?(now/before-1)*100:0}}).filter(x=>Number.isFinite(x.change)):[];
+  const moves=previous?items.map(x=>{const now=priceOf(x,latest.price),before=historicalPrice(x,previous);return {x,change:before>0?(now/before-1)*100:0}}).filter(x=>Number.isFinite(x.change)):[];
   const lines=(positive:boolean)=>moves.filter(x=>positive?x.change>0:x.change<0).sort((a,b)=>positive?b.change-a.change:a.change-b.change).slice(0,3).map(x=>plain(x.x.name)+' · '+percent(x.change)).join('\n')||'No estimated '+(positive?'gains':'declines');
   const up=moves.filter(x=>x.change>0).length,down=moves.filter(x=>x.change<0).length;
   return embed('📊 In-game market overview','Modeled item valuations in BGL, not confirmed sales.',[
@@ -210,7 +218,7 @@ async function enhanced(command:string,term:string,second:string):Promise<Reply>
  const find=(q:string)=>items.find(x=>normalize(x.name)===normalize(q))||items.find(x=>normalize(x.name).includes(normalize(q)));
  if(command==='trending'){
   if(!previous)return message('At least two observations are needed.');
-  const top=items.map(x=>{const now=priceOf(x,latest.price),before=priceOf(x,previous.price);return {x,now,change:before>0?(now/before-1)*100:0}})
+  const top=items.map(x=>{const now=priceOf(x,latest.price),before=historicalPrice(x,previous);return {x,now,change:before>0?(now/before-1)*100:0}})
    .filter(x=>Number.isFinite(x.change)&&x.change!==0).sort((a,b)=>Math.abs(b.change)-Math.abs(a.change)).slice(0,8);
   return embed('📈 Modeled movers','These are BPI-modeled changes, not actual item trades. Updated '+stamp(latest.date),
    top.length?top.map(x=>({name:plain(x.x.name),value:compactPrice(x.now)+' BGL · '+percent(x.change),inline:true})):[{name:'Market movement',value:'No estimated changes in the latest observation.'}],
@@ -227,7 +235,7 @@ async function enhanced(command:string,term:string,second:string):Promise<Reply>
    {name:'Observation',value:stamp(latest.date)}
   ],[{label:'First item',url:itemLink(first)},{label:'Second item',url:itemLink(other)}]);
  }
- const now=priceOf(first,latest.price),before=previous?priceOf(first,previous.price):null;
+ const now=priceOf(first,latest.price),before=previous?historicalPrice(first,previous):null;
  const movement=before&&before>0?(now/before-1)*100:null;
  return embed('⚓ '+plain(first.name),'**CURRENT ESTIMATED VALUE**\n## '+compactPrice(now)+' BGL\n'+trend(movement)+
   (/legendary/i.test(first.category||'')?'\n⚠️ Untradable legendary · Recipe value':''),

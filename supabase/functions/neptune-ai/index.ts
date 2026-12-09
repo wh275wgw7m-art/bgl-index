@@ -84,7 +84,7 @@ Deno.serve(async req => {
   const bySlug=new Map(catalog.map(x=>[x.slug,x]));
   function valuation(item:any) {
     if(!item || !bpi)return null;
-    return Math.max(0, finite(item.base)*(1+finite(item.sensitivity,1)*(6/bpi-1)));
+    return Math.max(0, finite(item.base)*(1+finite(item.sensitivity,1)*(finite(item.referenceBpi??6,6)/bpi-1)));
   }
   const owned=holdings.map((h:any)=>{
     const item:any=bySlug.get(h.item_slug);
