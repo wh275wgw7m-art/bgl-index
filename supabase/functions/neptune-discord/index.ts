@@ -162,7 +162,7 @@ async function answer(command: string, term: string, second=''): Promise<Reply> 
       number.format(Number(row.price_bgl)) + ' BGL each · ' + number.format(quantity) +
       (quantity === 1 ? ' item' : ' items');
   });
-  return card(title + ' · Active offers', lines.join('\n') || 'No active offers.',
+  return card(title + ' · Active offers', (lines.join('\n') || 'No active offers.')+'\n\nListings are asking prices, not confirmed sales. In-game trading only.',
     'Browse all offers', site + '/trading/?item=' + encodeURIComponent(item.name));
 }
 
@@ -170,8 +170,8 @@ async function answer(command: string, term: string, second=''): Promise<Reply> 
 const cyan=0x25cce4;
 const itemLink=(x:Item)=>site+'/items/'+encodeURIComponent(x.slug)+'/';
 const priceOf=(x:Item,bpi:number)=>Math.max(0,x.base*(1+(x.sensitivity??1)*(6/bpi-1)));
-const percent=(n:number)=>(n>=0?'+':'')+n.toFixed(2)+'%';
-const trend=(n:number|null)=>n===null?'⚪ Movement unavailable':(n>0?'🟢 ':n<0?'🔴 ':'⚪ ')+percent(n)+' since previous BPI';
+const percent=(n:number)=>(n>0?'+':'')+n.toFixed(2)+'%';
+const trend=(n:number|null)=>n===null?'⚪ Movement unavailable':(n>0?'🟢 ':n<0?'🔴 ':'⚪ ')+percent(n)+' since previous observation';
 function embed(title:string,description:string,fields:{name:string;value:string;inline?:boolean}[]=[],links:{label:string;url:string}[]=[],thumbnail?:string):Reply {
  return {allowed_mentions:allowedMentions,embeds:[{title,description,color:cyan,
  author:{name:'BUYNEPTUNE · Market Intelligence',url:site,icon_url:site+'/assets/neptune-app-192.png'},
@@ -181,32 +181,39 @@ function embed(title:string,description:string,fields:{name:string;value:string;
 }
 async function enhanced(command:string,term:string,second:string):Promise<Reply>{
  if(command==='help')return embed('⚓ BUYNEPTUNE · Command Center','Search items, explore BPI-based estimates, and access your website tools.',[
- {name:'📊 Research · Results in Discord',value:'`/price` — Item valuation & movement\n`/market` — Latest BPI and status\n`/index` — Market overview alias\n`/compare` — Compare two item values\n`/trending` — Largest modeled movements\n`/offers` — Active Trading Hub listings'},
+ {name:'📊 Research · Results in Discord',value:'`/price` — Item valuation & movement\n`/market` — In-game market overview\n`/index` — Unofficial external price index\n`/compare` — Compare two item values\n`/trending` — Largest modeled movements\n`/offers` — Active Trading Hub listings'},
  {name:'🔗 Personal tools · Open BUYNEPTUNE',value:'`/watchlist` — Manage saved items on the website\n`/alert` — Configure price alerts on the website'},
- {name:'ℹ️ How prices work',value:'Item changes are modeled from BPI observations, not verified item-to-item trades.'}
+ {name:'ℹ️ How prices work',value:'Item changes are modeled, not verified sales. External monetary prices are informational only; real-money trading is not endorsed.'}
  ],[{label:'Explore website',url:site}]);
- if(command==='watchlist')return embed('☆ Watchlist','Open BUYNEPTUNE to manage your saved items.',[],[{label:'Open watchlist',url:site+'/items/'}]);
- if(command==='alert')return embed('🔔 Price alerts','Configure and manage your price alerts on BUYNEPTUNE.',[],[{label:'Manage alerts',url:site+'/alerts/'+(term?'?item='+encodeURIComponent(term):'')}]);
+ if(command==='watchlist')return embed('☆ Watchlist','Manage your saved items privately on BUYNEPTUNE. Sign in to access your account.',[],[{label:'Open watchlist',url:site+'/items/'}]);
+ if(command==='alert')return embed('🔔 Price alerts','Set target valuations in BGL and manage notifications on BUYNEPTUNE. Sign in to create an alert.',[],[{label:'Manage alerts',url:site+'/alerts/'+(term?'?item='+encodeURIComponent(term):'')}]);
  const quotes=await marketQuotes(),latest=quotes[0],previous=quotes[1];
  if(!latest)return message('Market observations are currently unavailable.');
  const change=previous?(latest.price/previous.price-1)*100:null;
  if(command==='market'||command==='index'){
   const items=await get<Item[]>(site+'/items.json');
   const stale=Date.now()-Date.parse(latest.date)>65*60000;
-  return embed('📊 Market overview','**$'+latest.price.toFixed(2)+' USD / BGL**\n'+(change===null?'Movement unavailable':percent(change)+' since previous observation'),[
-   {name:'Tracked items',value:String(items.length),inline:true},
-   {name:'Observed',value:stamp(latest.date),inline:true},
-   {name:'Status',value:stale?'🟠 Delayed':'🟢 Recent',inline:true}
-  ],[{label:'Market trends',url:site+'/#history'},{label:'Browse items',url:site+'/items/'}]);
+  const status={name:'Status',value:stale?'🟠 Delayed':'🟢 Recent',inline:true};
+  if(command==='index')return embed('External BGL Price Index','**$'+latest.price.toFixed(2)+' USD / BGL**\n'+(change===null?'Movement unavailable':percent(change)+' since previous observation'),[
+   {name:'Observed',value:stamp(latest.date),inline:true},status,
+   {name:'Informational purposes only',value:'Unofficial third-party monetary prices. BUYNEPTUNE does not endorse, facilitate or encourage real-money trading, which may violate Growtopia rules. Independent analytics; not affiliated with Ubisoft.'}
+  ],[{label:'Browse items',url:site+'/items/'}]);
+  const moves=previous?items.map(x=>{const now=priceOf(x,latest.price),before=priceOf(x,previous.price);return {x,change:before>0?(now/before-1)*100:0}}).filter(x=>Number.isFinite(x.change)):[];
+  const lines=(positive:boolean)=>moves.filter(x=>positive?x.change>0:x.change<0).sort((a,b)=>positive?b.change-a.change:a.change-b.change).slice(0,3).map(x=>plain(x.x.name)+' · '+percent(x.change)).join('\n')||'No estimated '+(positive?'gains':'declines');
+  const up=moves.filter(x=>x.change>0).length,down=moves.filter(x=>x.change<0).length;
+  return embed('📊 In-game market overview','Modeled item valuations in BGL, not confirmed sales.',[
+   {name:'Tracked items',value:String(items.length),inline:true},{name:'Direction',value:!previous?'Unavailable':up>down?'Rising':down>up?'Declining':up===0?'Stable':'Mixed',inline:true},status,
+   {name:'Largest estimated gains',value:previous?lines(true):'Unavailable'},{name:'Largest estimated declines',value:previous?lines(false):'Unavailable'},{name:'Observed',value:stamp(latest.date)}
+  ],[{label:'Explore catalog',url:site+'/items/'},{label:'Trading Hub',url:site+'/trading/'}]);
  }
  const items=await get<Item[]>(site+'/items.json');
  const find=(q:string)=>items.find(x=>normalize(x.name)===normalize(q))||items.find(x=>normalize(x.name).includes(normalize(q)));
  if(command==='trending'){
   if(!previous)return message('At least two observations are needed.');
   const top=items.map(x=>{const now=priceOf(x,latest.price),before=priceOf(x,previous.price);return {x,now,change:before>0?(now/before-1)*100:0}})
-   .filter(x=>Number.isFinite(x.change)).sort((a,b)=>Math.abs(b.change)-Math.abs(a.change)).slice(0,8);
+   .filter(x=>Number.isFinite(x.change)&&x.change!==0).sort((a,b)=>Math.abs(b.change)-Math.abs(a.change)).slice(0,8);
   return embed('📈 Modeled movers','These are BPI-modeled changes, not actual item trades. Updated '+stamp(latest.date),
-   top.map(x=>({name:plain(x.x.name),value:compactPrice(x.now)+' BGL · '+percent(x.change),inline:true})),
+   top.length?top.map(x=>({name:plain(x.x.name),value:compactPrice(x.now)+' BGL · '+percent(x.change),inline:true})):[{name:'Market movement',value:'No estimated changes in the latest observation.'}],
    [{label:'Browse items',url:site+'/items/'}]);
  }
  const first=find(term);
@@ -224,7 +231,7 @@ async function enhanced(command:string,term:string,second:string):Promise<Reply>
  const movement=before&&before>0?(now/before-1)*100:null;
  return embed('⚓ '+plain(first.name),'**CURRENT ESTIMATED VALUE**\n## '+compactPrice(now)+' BGL\n'+trend(movement)+
   (/legendary/i.test(first.category||'')?'\n⚠️ Untradable legendary · Recipe value':''),
-  [...(first.category&&first.category.trim()&&first.category!=='—'?[{name:'Category',value:plain(first.category),inline:true}]:[]),{name:'BPI reference',value:'$'+latest.price.toFixed(2),inline:true},{name:'Updated',value:stamp(latest.date),inline:true}],
+  [...(first.category&&first.category.trim()&&first.category!=='—'?[{name:'Category',value:plain(first.category),inline:true}]:[]),{name:'Updated',value:stamp(latest.date),inline:true}],
   [{label:'View item & history',url:itemLink(first)},{label:'Set alert',url:site+'/alerts/?item='+encodeURIComponent(first.name)}],first.icon);
 }
 
