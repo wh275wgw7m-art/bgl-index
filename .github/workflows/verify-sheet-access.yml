@@ -1,0 +1,32 @@
+name: Verify Google Sheet access
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: auth
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: projects/455039273186/locations/global/workloadIdentityPools/buyneptune-github/providers/github-actions
+          service_account: buyneptune-sheet-reader@flowing-maxim-517323-j3.iam.gserviceaccount.com
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/spreadsheets.readonly
+          create_credentials_file: false
+      - name: Verify read-only access
+        env:
+          SHEET_TOKEN: ${{ steps.auth.outputs.access_token }}
+        run: |
+          node --input-type=module <<'JS'
+          const url = 'https://sheets.googleapis.com/v4/spreadsheets/1BqX3JgF_tqZXv0YXSUKZj7vXZIL8MO1VeHlFqAcUpCU/values/Items!A1:N1';
+          const response = await fetch(url, {headers: {Authorization: 'Bearer ' + process.env.SHEET_TOKEN}});
+          if (!response.ok) throw new Error('Sheets HTTP ' + response.status);
+          const headers = (await response.json()).values?.[0] || [];
+          if (!/item name/i.test(headers[0]) || !/^price/i.test(headers[1]) || !/^unit/i.test(headers[2]) || !/game item id/i.test(headers[13])) throw new Error('Unexpected sheet headers');
+          console.log('Authenticated read-only access verified.');
+          JS
