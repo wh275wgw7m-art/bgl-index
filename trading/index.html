@@ -141,19 +141,6 @@ header.bn-header .bn-identity{position:relative;flex:0 0 auto!important;width:au
 .bn-thread-header{flex-direction:row!important}
 .bn-thread-actions[open] .bn-trade-actions{right:0}
 }
-</style><style id="bn-message-width-repair">
-/* Flex sizing avoids percentage-grid track collapse in the expandable trade panel. */
-.bn-messages-shell{display:flex!important;flex-direction:row!important;align-items:stretch!important;width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;gap:6px!important}
-.bn-messages-shell > .bn-messages-inbox{flex:0 0 calc(var(--bn-inbox-width,30%) - 5px)!important;width:calc(var(--bn-inbox-width,30%) - 5px)!important;max-width:calc(var(--bn-inbox-width,30%) - 5px)!important;min-width:0!important;box-sizing:border-box!important}
-.bn-messages-shell > .bn-messages-divider{flex:0 0 9px!important;width:9px!important;min-width:9px!important}
-.bn-messages-shell > .bn-messages-conversation{flex:1 1 0%!important;width:auto!important;min-width:0!important;max-width:none!important;box-sizing:border-box!important}
-.bn-messages-conversation > p{width:auto!important;max-width:none!important;min-width:0!important;align-self:center!important;text-align:center!important;overflow-wrap:normal!important;word-break:normal!important}
-@media(max-width:700px){
-.bn-messages-shell{flex-direction:column!important}
-.bn-messages-shell > .bn-messages-inbox{flex:0 0 auto!important;width:100%!important;max-width:100%!important}
-.bn-messages-shell > .bn-messages-divider{display:none!important}
-.bn-messages-shell > .bn-messages-conversation{flex:1 1 auto!important;width:100%!important}
-}
 </style><style id="bn-trade-account-consistency">@media(max-width:700px){header.bn-header .bn-identity.bn-profile-header #username,header.bn-header .bn-identity.bn-profile-header #logout{display:block!important;position:static!important;width:auto!important;height:auto!important;border-radius:9px!important}.bn-identity.bn-profile-header #trade-account-toggle{display:none!important}.bn-identity.bn-profile-header .bn-header-settings{display:block!important}}.bn-identity.bn-profile-header #trade-account-toggle{display:none!important}.bn-identity.bn-profile-header #username[hidden],.bn-identity.bn-profile-header #logout[hidden]{display:none!important}
 /* BUYNEPTUNE balanced motion v2 — appended after page styles to avoid cascade conflicts */
 @keyframes bn2-enter{from{opacity:.48;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
@@ -205,8 +192,7 @@ button:not(:disabled):active,.bn-auth-btn:active,.hero-actions a:active{transfor
 .hero-copy p{font-size:13px;line-height:1.35;margin:0}
 .hero-copy small{display:block;font-size:11px;line-height:1.3;margin:0}
 @media(max-width:700px){.hero{flex-direction:column;align-items:flex-start;gap:4px;padding:5px 3px 8px}.hero h2{font-size:24px;border:0;padding:0;white-space:normal}.hero-copy p{font-size:12px}.hero-copy small{font-size:10px}}
-</style><style id="bn-sidebar-watch-floating-messages">
-/* Compact, accessible sidebar shortcuts; messages become a floating window. */
+</style><style id="bn-sidebar-watch-floating-messages">/* Compact, accessible sidebar shortcuts; messages become a floating window. */
 #chat-side > #watch-offers,#chat-side > #trade-requests{display:block;position:relative;width:100%;min-width:0;margin:7px 0 0;border:1px solid #39758b;border-radius:10px;background:rgba(7,40,58,.96);color:#e9f3f8;box-shadow:none}
 #chat-side > #watch-offers > summary,#chat-side > #trade-requests > summary{display:flex;align-items:center;gap:7px;min-height:40px;padding:9px 12px;cursor:pointer;list-style:none;font:700 13px/1.3 system-ui;color:#f4d58c}
 #chat-side > #watch-offers > summary::-webkit-details-marker,#chat-side > #trade-requests > summary::-webkit-details-marker{display:none}
@@ -214,120 +200,7 @@ button:not(:disabled):active,.bn-auth-btn:active,.hero-actions a:active{transfor
 #chat-side > #watch-offers > summary:after{content:"⌄";margin-left:auto;font-size:18px;line-height:1;transition:transform .15s}
 #chat-side > #watch-offers[open] > summary:after{transform:rotate(180deg)}
 #chat-side > #watch-offers > form,#chat-side > #watch-offers > div{margin:7px 9px 10px;min-width:0}
-#chat-side > #watch-offers input,#chat-side > #watch-offers select{max-width:100%;width:100%;min-width:0}
-#chat-side > #trade-requests > summary:before{content:"✉";font-size:16px}
-#chat-side > #trade-requests > summary:after{content:"↗";margin-left:auto;color:#a5cbd6;font-size:14px}
-#chat-side > #trade-requests[open]{position:fixed!important;z-index:10030!important;right:20px!important;bottom:18px!important;left:auto!important;top:auto!important;width:min(740px,calc(100vw - 40px))!important;height:min(690px,calc(100dvh - 48px))!important;max-height:calc(100dvh - 48px)!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;background:#072537!important;border:1px solid #d8ad58!important;border-radius:15px!important;box-shadow:0 18px 70px #000b!important}
-#chat-side > #trade-requests[open] > summary{flex:0 0 auto;min-height:48px;background:#103448;border-bottom:1px solid #43677a;padding:11px 16px;color:#ffda83;font-size:15px}
-#chat-side > #trade-requests[open] > summary:after{content:"✕";font-size:16px}
-#chat-side > #trade-requests[open] > p{margin:8px 14px;color:#a8cbd8;font-size:12px}
-#chat-side > #trade-requests[open] > div{flex:1 1 auto;min-height:0;overflow:auto;margin:0;padding:0 9px 9px}
-#chat-side > #trade-requests[open] .bn-messages-shell{height:100%;min-height:0;max-height:100%}
-#chat-side > #trade-requests[open] .bn-messages-conversation{min-height:0}
-#chat-side > #trade-requests[open] .bn-message-active{min-height:0}
-#chat-side > #trade-requests[open] .bn-trade-thread-log{min-height:0}
-@media(max-width:700px){
-#chat-side > #trade-requests[open]{inset:0!important;width:100vw!important;height:100dvh!important;max-height:100dvh!important;border-radius:0!important}
-#chat-side > #trade-requests[open] .bn-messages-shell{display:flex!important;flex-direction:column!important;overflow:auto!important}
-#chat-side > #trade-requests[open] .bn-messages-inbox{width:100%!important;max-width:100%!important;flex:0 0 auto!important;max-height:130px;overflow-x:auto}
-#chat-side > #trade-requests[open] .bn-messages-divider{display:none!important}
-#chat-side > #trade-requests[open] .bn-messages-conversation{flex:1 1 auto!important;width:100%!important;max-width:100%!important;min-height:180px}
-}
-</style><style id="bn-messages-window-polish">
-/* Floating messages: balanced proportions, compact empty state and draggable header. */
-#chat-side > #trade-requests[open]{width:min(760px,calc(100vw - 40px))!important;height:min(540px,calc(100dvh - 48px))!important}
-#chat-side > #trade-requests[open] > summary{cursor:grab;user-select:none;touch-action:none;display:flex;align-items:center}
-#chat-side > #trade-requests.bn-message-dragging > summary{cursor:grabbing}
-#chat-side > #trade-requests > summary:after{display:none!important}
-#chat-side > #trade-requests > summary .bn-message-minimize{display:none}
-#chat-side > #trade-requests[open] > summary .bn-message-minimize{display:inline-flex;align-items:center;justify-content:center;margin-left:auto;width:30px;height:28px;padding:0;border:1px solid #457388;border-radius:6px;background:#123d53;color:#f8d58b;font-size:22px;line-height:1;cursor:pointer}
-#chat-side > #trade-requests[open] > summary .bn-message-minimize:hover{background:#1e5269}
-#chat-side > #trade-requests[open] > div{padding:0 12px 12px!important;display:flex;flex-direction:column;min-height:0}
-#chat-side > #trade-requests[open] .bn-messages-shell{flex:1 1 auto!important;min-height:0!important;align-items:stretch!important;gap:8px!important;--bn-inbox-width:34%}
-#chat-side > #trade-requests[open] .bn-messages-inbox{min-width:0!important;overflow-y:auto!important}
-#chat-side > #trade-requests[open] .bn-messages-conversation{min-width:0!important;overflow-y:auto!important}
-#chat-side > #trade-requests[open] .bn-messages-divider{background:#356177!important;border-radius:6px;cursor:col-resize}
-#chat-side > #trade-requests[open] .bn-message-entry{overflow-wrap:anywhere}
-#chat-side > #trade-requests[open] .bn-message-preview{min-width:0;overflow-wrap:anywhere}
-@media(max-width:700px){
-#chat-side > #trade-requests[open]{width:100vw!important;height:100dvh!important}
-#chat-side > #trade-requests[open] > summary{touch-action:auto;cursor:default}
-#chat-side > #trade-requests[open] .bn-messages-shell{flex-direction:column!important}
-#chat-side > #trade-requests[open] .bn-messages-inbox{width:100%!important;flex:0 0 auto!important}
-#chat-side > #trade-requests[open] .bn-messages-conversation{width:100%!important;flex:1 1 auto!important}
-}
-</style><style id="bn-messages-layout-repair">
-/* Inbox | resizer | conversation must occupy three explicit columns. */
-#chat-side > #trade-requests[open] .bn-messages-shell{
- display:grid!important;
- grid-template-columns:minmax(170px,var(--bn-inbox-width,34%)) 9px minmax(0,1fr)!important;
- grid-template-rows:minmax(0,1fr)!important;
- width:100%!important;
- height:100%!important;
- min-height:0!important;
- max-height:none!important;
- margin-top:0!important;
- gap:8px!important;
- overflow:hidden!important;
-}
-#chat-side > #trade-requests[open] .bn-messages-inbox{
- grid-column:1;grid-row:1;min-width:0!important;min-height:0!important;
- width:auto!important;max-width:none!important;height:100%!important;
- overflow-y:auto!important;overflow-x:hidden!important;box-sizing:border-box;
-}
-#chat-side > #trade-requests[open] .bn-messages-divider{
- grid-column:2;grid-row:1;display:block!important;width:9px!important;min-width:9px!important;
- margin:0!important;align-self:stretch!important;
-}
-#chat-side > #trade-requests[open] .bn-messages-conversation{
- grid-column:3;grid-row:1;min-width:0!important;min-height:0!important;
- width:auto!important;max-width:none!important;height:100%!important;
- overflow:hidden!important;box-sizing:border-box;
-}
-#chat-side > #trade-requests[open] .bn-messages-conversation > p{padding:20px!important}
-#chat-side > #trade-requests[open] .bn-message-active{height:100%;min-height:0!important}
-#chat-side > #trade-requests[open] .bn-thread-header{flex:0 0 auto}
-#chat-side > #trade-requests[open] .bn-message-entry{max-width:100%;min-width:0}
-#chat-side > #trade-requests[open] .bn-message-preview a{overflow-wrap:anywhere}
-@media(max-width:700px){
- #chat-side > #trade-requests[open] .bn-messages-shell{
-  display:flex!important;flex-direction:column!important;gap:8px!important;overflow:auto!important;
- }
- #chat-side > #trade-requests[open] .bn-messages-inbox{
-  width:100%!important;height:auto!important;max-height:135px!important;flex:0 0 auto!important;
- }
- #chat-side > #trade-requests[open] .bn-messages-divider{display:none!important}
- #chat-side > #trade-requests[open] .bn-messages-conversation{
-  width:100%!important;height:auto!important;min-height:220px!important;flex:1 1 auto!important;
- }
-}
-</style><style id="bn-message-refit-20261204">
-/* Let the floating dialog use its full available height, with composer anchored below a scrolling thread. */
-#chat-side > #trade-requests[open] > div{flex:1 1 0!important;min-height:0!important;overflow:hidden!important;display:flex!important;flex-direction:column!important}
-#chat-side > #trade-requests[open] .bn-messages-shell{flex:1 1 0!important;min-height:0!important;max-height:none!important;align-items:stretch!important}
-#chat-side > #trade-requests[open] .bn-messages-conversation{display:flex!important;flex-direction:column!important;min-height:0!important;overflow:hidden!important}
-#chat-side > #trade-requests[open] .bn-message-active{display:flex!important;flex-direction:column!important;flex:1 1 0!important;min-height:0!important;height:100%!important;overflow:hidden!important}
-#chat-side > #trade-requests[open] .bn-trade-thread-log{flex:1 1 0!important;min-height:0!important;max-height:none!important;overflow-y:auto!important;overscroll-behavior:contain}
-#chat-side > #trade-requests[open] .bn-thread-composer{flex:0 0 auto!important;margin-top:auto!important;width:100%!important;align-items:flex-end!important;background:#092a3c}
-#chat-side > #trade-requests[open] .bn-thread-composer textarea{flex:1 1 auto!important;min-width:0!important;max-height:120px!important;resize:none}
-#chat-side > #trade-requests[open] .bn-messages-inbox{overscroll-behavior:contain}
-#chat-side > #trade-requests[open] .bn-message-entry{gap:8px!important;padding:10px 8px!important;align-items:flex-start!important}
-#chat-side > #trade-requests[open] .bn-message-preview{gap:3px!important;min-width:0!important}
-#chat-side > #trade-requests[open] .bn-message-preview strong{font-size:13px!important;line-height:1.3}
-#chat-side > #trade-requests[open] .bn-message-preview small{line-height:1.35}
-#chat-side > #trade-requests[open] .bn-thread-header{padding:10px 12px!important;gap:10px!important;background:#0b3042}
-#chat-side > #trade-requests[open] .bn-thread-actions > summary{font-size:0!important;min-width:34px!important;width:34px!important;min-height:34px!important;padding:0!important;justify-content:center!important;line-height:1!important}
-#chat-side > #trade-requests[open] .bn-thread-actions > summary:after{content:"⋯";font-size:22px;color:#f4d58c}
-#chat-side > #trade-requests[open] .bn-thread-actions[open] .bn-trade-actions{z-index:50!important}
-@media(max-width:700px){
- #chat-side > #trade-requests[open] > div{padding:0 8px 8px!important}
- #chat-side > #trade-requests[open] .bn-messages-shell{overflow:hidden!important}
- #chat-side > #trade-requests[open] .bn-messages-inbox{height:auto!important;max-height:105px!important;min-height:70px!important;overflow-x:auto!important;overflow-y:hidden!important}
- #chat-side > #trade-requests[open] .bn-messages-conversation{flex:1 1 0!important;height:auto!important;min-height:0!important;overflow:hidden!important}
- #chat-side > #trade-requests[open] .bn-trade-thread-log{min-height:0!important}
- #chat-side > #trade-requests[open] .bn-thread-composer{padding:8px!important;gap:7px!important}
-}
-</style><style id="bn-guide-trading-corner">
+#chat-side > #watch-offers input,#chat-side > #watch-offers select{max-width:100%;width:100%;min-width:0}</style><style id="bn-guide-trading-corner">
 /* Keep the floating guide in the far-right corner, clear of the chat composer and Send button. */
 body #bn-guide #bn-guide-launcher{
  position:fixed!important;left:12px!important;right:auto!important;
@@ -455,7 +328,26 @@ header.bn-header .bn-brand .bn-subtitle{display:block!important;letter-spacing:.
 #bn-mod-history-list{max-height:180px;overflow:auto;margin-top:8px}
 .bn-mod-log-entry{padding:5px 0;border-bottom:1px solid #315064;color:#c5d6dd}
 #bn-mod-delete{border-color:#b66b63!important;color:#ffd2cb!important}
-</style><style>@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:150ms}@media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}</style><script src="/assets/navigation-performance.js?v=1" defer></script></head><body><style>#bn-launch{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 0%,#14586b,#061c2b 65%,#04131e);color:#f5ce80;text-align:center;font-family:system-ui}
+</style><style>@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:150ms}@media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}</style><script src="/assets/navigation-performance.js?v=1" defer></script><style id="bn-pm-layout">
+#chat-side>#trade-requests{border:1px solid #39758b;border-radius:10px;background:#082536;color:#e9f3f8}
+#trade-requests>summary{display:flex;align-items:center;gap:8px;padding:12px;list-style:none;cursor:pointer;color:#ffda83}
+#trade-requests>summary::-webkit-details-marker{display:none}
+#trade-requests:not([open]) .bn-message-minimize{display:none}
+#chat-side>#trade-requests[open]{position:fixed!important;z-index:10030;right:20px;bottom:18px;width:min(800px,calc(100vw - 40px));height:min(600px,calc(100dvh - 40px));box-sizing:border-box;display:block!important;overflow:hidden;border:1px solid #d8ad58;background:#082536;box-shadow:0 18px 70px #000b}
+#trade-requests[open]>summary{height:52px;box-sizing:border-box;background:#103448;cursor:grab;touch-action:none}
+#trade-requests[open]>p{height:36px;box-sizing:border-box;margin:0;padding:8px 12px;color:#a8cbd8}
+#trade-requests[open]>.bn-message-content{position:absolute;inset:88px 10px 12px;display:grid;grid-template-rows:minmax(0,1fr);overflow:hidden}
+#trade-requests .bn-messages-shell{display:grid;grid-template-columns:minmax(140px,var(--bn-inbox-width,34%)) 9px minmax(0,1fr);grid-template-rows:minmax(0,1fr);min-height:0;max-height:none;margin:0;gap:6px;overflow:hidden}
+#trade-requests .bn-messages-inbox{min-height:0;min-width:0;overflow:auto}
+#trade-requests .bn-messages-conversation{min-height:0;min-width:0;overflow:hidden;display:flex;flex-direction:column}
+#trade-requests .bn-message-active{flex:1;min-height:0;overflow:hidden}
+#trade-requests .bn-trade-thread-log{flex:1;min-height:0;overflow:auto}
+#trade-requests .bn-thread-composer{flex:none;display:flex;flex-wrap:nowrap}
+#trade-requests .bn-thread-composer textarea{flex:1;min-width:0;width:0}
+#trade-requests .bn-message-minimize{margin-left:auto}
+#trade-requests .bn-pm-resize{position:absolute;bottom:0;right:0;width:18px;height:18px;cursor:nwse-resize;touch-action:none;background:linear-gradient(135deg,transparent 50%,#b99b58 50%)}
+@media(max-width:700px){#chat-side>#trade-requests[open]{inset:0!important;width:100vw!important;height:100dvh!important;margin:0!important;border-radius:0}#trade-requests .bn-messages-shell{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(72px,25%) minmax(0,1fr)}#trade-requests .bn-messages-inbox{display:block;width:auto}#trade-requests .bn-messages-conversation{max-height:none}#trade-requests .bn-messages-divider,#trade-requests .bn-pm-resize{display:none}#trade-requests .bn-message-entry{width:auto}}
+</style></head><body><style>#bn-launch{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 0%,#14586b,#061c2b 65%,#04131e);color:#f5ce80;text-align:center;font-family:system-ui}
 #bn-launch .bn-loader-emblem{position:relative;width:104px;height:104px;margin:0 auto 18px;display:grid;place-items:center}
 #bn-launch .bn-loader-emblem:before{content:'';position:absolute;inset:0;border:1px solid #b9954b55;border-top:2px solid #f6ce7a;border-radius:50%;animation:bn-load-spin 2s linear infinite}
 #bn-launch img{width:76px;height:76px;object-fit:contain}
@@ -468,7 +360,7 @@ import {mountPlayerSettings,avatarElement} from '/assets/player-profiles.js';
 import {mountAccountHeader} from '/assets/account-header.js';
 import { mountNotifications, disconnectPush } from '/assets/notifications.js?v=bell-swing-3';
 import { attachChatComposer } from '/assets/chat-composer.js';
-import { addTradingNotifications } from '/assets/trading-notifications.js?v=pm-inbox-fix-3';
+import { addTradingNotifications } from '/assets/trading-notifications.js?v=pm-layout-20261210';
 import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 const db=createClient('https://vdwgozdsywisxewkbsgz.supabase.co','sb_publishable_KnYWXBsmhPyo7PtS_MMNnw_vhC_Zhiv');const $=id=>document.getElementById(id);let discordMode=false,user=null,profile=null,isOwnerModerator=false,rows=[],catalog=[],icons=new Map(),estimates=new Map(),bpi=null,ownRows=[],page=1;const msg=s=>$('message').textContent=s;const fail=e=>msg(e.message||String(e));const node=(tag,t,cls)=>{const n=document.createElement(tag);n.textContent=t;if(cls)n.className=cls;return n};const btn=(t,fn)=>{const b=node('button',t,'secondary');b.onclick=async()=>{try{await fn()}catch(e){fail(e)}};return b};function check(r){if(r.error)throw r.error;return r.data}
 mountNotifications(db, document.querySelector('.bn-identity'));
@@ -569,20 +461,8 @@ try{const r=await db.auth.getSession();user=check(r)?.session?.user||null;await 
 #chat-status{line-height:1.5}
 #chat-status[data-guest="true"]{padding:14px 16px;border:1px solid #345565;border-radius:10px;background:#102e3d;color:#d5e6ed;font-size:14px}
 @media(min-width:951px){.bn-header{padding-top:12px!important;padding-bottom:12px!important}.market-head{gap:10px}.market-head h2{font-weight:700!important}}
-</style><style id="bn-rc12-trading">#chat-log .bn-guest-message{padding:10px 12px;border-bottom:1px solid #294b5b;overflow-wrap:anywhere}#chat-log .bn-guest-message strong{font-size:13px;color:#e1edf2}#chat-log .bn-guest-message p{margin:5px 0 0;color:#bcd2dd;font-size:13px}#offers article,#myoffers article{gap:9px!important;box-shadow:none!important}#trade-workspace #trade-market,#trade-workspace #chat-main{border-color:#426779!important}</style></body></html><style id="bn-pm-visible">#chat-side>#trade-requests[open]>.bn-message-content{display:flex!important;flex:1 1 auto!important;min-height:180px!important;width:100%!important;visibility:visible!important;opacity:1!important;overflow:auto!important}#chat-side>#trade-requests[open]>.bn-message-content>p,#chat-side>#trade-requests[open] .bn-message-load-error{display:block!important;visibility:visible!important;opacity:1!important;color:#c6dce7!important;padding:12px!important}</style><style id="bn-pm-fit-v3">
-#chat-side>#trade-requests[open]{display:flex!important;flex-direction:column!important;box-sizing:border-box!important;overflow:hidden!important;max-width:100vw!important;max-height:100dvh!important}
-#chat-side>#trade-requests[open]>summary,#chat-side>#trade-requests[open]>p{flex:0 0 auto!important}
-#chat-side>#trade-requests[open]>.bn-message-content{flex:1 1 0%!important;height:0!important;min-height:0!important;max-height:none!important;overflow:hidden!important;display:flex!important;flex-direction:column!important}
-#chat-side>#trade-requests[open] .bn-messages-shell{flex:1 1 0%!important;height:0!important;min-height:0!important;max-height:none!important}
-#chat-side>#trade-requests[open] .bn-messages-conversation{height:100%!important;min-height:0!important}
-#chat-side>#trade-requests[open] .bn-thread-composer{display:flex!important;flex-direction:row!important;align-items:flex-end!important;flex-wrap:nowrap!important;gap:8px!important;padding:10px!important;box-sizing:border-box!important}
-#chat-side>#trade-requests[open] .bn-thread-composer button{flex:0 0 auto!important;white-space:nowrap!important;width:auto!important;min-height:42px!important}
-#chat-side>#trade-requests[open] .bn-thread-composer textarea{flex:1 1 0%!important;width:0!important;min-width:0!important}
-#chat-side>#trade-requests[open]>.bn-pm-resize{position:absolute!important;right:2px!important;bottom:2px!important;width:18px!important;height:18px!important;min-height:0!important;padding:0!important;flex:none!important;cursor:nwse-resize;touch-action:none;z-index:10;background:repeating-linear-gradient(135deg,transparent 0 4px,#b99b58 4px 5px,transparent 5px 7px);clip-path:polygon(100% 0,100% 100%,0 100%)}
-#chat-side .bn-trade-rules{padding:10px!important;border:1px solid #31596b;border-radius:10px;background:#0b2838}
+</style><style id="bn-rc12-trading">#chat-log .bn-guest-message{padding:10px 12px;border-bottom:1px solid #294b5b;overflow-wrap:anywhere}#chat-log .bn-guest-message strong{font-size:13px;color:#e1edf2}#chat-log .bn-guest-message p{margin:5px 0 0;color:#bcd2dd;font-size:13px}#offers article,#myoffers article{gap:9px!important;box-shadow:none!important}#trade-workspace #trade-market,#trade-workspace #chat-main{border-color:#426779!important}</style></body></html><style>#chat-side .bn-trade-rules{padding:10px!important;border:1px solid #31596b;border-radius:10px;background:#0b2838}
 #chat-side .bn-trade-rules>summary{font-size:13px!important;color:#f0cc83;cursor:pointer}
 #chat-side .bn-trade-rules>h3{font-size:13px!important;margin:12px 0 5px!important}
 #chat-side .bn-trade-rules>p{font-size:12px!important;line-height:1.55!important;margin:6px 0 12px!important}
-#chat-side .bn-trade-rules>a,#chat-side .bn-trade-rules>button{display:block!important;width:100%!important;box-sizing:border-box!important;text-align:center!important;margin:6px 0 0!important;font-size:12px!important;padding:8px!important}
-@media(max-width:700px){#chat-side>#trade-requests[open]>.bn-pm-resize{display:none!important}#chat-side>#trade-requests[open] .bn-messages-conversation{height:auto!important;flex:1 1 0%!important}}
-</style>
+#chat-side .bn-trade-rules>a,#chat-side .bn-trade-rules>button{display:block!important;width:100%!important;box-sizing:border-box!important;text-align:center!important;margin:6px 0 0!important;font-size:12px!important;padding:8px!important}</style>
