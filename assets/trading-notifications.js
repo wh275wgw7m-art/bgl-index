@@ -138,6 +138,8 @@ export function addTradingNotifications(db, { anchor, catalog, offerCard, loadOf
   let user;
   let activeThread = params.has('request') ? params.get('request') : null;
   const drafts = new Map();
+  let refreshTimer, subscription;
+  function scheduleRefresh() { clearTimeout(refreshTimer); refreshTimer=setTimeout(()=>run(refreshRequests(),'messages'),350); }
   let epoch = 0;
 
   async function loadWatches() {
@@ -176,7 +178,7 @@ export function addTradingNotifications(db, { anchor, catalog, offerCard, loadOf
     requestSummary.replaceChildren(titleText,minimize);
     if (!requests.open) return;
     if (direct.data && !rows.some(row => row.id === direct.data.id)) rows.unshift(direct.data);
-    if (!activeThread && rows.length) activeThread = rows[0].id;
+    if (!rows.some(row=>row.id===activeThread) && rows.length) activeThread = rows[0].id;
     const contactResult = rows.length
       ? await db.rpc('trade_request_contacts', { p_ids: rows.map(row => row.id) }) : { data: [] };
     if (run !== epoch || current !== user?.id) return;
@@ -266,7 +268,7 @@ export function addTradingNotifications(db, { anchor, catalog, offerCard, loadOf
           reply.append(input, send);
           reply.onsubmit = async event => {
             event.preventDefault();
-            if (!input.value.trim()) return;
+            if (!input.value.trim() || send.disabled || current !== user?.id) return;
             send.disabled = true;
             try {
               dataOrThrow(await db.rpc('reply_to_trade', { p_request: row.id, p_body: input.value }));
@@ -305,10 +307,14 @@ export function addTradingNotifications(db, { anchor, catalog, offerCard, loadOf
   }
 
   async function loadThread(row, history, current) {
-    const result = await db.from('trade_request_messages').select('id,sender_id,body,created_at')
-      .eq('request_id', row.id).order('id', { ascending: false }).limit(50);
-    if (current !== user?.id) return;
-    const messages = dataOrThrow(result).reverse();
+    const messages = [];
+    for(let offset=0;;offset+=200){
+      const result=await db.from('trade_request_messages').select('id,sender_id,body,created_at').eq('request_id',row.id).order('id',{ascending:true}).range(offset,offset+199);
+      if(current!==user?.id)return;
+      const page=dataOrThrow(result);messages.push(...page);
+      if(page.length<200)break;
+    }
+    if(current!==user?.id)return;
     history.replaceChildren(...messages.map(message => {
       const line = element('div', '', message.sender_id === current ? 'bn-message-bubble self' : 'bn-message-bubble');
       line.append(element('strong', message.sender_id === current ? 'You' : 'Other player'),
@@ -380,7 +386,7 @@ export function addTradingNotifications(db, { anchor, catalog, offerCard, loadOf
   };
 
   async function refreshRequests() {
-    if (!document.hidden && user && requests.open && !requestList.contains(document.activeElement)) await loadRequests();
+    if (!document.hidden && user && !requestList.contains(document.activeElement)) await loadRequests();
   }
   function run(task, context='') {
     task.catch(error => {
@@ -397,6 +403,7 @@ export function addTradingNotifications(db, { anchor, catalog, offerCard, loadOf
   }
 
   setInterval(() => run(refreshRequests(),'messages'), 45000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)scheduleRefresh()});
   requests.addEventListener('toggle', () => { if (requests.open) run(loadRequests(),'messages'); });
   watch.ontoggle = () => { if (watch.open) run(loadWatches()); };
 
@@ -405,10 +412,18 @@ export function addTradingNotifications(db, { anchor, catalog, offerCard, loadOf
       epoch++;
       if (user?.id !== account?.id) {
         drafts.clear();
+        requestList.replaceChildren(element('p','Loading conversations…'));
+        if(subscription){db.removeChannel(subscription);subscription=null;}
         activeThread = params.get('request');
         tools.querySelector('dialog[open]')?.close();
       }
       user = account;
+      if(user && !subscription && typeof db.channel==='function'){
+        subscription=db.channel('trade-private-refresh-'+user.id)
+          .on('postgres_changes',{event:'*',schema:'public',table:'trade_requests',filter:'owner_id=eq.'+user.id},scheduleRefresh)
+          .on('postgres_changes',{event:'*',schema:'public',table:'trade_requests',filter:'requester_id=eq.'+user.id},scheduleRefresh)
+          .subscribe();
+      }
       form.hidden = !user;
       if (!account || !requestList.querySelector('.bn-messages-shell')) requestList.replaceChildren(element('p', account ? 'Loading conversations…' : 'Sign in to view your conversations.'));
       watches.replaceChildren();
