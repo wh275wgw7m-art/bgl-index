@@ -164,4 +164,29 @@ body:has(.vault-shell) #bn-guide-panel{
  #mobile-assistant-dock{right:12px!important;left:auto!important}
 }
 @media(prefers-reduced-motion:reduce){body:has(.vault-shell) #bn-guide-launcher{transition:none!important}}
-</style><link rel="stylesheet" href="/assets/mobile-refinement.css?v=mobile-2-10"><script src="/assets/mobile-refinement.js?v=mobile-2-10" defer></script></body></html><style id="bn-hide-fiat">label:has(#p3bpi),.p2-metrics>div:has(#p3usd){display:none!important}</style><style id="bn-no-public-fiat">html body #advanced-analytics,html body #bn-open-analytics,html body #market,html body #history,html body .sidequote,html body #bn-status-bpi,html body .market-mini-frame,html body .market-ranges,html body .market-numbers>div:first-child,html body label:has(#p3bpi),html body div:has(> #p3usd){display:none!important}</style>
+</style><link rel="stylesheet" href="/assets/mobile-refinement.css?v=mobile-2-10"><script src="/assets/mobile-refinement.js?v=mobile-2-10" defer></script></body></html><style id="bn-hide-fiat">label:has(#p3bpi),.p2-metrics>div:has(#p3usd){display:none!important}</style><style id="bn-no-public-fiat">html body #advanced-analytics,html body #bn-open-analytics,html body #market,html body #history,html body .sidequote,html body #bn-status-bpi,html body .market-mini-frame,html body .market-ranges,html body .market-numbers>div:first-child,html body label:has(#p3bpi),html body div:has(> #p3usd){display:none!important}</style><style id="bn-vault-mobile-form-layout">
+@media(max-width:700px){
+html body .vault-view,html body .vault-view section,html body .vault-view .columns,html body .vault-view .fold-content{min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
+html body .vault-view .columns{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+html body .vault-view section{padding:12px!important;margin-block:0 12px!important}
+html body .vault-view :is(.goal-form,.p2-debt-form,.trade-form,.compare-form){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px 10px!important;align-items:end!important;min-width:0!important}
+html body .vault-view :is(.goal-form,.p2-debt-form,.trade-form,.compare-form)>label{display:flex!important;flex-direction:column!important;justify-content:flex-end!important;gap:6px!important;min-width:0!important;margin:0!important;font-size:12px!important}
+html body .vault-view :is(input:not([type=checkbox]):not([type=radio]),select,textarea){box-sizing:border-box!important;width:100%!important;max-width:100%!important;min-width:0!important;font-size:16px!important;color-scheme:dark}
+html body .vault-view :is(input:not([type=checkbox]):not([type=radio]),select){height:44px!important;min-height:44px!important;padding:8px!important;margin:0!important}
+html body .vault-view input[type=date]{display:block!important;-webkit-appearance:none;appearance:none;text-align:left!important}
+html body .vault-view input[type=date]::-webkit-date-and-time-value{text-align:left;min-width:0;margin:0}
+html body .vault-view :is(.goal-form,.p2-debt-form,.trade-form)>button{grid-column:1/-1!important;min-height:44px!important;margin:0!important}
+html body .vault-view .trade-form>label:has(#tradeDate){grid-column:1/-1!important}
+html body .vault-view .p2-metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+html body .vault-view .p2-metrics>div:last-child{grid-column:1/-1!important}
+html body .vault-view .p2-metrics>div{min-width:0!important;padding:10px!important}
+html body .vault-view #goals button{margin:3px!important;min-height:36px!important}
+html body .vault-view #goals{overflow-wrap:anywhere;min-width:0}
+html body .vault-view .table-scroll{max-width:100%!important;min-width:0!important;overflow-x:auto!important;-webkit-overflow-scrolling:touch}
+html body .vault-tabs{background:#061722!important;box-shadow:none!important;backdrop-filter:none!important;z-index:30!important}
+html body .vault-tabs button{box-shadow:none!important;background:transparent!important;filter:none!important}
+html body .vault-tabs button::before,html body .vault-tabs button::after{box-shadow:none!important;filter:none!important}
+html body .vault-view .hint{font-size:12px!important;line-height:1.5!important}
+}
+@media(max-width:350px){html body .vault-view :is(.goal-form,.p2-debt-form,.trade-form,.compare-form){grid-template-columns:minmax(0,1fr)!important}}
+</style>
