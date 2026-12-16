@@ -1,5 +1,5 @@
 {
-  "status": "Last collector check failed — 2026-12-16T00:30:40.028Z; Error: No parseable offers on page 1",
+  "status": "Provisional Eldorado-only BPI — 2026-12-16T00:59:41.093Z; 5 sellers; G2G pending.",
   "observations": [
     {
       "date": "2026-02-01",
@@ -32084,11 +32084,51 @@
           "rating": 99.8
         }
       ]
+    },
+    {
+      "date": "2026-12-16T00:59:41.093Z",
+      "price": 6.2518,
+      "kind": "bpi",
+      "verified": false,
+      "source": "Eldorado",
+      "fee": 1.5,
+      "sellers": [
+        {
+          "name": "Zanomat",
+          "price": 7.66,
+          "reviews": 3245,
+          "rating": 100
+        },
+        {
+          "name": "Levagt_ID",
+          "price": 7.7,
+          "reviews": 2859,
+          "rating": 99.7
+        },
+        {
+          "name": "RickkShop",
+          "price": 7.715,
+          "reviews": 19896,
+          "rating": 99.5
+        },
+        {
+          "name": "PaoPaoShop",
+          "price": 7.716,
+          "reviews": 88374,
+          "rating": 100
+        },
+        {
+          "name": "CNLTeam",
+          "price": 7.968,
+          "reviews": 1573809,
+          "rating": 99.3
+        }
+      ]
     }
   ],
   "lastAttempt": {
-    "date": "2026-12-16T00:30:40.028Z",
-    "success": false,
-    "error": "Error: No parseable offers on page 1"
+    "date": "2026-12-16T00:59:41.093Z",
+    "success": true,
+    "error": null
   }
 }
