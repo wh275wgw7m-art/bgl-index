@@ -1,5 +1,5 @@
 {
-  "status": "Last collector check failed — 2026-12-20T19:34:49.323Z; Error: No parseable offers on page 4",
+  "status": "Provisional Eldorado-only BPI — 2026-12-20T20:00:40.281Z; 5 sellers; G2G pending.",
   "observations": [
     {
       "date": "2026-02-01",
@@ -44164,11 +44164,51 @@
           "rating": 98.4
         }
       ]
+    },
+    {
+      "date": "2026-12-20T20:00:40.281Z",
+      "price": 6.290000000000001,
+      "kind": "bpi",
+      "verified": false,
+      "source": "Eldorado",
+      "fee": 1.5,
+      "sellers": [
+        {
+          "name": "RickkShop",
+          "price": 7.61,
+          "reviews": 20138,
+          "rating": 99.5
+        },
+        {
+          "name": "PaoPaoShop",
+          "price": 7.62,
+          "reviews": 88616,
+          "rating": 100
+        },
+        {
+          "name": "Levagt_ID",
+          "price": 7.63,
+          "reviews": 2951,
+          "rating": 99.7
+        },
+        {
+          "name": "Bahampaz",
+          "price": 7.99,
+          "reviews": 5346,
+          "rating": 99.9
+        },
+        {
+          "name": "Hellenshop",
+          "price": 8.1,
+          "reviews": 209054,
+          "rating": 98.4
+        }
+      ]
     }
   ],
   "lastAttempt": {
-    "date": "2026-12-20T19:34:49.323Z",
-    "success": false,
-    "error": "Error: No parseable offers on page 4"
+    "date": "2026-12-20T20:00:40.281Z",
+    "success": true,
+    "error": null
   }
 }
