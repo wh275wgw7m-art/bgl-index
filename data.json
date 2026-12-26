@@ -1,5 +1,5 @@
 {
-  "status": "Provisional Eldorado-only BPI — 2026-12-26T07:30:39.380Z; 5 sellers; G2G pending.",
+  "status": "Provisional Eldorado-only BPI — 2026-12-26T07:48:49.355Z; 5 sellers; G2G pending.",
   "observations": [
     {
       "date": "2026-02-01",
@@ -56684,10 +56684,50 @@
           "rating": 99.5
         }
       ]
+    },
+    {
+      "date": "2026-12-26T07:48:49.355Z",
+      "price": 7.359799999999998,
+      "kind": "bpi",
+      "verified": false,
+      "source": "Eldorado",
+      "fee": 1.5,
+      "sellers": [
+        {
+          "name": "CNLTeam",
+          "price": 8.099,
+          "reviews": 1603750,
+          "rating": 99.3
+        },
+        {
+          "name": "Hellenshop",
+          "price": 8.1,
+          "reviews": 210665,
+          "rating": 98.3
+        },
+        {
+          "name": "PaoPaoShop",
+          "price": 8.7,
+          "reviews": 88958,
+          "rating": 100
+        },
+        {
+          "name": "RickkShop",
+          "price": 8.7,
+          "reviews": 20467,
+          "rating": 99.5
+        },
+        {
+          "name": "1st-shop",
+          "price": 10.7,
+          "reviews": 1590,
+          "rating": 99.9
+        }
+      ]
     }
   ],
   "lastAttempt": {
-    "date": "2026-12-26T07:30:39.380Z",
+    "date": "2026-12-26T07:48:49.355Z",
     "success": true,
     "error": null
   }
