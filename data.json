@@ -1,5 +1,5 @@
 {
-  "status": "Provisional Eldorado-only BPI — 2027-01-02T12:30:35.227Z; 5 sellers; G2G pending.",
+  "status": "Last collector check failed — 2027-01-02T13:00:35.455Z; Error: No parseable offers on page 3",
   "observations": [
     {
       "date": "2026-02-01",
@@ -72687,8 +72687,8 @@
     }
   ],
   "lastAttempt": {
-    "date": "2027-01-02T12:30:35.227Z",
-    "success": true,
-    "error": null
+    "date": "2027-01-02T13:00:35.455Z",
+    "success": false,
+    "error": "Error: No parseable offers on page 3"
   }
 }
