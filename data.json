@@ -1,5 +1,5 @@
 {
-  "status": "Last collector check failed — 2027-01-02T11:01:13.301Z; Error: No parseable offers on page 3",
+  "status": "Last collector check failed — 2027-01-02T11:30:35.802Z; Error: No parseable offers on page 3",
   "observations": [
     {
       "date": "2026-02-01",
@@ -72647,7 +72647,7 @@
     }
   ],
   "lastAttempt": {
-    "date": "2027-01-02T11:01:13.301Z",
+    "date": "2027-01-02T11:30:35.802Z",
     "success": false,
     "error": "Error: No parseable offers on page 3"
   }
